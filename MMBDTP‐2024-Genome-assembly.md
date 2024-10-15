@@ -87,6 +87,7 @@ mamba create -n ws skesa multiqc fastp unicycler spades prokka blast=2.9 eggnog-
 ```bash
 # tools used for qc checks
 conda create -n checks
+conda activate checks
 mamba install mamba install -c conda-forge -c bioconda "seqfu>1.10" fastqc multiqc fastp
 ```
 
@@ -157,22 +158,38 @@ fastp -i ~/raw_data/illumina/T4_R1.fastq.gz -I ~/raw_data/illumina/T4_R2.fastq.g
 
 ## :five:  Assembly 
 
-There are several tools for the _de novo_ assembly of short reads. A powerful pipeline that
-allows the hybrid assembly of long and short reads is called "Unicycler", and it's particularly
-well suited to assemble bacterial isolates. Some tools are more commonly used with short reads,
-like "Spades", while others are designed to only work with long reads (like "flye").
+There are several tools for the _de novo_ assembly of short and long reads. 
 
-Here we will use [Skesa](https://github.com/ncbi/SKESA) from NCBI to assemble the Illumina reads:
+Here we will use [Megahit](https://github.com/voutcn/megahit) one of the most popular assemblers for Illumina reads and [Flye](https://github.com/mikolmogorov/Flye/blob/flye/) for long reads. We'll also give [hybracter](https://github.com/gbouras13/hybracter) a try, which is a pipeline for long-read first assembly of bacterial genomes. 
+
+```bash
+# installation of tools
+conda create -n megahit
+mamba install -c bioconda megahit
+```
+Alternatively, we will use [SPAdes](https://ablab.github.io/spades/installation.html) which is very good at assembling phage genomes. 
+
+```bash
+# we can download the latest version of SPAdes from the github page. 
+wget https://github.com/ablab/spades/releases/download/v4.0.0/SPAdes-4.0.0-Linux.tar.gz
+# next, we unpack the file
+tar -xzf SPAdes-4.0.0-Linux.tar.gz
+# to run SPAdes, we either need to be in the directory, or need to put the directory into our PATH. 
+cd SPAdes-4.0.0-Linux/bin/
+```
+
+[How to add a directory to the path in Ubuntu?](https://askubuntu.com/questions/60218/how-to-add-a-directory-to-the-path)
 
 ```bash
 # First we will create an output directory
-mkdir ~/assembly
+mkdir ~/assemblies
 
-# Then we can run skesa using 4 cores on our "filtered" T4 reads
-skesa --cores 4 --reads ~/filtered/T4_R1.fq.gz ~/filtered/T4_R2.fq.gz > ~/assembly/T4.fasta
+# Then we can run the assembler on our "filtered" T4 reads
+megahit -1 ~/filtered/T4_R1.fq.gz -2 ~/filtered/T4_R2.fq.gz -o ~/assemblies/T4_megahit
+spades.py -1 ~/filtered/T4_R1.fq.gz -2 ~/filtered/T4_R2.fq.gz -o ~/assemblies/T4_spades
 
 # and the original T7 reads
-skesa --cores 4 --reads /data/reads/illumina/T7_R{1,2}.fastq.gz > ~/assembly/T7.fasta 
+spades.py -1 ~/raw_data/illumina/T7_R1.fastq.gz -2 ~/raw_data/illumina/T7_R2.fastq.gz -o ~/assemblies/T7_spades
 ```
 
 How many contigs did we get? How long?
@@ -181,7 +198,7 @@ How many contigs did we get? How long?
 seqfu stats -n ~/assembly/*.fasta
 ```
 
-## :six: PhageTerm analysis
+## :six: [Optional] PhageTerm analysis
 
 [PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) will analyse the coverage of the raw reads across 
 the assembly to evaluate the phage genome structure.
@@ -227,8 +244,4 @@ seqfu rc T7.fasta > T7_rc.fasta
 seqfu rotate -i {coordinate_of_new_start} T7.fasta > T7_restart.fasta
 ```
 
-## :star: One more thing...
 
-* [Hybrid assembly](Extra-hybrid-assembly)
-* [Mysterious long reads](Extra-what-about-that-long-read)
-* [Alignment and coverage](Extra-alignment-and-coverage)
