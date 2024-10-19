@@ -31,77 +31,19 @@ Pharokka uses specific databases to perform its annotations. We have already pla
 # choose your own files here
 pharokka.py -i <phage fasta file> -o <output directory> -d <path/to/database_dir> -t <threads>
 ``` 
-  
-This list will contain a lot of different files. If you are familiar with file extensions, you will know what is in most of them. For example, the `.faa` file will contain all predicted proteins and their amino acid sequences in multifasta format, and the `.gbk` file will contain the same information in GenBank format. We can use the `less` command to view what's in the file, or the `head` command to view the first 10 lines. 
+Let's take some time looking at the output files!
 
-```bash
-less <PROKKA_file.gbk>
-LOCUS       AF158101.6            168903 bp    DNA     linear       26-OCT-2021
-DEFINITION  Genus species strain strain.
-ACCESSION   
-VERSION
-KEYWORDS    .
-SOURCE      Genus species
-  ORGANISM  Genus species
-            Unclassified.
-COMMENT     Annotated using prokka 1.14.6 from
-            https://github.com/tseemann/prokka.
-FEATURES             Location/Qualifiers
-     source          1..168903
-                     /organism="Genus species"
-                     /mol_type="genomic DNA"
-                     /strain="strain"
-     CDS             complement(12..2189)
-                     /gene="rIIA"
-                     /locus_tag="DIDAOBOA_00001"
-                     /inference="ab initio prediction:Prodigal:002006"
-                     /inference="similar to AA sequence:UniProtKB:P03690"
-                     /codon_start=1
-                     /transl_table=11
-                     /product="Protein rIIA"
-                     /translation="MIITTEKETILGNGSKSKAFSITASPKVFKILSSDLYTNKIRAV
-                     VRELITNMIDAHALNGNPEKFIIQVPGRLDPRFVCRDFGPGMSDFDIQGDDNSPGLYN
-                     SYFSSSKAESNDFIGGFGLGSKSPFSYTDTFSITSYHKGEIRGYVAYMDGDGPQIKPT
-                     FVKEMGPDDKTGIEIVVPVEEKDFRNFAYEVSYIMRPFKDLAIINGLDREIDYFPDFD
-                     DYYGVNPERYWPDRGGLYAIYGGIVYPIDGVIRDRNWLSIRNEVNYIKFPMGSLDIAP
-                     SREALSLDDRTRKNIIERVKELSEKAFNEDVKRFKESTSPRHTYRELMKMGYSARDYM
-                     ISNSVKFTTKNLSYKKMQSMFEPDSKLCNAGVVYEVNLDPRLKRIKQSHETSAVASSY
-                     RLFGINTTKINIVIDNIKNRVNIVRGLARALDDSEFNNTLNIHHNERLLFINPEVESQ
-                     IDLLPDIMAMFESDEVNIHYLSEIEALVKSYIPKVVKSKAPRPKAATAFKFEIKDGRW
-                     EKRNYLRLTSEADEITGYVAYMHRSDIFSMDGTTSLCHPSMNILIRMANLIGINEFYV
-                     IRPLLQKKVKELGQCQCIFEALRDLYVDAFDDVDYDKYVGYSSSAKRYIDKIIKYPEL
-                     DFMMKYFSIDEVSEEYTRLANMVSSLQGVYFNGGKDTIGHDIWTVTNLFDVLSNNASK
-                     NSDKMVAEFTKKFRIVSDFIGYRNSLSDDEVSQIAKTMKALAA"
-...
 
-```
+## 3️⃣ Visualisation and optional manual curation
 
-## 3️⃣ Visualisation of annotation and manual curation
-Here's where phage annotation truly gets tricky. No annotation tool accurately predicts all CDSs for all phages. Without doing any laboratory experiments, having a good look at your data will help find most of the "missing" CDSs. 
-
-#### File transfers
-  
-The first step is downloading your annotated phage genome to your computer to have a look. 
-> Explanation on how to use scp can be found [in this blog post](https://linuxize.com/post/how-to-use-scp-command-to-securely-transfer-files/)
-
-##### Scp Mac/Linux
-The easiest way is to open a new tab or window in the terminal and use scp.
-```bash
-# use cd to navigate to the folder where you want to download your file(s).
-scp <climb-address>:<path-to-file-on-climb> .
-```
-##### On Windows
-We suggest you use the software WinScp to download files, guide documents can be found [here](https://winscp.net/eng/docs/guide_connect).
-
-##### Cyberduck
-🎥 [youtube tutorial by Andrea](https://www.youtube.com/watch?v=BDspVymrruI&ab_channel=AndreaTelatin)
+### Pharokka plotter
 
 
 ### Visualisation with UGene
-I (Evelien) have started to use [UniPro UGene](https://doc.ugene.net/wiki/display/UM38/Unipro+UGENE+User+Manual) as my main visualisation and data exploration software. I am in no way affiliated with this programme, but do enjoy using it.  
+I (Evelien) sometimes use [UniPro UGene](https://doc.ugene.net/wiki/display/UM38/Unipro+UGENE+User+Manual) for visualisation and data exploration. I am in no way affiliated with this programme, but do enjoy using it.  
   
 #### Open the GenBank file
-You may want to make a project specific for this workshop. Then open the `.gbk` file created by prokka. This will automatically open 3 tracks in the UGene interface: the predicted features at the top, then a zoomed in track of the nucleotide sequence and the six translation frames with any annotations, and a list with features. 
+You may want to make a project specific for this workshop. Then open the `.gbk` file created by pharokka. This will automatically open 3 tracks in the UGene interface: the predicted features at the top, then a zoomed in track of the nucleotide sequence and the six translation frames with any annotations, and a list with features. 
 
 #### Checking the orientation of the genome
 If you haven't checked the orientation of the genome in a previous step, you can have a quick look with UGene. If there's a reference genome that has nucleotide similarity, you can use the dotplot feature. If you know what the first CDSs is and on what strand, you can also check those. Sometimes, opening the circularised genome has been an arbitrary decision taken by scientists a couple of decades ago, sometimes it's up to you. 
@@ -120,34 +62,14 @@ seqfu rc T4.fasta > T4_rc.fasta
 # then I am using the coordinate determined earlier to restart
 seqfu rotate -i <integer> T4_rc.fasta > T4_rcr.fasta
 ```
-If you've had to perform these actions, you will have to rerun prokka to proceed to the next step. 
+If you've had to perform these actions, you will have to rerun pharokka to proceed to the next step. 
 
 IMPORTANT: This method of reorienting the genome assumes that the assembly is otherwise correct and circular, i.e. no assembler-based repeats at the ends of the original contig and no missing sections. Use read mapping and - if necessary - PCR for verification. 
 
 
-## 4️⃣ : Improving the functional annotations with Prokka
-Because we know we need to rerun prokka after restarting the genome, we might as well have a look at the functional annotations at the same time, i.e. the /gene and /product qualifiers of the GenBank file. 
-We can get an easy overview by looking at the `.tsv` file generated by prokka. This can be opened in any type of text editor or by using the `less` command.  
-_Be mindful when opening in Excel which is notorious for changing gene names into dates without the possibility of changing it back._   
-  
-For phages and without using a phage-specific reference database, prokka will likely output the vast majority of CDSs as "hypothetical protein". This is the default for when no confident predictions can be made. 
+## 4️⃣ : Improving the functional annotations with Phold
 
-One method to increase the automated functional assignments, is to use a specific/custom database when running prokka. This database can consist of one single well-annotated reference genome, the whole phage catalog of NCBI or a set of well-curated protein annotations such as [PHROGS](https://phrogs.lmge.uca.fr/). 
-
-We will now use the `.gbk` file of T4 itself to increase the functional annotations of our own T4 genome, using the `--proteins` function. Y
-
-⚠️ you will need to find the T4 `.gbk` file from NCBI and upload it into your VM yourself!  
-
-```bash
-prokka --kingdom Viruses --locustag T4-QIB --prefix T4-QIB \
---proteins references/T4.gb \
---outdir prokka_T4_db T4i_rcr.fasta
-```
-Prokka also cleans up a lot of the product names. You can check the `.log` file to see which `/product` names were modified. If you'd like to keep the unmodified names, use the `--rawproduct` flag.  
-
-In general, keep the annotations simple. If you have additional information on a gene, you can use the `/note` qualifier. Check whether all products comply with what you learned during the lecture. 
-
-### Checking the CDS annotations
+### [Optional] Curating the CDS annotations
 ⚠️ Download the latest `.gbk` file you made to your computer and open it in UGene as shown before. 
 
 Take your time to scroll through the gene annotations in UGene. Zoom in to the predicted CDS so you can look for gaps. Verify that there aren't missing CDSs, by looking for unannotated stretches of sequence.   
