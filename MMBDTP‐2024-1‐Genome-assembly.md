@@ -175,7 +175,7 @@ multiqc -o report data/ trimmed/ kraken/ nanoplots/
 We can then download the report file using the file browser (top left of screen), and open the report using an internet browser (e.g. Chrome). Take some time to play around with this (and the individual NanoPlot outputs, as they contain lots of information and figures).
 
 
-## :five:  Assembly 
+## :five:  Short-Read Assembly 
 
 There are several tools for the _de novo_ assembly of short and long reads. For short reads, the two most commonly used assemblers are [Megahit](https://github.com/voutcn/megahit) and [SPAdes](https://ablab.github.io/spades/installation.html). As a first choice, I typically use [Shovill](https://github.com/tseemann/shovill) which is a "wrapper" around SPAdes. In brief, Shovill downsamples reads to a sensible depth and then tries to optimise an assembly using SPAdes. This is what we will start with:
 
@@ -193,7 +193,7 @@ conda activate shovill
 shovill --outdir assemblies/T4_shovill --R1 trimmed/T4_trimmed_R1.fastq.gz --R2 trimmed/T4_trimmed_R2.fastq.gz
 ```
 
-Alternatively, we can use [Megahit](https://github.com/voutcn/megahit) one of the most popular assemblers for Illumina reads and [Flye](https://github.com/mikolmogorov/Flye/blob/flye/) for long reads. We'll also give [hybracter](https://github.com/gbouras13/hybracter) a try, which is a pipeline for long-read first assembly of bacterial genomes. 
+Alternatively, we can use [Megahit](https://github.com/voutcn/megahit) one of the most popular assemblers for Illumina reads:
 
 ```bash
 # installation of tools
@@ -214,8 +214,8 @@ cd SPAdes-4.0.0-Linux/bin/
 
 ```bash
 #Usage looking like this
-megahit -1 ~/filtered/T4_R1.fq.gz -2 ~/filtered/T4_R2.fq.gz -o ~/assemblies/T4_megahit
-spades.py -1 ~/filtered/T4_R1.fq.gz -2 ~/filtered/T4_R2.fq.gz -o ~/assemblies/T4_spades
+megahit -1 trimmed/T4_trimmed_R1.fastq.gz -2 trimmed/T4_trimmed_R2.fastq.gz -o assemblies/T4_megahit
+spades.py -1 trimmed/T4_trimmed_R1.fastq.gz -2 trimmed/T4_trimmed_R2.fastq.gz -o assemblies/T4_spades
 
 ```
 
@@ -225,9 +225,32 @@ How many contigs did we get? How long?
 seqfu stats -n ~/assembly/*.fasta
 ```
 
-Here we will use [Megahit](https://github.com/voutcn/megahit) one of the most popular assemblers for Illumina reads and [Flye](https://github.com/mikolmogorov/Flye/blob/flye/) for long reads. We'll also give [hybracter](https://github.com/gbouras13/hybracter) a try, which is a pipeline for long-read first assembly of bacterial genomes. 
+## :six:  Long-Read Assembly
 
-## :six: [Optional] PhageTerm analysis
+For long-read assemblies, we will use [Flye](https://github.com/fenderglass/Flye), which is a reliable tool for assembling long reads from Nanopore or PacBio sequencing technologies. Let's begin by creating a new environment for Flye and installing it via conda.
+
+```bash
+# Install Flye in a new environment
+mamba create -n flye -c bioconda flye
+
+# Activate the Flye environment
+conda activate flye
+```
+
+Now, we can run Flye to assemble our Nanopore reads.
+
+```bash
+# Run Flye on the Nanopore reads
+flye --nano-raw trimmed/T4-ONT_filtered.fastq.gz --genome-size 168k --threads 8 --out-dir assemblies/T4_flye
+```
+
+You can modify the `--genome-size` parameter based on the expected genome size (for example, 40k for T7 or 168k for T4). Once Flye has finished, you should have a directory with the assembly and associated log files.
+
+## :seven: Hybrid-Assembly
+
+For hybrid assemblies (those that use long and short reads). We will start with Unicycler
+
+## :eight: [Optional] PhageTerm analysis
 
 [PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) will analyse the coverage of the raw reads across 
 the assembly to evaluate the phage genome structure.
