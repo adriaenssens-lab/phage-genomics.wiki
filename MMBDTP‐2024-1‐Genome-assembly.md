@@ -237,7 +237,7 @@ You can check for the presence of this file:
 # Check the output directory for the .gfa file
 ls assemblies/T4_shovill/
 ```
-To visualise the assembly graph, open Bandage on your local machine or server with a graphical interface:
+To visualise the assembly graph, open Bandage on your local machine:
 
 1. Launch Bandage from your terminal or desktop menu.
 2. In the Bandage interface, click on File and then Load Graph.
@@ -264,6 +264,8 @@ flye --nano-raw trimmed/T4-ONT_filtered.fastq.gz --genome-size 168k --threads 8 
 ```
 
 You can modify the `--genome-size` parameter based on the expected genome size (for example, 40k for T7 or 168k for T4). Once Flye has finished, you should have a directory with the assembly and associated log files.
+
+Try running Seqfu and Bandage on these long-read assemblies to see how they compare to the short reads. Are there any differences? If so, why?
 
 ## :eight: Hybrid-Assembly
 
