@@ -74,86 +74,85 @@ that is a good way not to waste space in our system:
 fastq-dump --split-3 --gzip SRR1714822 -O ./raw_reads
 ```
 
-## :three: The tools we'll use
+## :three: Installing and Running Tools on the Notebook Server
 
-Evelien/Ryan to update the tools to be used. 
+Most bioinformatic programmes aren't a single stand alone tool, they're built on top of other programmes and libraries.
+Because these additional programmes/libraries are essential for the programme to run, they're called "dependencies".
+The version of these dependencies can vary from programme to programme.
 
-```bash
-# 2021 set of tools:
-# This will create the environment only specifying a set of packages and the resulting versions might vary
-mamba create -n ws skesa multiqc fastp unicycler spades prokka blast=2.9 eggnog-mapper biopython
+For example, programme x may need samtools v1.2.0 to be able to run,
+but programme y may need samtools v0.9.3 and programme y may be unable to run with samtools v1.2.0.
+
+For this reason, many bioinformatic tools are installed using a package manager.
+The most widely used are conda and mamba. These are helpful managers which install
+the specific versions you need and save them into their own space (an "environment").
+We can then "activate" this environment, so our system knows where to grab the correct versions of the dependencies.
+
+This is a very important concept in managing the installation/usage of different bioinformatic tools and it may be worth [reading further on this](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#activating-an-environment).
+
+## :four: Preliminary checks and Quality Control
+
+The programmes we want to use haven't yet been installed, but the package managers [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) and [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) are already installed, so we can use them immediately.
+
+Let's create our first environment as such:
+
+```{bash}
+mamba create -n qc_env seqfu multiqc kraken2 fastp filtlong nanoplot
+``` 
+
+The above command creates an environment named `qc_env` that contains the programmes [SeqFu](https://telatin.github.io/seqfu2/), [multiqc](https://github.com/MultiQC/MultiQC), [kraken2](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown), [fastp](https://github.com/OpenGene/fastp), [FiltLong](https://github.com/rrwick/Filtlong), and [NanoPlot](https://github.com/wdecoster/NanoPlot).
+
+As with any conda/mamba environment, you will need to activate the environment to use the programmes within:
+
+```{bash}
+conda activate qc_env
+```  
+
+Let's run SeqFu stats to get some info on the reads (note that you may need to modify the paths as appropriate for your own data organisation and file names...):
+
+```{bash}
+seqfu stats --multiqc data/stats_mqc.txt raw_reads/*/*gz
+```
+(note that if `data` doesn't exist, you may need to make it with mkdir!)
+
+We can then use FastP to trim our reads, removing adapter sequences and low-quality reads:
+
+```{bash}
+mkdir -p trimmed
+
+# This is a single command split across multiple lines! Copy/paste the full command!
+
+fastp --detect_adapter_for_pe --json trimmed/T4.fastp.json -w 4 -q 20 \
+  -i raw_reads/illumina/T4_R1.fastq.gz -I  raw_reads/illumina/T4_R2.fastq.gz \
+  -o  trimmed/T4_trimmed_R1.fastq.gz -O trimmed/T4_trimmed_R2.fastq.gz 
 ```
 
-```bash
-# tools used for qc checks
-conda create -n checks
-conda activate checks
-mamba install mamba install -c conda-forge -c bioconda "seqfu>1.10" fastqc multiqc fastp
+💡 Note that the json file must end with `.fastp.json` to be recognised by fastp
+
+##RYAN EDIT FROM HERE
+
+NANOPLOT STUFF!!!!!
+
+And kraken2?
+Results won't likely tell us much, but let's have a look as we already have it installed...
+
+```{bash}
+# Create a directory to store Kraken2 reports
+mkdir -p kraken
+
+# Run Kraken2 for your sample
+kraken2 --db /shared/public/db/kraken2/standard_8gb/2024-01-12 --threads 4 --paired --report kraken/T4_illumina.tsv trimmed/T4_trimmed_R{1,2}.fastq.gz > /dev/null
 ```
 
-## :four: Preliminary checks
+We can now make a quick MultiQC report to look at some of what we've done so far. This will need the directories where the SeqFu, FastP and Kraken outputs are found:
 
-### Read stats
-First, let's count the number of reads in our Illumina dataset with
-[seqfu stats](https://telatin.github.io/seqfu2/tools/stats.html), which will
-also print some statistics on the read lengths (`-n` will enable a  _nice_ user-friendly output,
-otherwise we can use `--csv` to copy and paste to a spreadsheet):
-
-```bash
-seqfu stats -n ~/raw_data/illumina/*.fastq.gz
+```{bash}
+multiqc -o report data/ trimmed/ kraken/
 ```
 
-We can similarly proceed with the long reads:
+We can then download the report file using the file browser (top left of screen), and open the report using an internet browser (e.g. Chrome)
 
-```bash
-seqfu stats -n ~/raw_data/ont/*.fastq.gz
-```
 
-### Quality profiles
-
-The quality profile of reads can be also source of some information.
-There are several aspects that can be considered but an easy start is to 
-check the average [reads quality scores](https://en.wikipedia.org/wiki/Phred_quality_score).
-
-A well-known package to profile the quality scores of FASTQ datasets is
-[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).
-
-```bash
-# Let's create a directory where to store the output files
-mkdir ~/qc
-
-# Let's run the fastQC on Illumina reads
-fastqc -o ~/qc ~/raw_data/illumina/*.fastq.gz
-
-# [OPTIONAL] Profiling Nanopore reads requires more threads
-fastqc -o ~/qc ~/raw_data/ont/*.fastq.gz --threads 4
-```
-
-:mag: To check what the reports look like, click on the HTML file from the notebook file navigation pane.
-
-### Quality filtering
-
-If we want to either discard very noisy reads, or trim the reads where the quality degrades,
-we can use tools like [fastp](https://github.com/OpenGene/fastp).
-
-:bulb: Fastp also produces nice reports of the quality before and after the filtering, making
-FastQC not necessary.
-
-Our datasets are fine enough, but we can try a bit of trimming. For long commands remember that 
-we can add a `\` to prevent the linebreak to be interpreted as "Run the command".
-
-```bash
-# first create the directory in which the filtered reads will be saved
-mkdir ~/filtered
-
-fastp -i ~/raw_data/illumina/T4_R1.fastq.gz -I ~/raw_data/illumina/T4_R2.fastq.gz \
-  -o filtered/T4_R1.fq.gz -O filtered/T4_R2.fq.gz \
-  --length_required 100  --detect_adapter_for_pe  \
-  --cut_mean_quality 25  \
-  --cut_front --cut_tail -j qc/T4.json -h qc/T4.html
-```
-
-:mag: You can check the HTML report same as before. Remember where you saved it!
 
 
 ## :five:  Assembly 
