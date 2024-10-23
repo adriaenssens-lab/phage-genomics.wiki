@@ -177,16 +177,30 @@ We can then download the report file using the file browser (top left of screen)
 
 ## :five:  Assembly 
 
-There are several tools for the _de novo_ assembly of short and long reads. 
+There are several tools for the _de novo_ assembly of short and long reads. For short reads, the two most commonly used assemblers are [Megahit](https://github.com/voutcn/megahit) and [SPAdes](https://ablab.github.io/spades/installation.html). As a first choice, I typically use [Shovill](https://github.com/tseemann/shovill) which is a "wrapper" around SPAdes. In brief, Shovill downsamples reads to a sensible depth and then tries to optimise an assembly using SPAdes. This is what we will start with:
 
-Here we will use [Megahit](https://github.com/voutcn/megahit) one of the most popular assemblers for Illumina reads and [Flye](https://github.com/mikolmogorov/Flye/blob/flye/) for long reads. We'll also give [hybracter](https://github.com/gbouras13/hybracter) a try, which is a pipeline for long-read first assembly of bacterial genomes. 
+```{bash}
+# Create a directory to store the assemblies
+mkdir -p assemblies
+
+#Create a new environment for shovill!
+mamba create -n shovill -c conda-forge -c bioconda -c defaults shovill
+
+#Activate said environment...
+conda activate shovill
+
+#And run Shovill!
+shovill --outdir assemblies/T4_shovill --R1 trimmed/T4_trimmed_R1.fastq.gz --R2 trimmed/T4_trimmed_R2.fastq.gz
+```
+
+Alternatively, we can use [Megahit](https://github.com/voutcn/megahit) one of the most popular assemblers for Illumina reads and [Flye](https://github.com/mikolmogorov/Flye/blob/flye/) for long reads. We'll also give [hybracter](https://github.com/gbouras13/hybracter) a try, which is a pipeline for long-read first assembly of bacterial genomes. 
 
 ```bash
 # installation of tools
 conda create -n megahit
 mamba install -c bioconda megahit
 ```
-Alternatively, we will use [SPAdes](https://ablab.github.io/spades/installation.html) which is very good at assembling phage genomes. 
+Or... [SPAdes](https://ablab.github.io/spades/installation.html) which is very good at assembling phage genomes. 
 
 ```bash
 # we can download the latest version of SPAdes from the github page. 
@@ -200,15 +214,10 @@ cd SPAdes-4.0.0-Linux/bin/
 [How to add a directory to the path in Ubuntu?](https://askubuntu.com/questions/60218/how-to-add-a-directory-to-the-path)
 
 ```bash
-# First we will create an output directory
-mkdir ~/assemblies
-
-# Then we can run the assembler on our "filtered" T4 reads
+#Usage looking like this
 megahit -1 ~/filtered/T4_R1.fq.gz -2 ~/filtered/T4_R2.fq.gz -o ~/assemblies/T4_megahit
 spades.py -1 ~/filtered/T4_R1.fq.gz -2 ~/filtered/T4_R2.fq.gz -o ~/assemblies/T4_spades
 
-# and the original T7 reads
-spades.py -1 ~/raw_data/illumina/T7_R1.fastq.gz -2 ~/raw_data/illumina/T7_R2.fastq.gz -o ~/assemblies/T7_spades
 ```
 
 How many contigs did we get? How long?
@@ -216,6 +225,8 @@ How many contigs did we get? How long?
 ```bash
 seqfu stats -n ~/assembly/*.fasta
 ```
+
+Here we will use [Megahit](https://github.com/voutcn/megahit) one of the most popular assemblers for Illumina reads and [Flye](https://github.com/mikolmogorov/Flye/blob/flye/) for long reads. We'll also give [hybracter](https://github.com/gbouras13/hybracter) a try, which is a pipeline for long-read first assembly of bacterial genomes. 
 
 ## :six: [Optional] PhageTerm analysis
 
