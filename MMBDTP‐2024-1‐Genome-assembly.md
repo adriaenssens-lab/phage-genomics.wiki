@@ -40,6 +40,13 @@ Dr. Teagan Brown (formerly from Evelien's lab) prepared DNA for sequencing from 
 
 :bulb: These datasets are in our server in a shared directory: ...
 
+`/shared/team/masterclass/viral_genomics/raw_reads`
+
+I can create a symbolic link to these reads in my own directory as such:
+
+`ln -s /shared/team/masterclass/viral_genomics/raw_reads/ /shared/team/users/{your_name}/`
+
+This doesn't copy the files. Instead, it tells the computer where to find them
 
 ### [Optional] From public datasets
 
