@@ -269,9 +269,45 @@ Try running Seqfu and Bandage on these long-read assemblies to see how they comp
 
 ## :eight: Hybrid-Assembly
 
-For hybrid assemblies (those that use long and short reads). We will start with Unicycler
+For hybrid assemblies, which combine both short and long reads, we will use [Unicycler](https://github.com/rrwick/Unicycler), a powerful tool that integrates both types of data to produce high-quality assemblies.
 
-## :nine: [Optional] PhageTerm analysis
+```bash
+# Install Unicycler in a new environment
+mamba create -n unicycler -c bioconda unicycler
+
+# Activate the Unicycler environment
+conda activate unicycler
+```
+
+Assembly then requires both read types:
+```bash
+unicycler -1 trimmed/T4_trimmed_R1.fastq.gz -2 trimmed/T4_trimmed_R2.fastq.gz \
+  -l trimmed/T4-ONT_filtered.fastq.gz --out assemblies/T4_unicycler --threads 8
+```
+Seqfu and Bandage again!
+
+## :nine: Basically all of the above but in one command? Yes, please
+
+If you want to streamline the entire assembly process for both short and long reads (including quality control, assembly, and basic visualisation), you can use a tool like [Hybracter](https://github.com/dcarrolls/hybracter). Hybracter automates hybrid assemblies by integrating both short and long reads, performing quality control, assembly, and even post-assembly visualisation all in one command.
+
+First, let’s install Hybracter:
+```bash
+# Install Hybracter using conda
+mamba create -n hybracter -c bioconda hybracter
+
+# Activate the Hybracter environment
+conda activate hybracter
+```
+
+Once Hybracter is installed, running it is simple. You only need to provide the paths to your short-read (Illumina) and long-read (Nanopore) data.
+
+```bash
+# Run Hybracter for hybrid assembly
+hybracter -1 trimmed/T4_trimmed_R1.fastq.gz -2 trimmed/T4_trimmed_R2.fastq.gz \
+  -l trimmed/T4-ONT_filtered.fastq.gz -o assemblies/T4_hybracter --threads 8
+```
+
+## :one: :zero: [Optional] PhageTerm analysis
 
 [PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) will analyse the coverage of the raw reads across 
 the assembly to evaluate the phage genome structure.
