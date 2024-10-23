@@ -219,13 +219,32 @@ spades.py -1 trimmed/T4_trimmed_R1.fastq.gz -2 trimmed/T4_trimmed_R2.fastq.gz -o
 
 ```
 
-How many contigs did we get? How long?
+## :six: Assembly Quality-Control
+You can check the statistics of the resulting assembly using the following command:
 
 ```bash
-seqfu stats -n ~/assembly/*.fasta
+seqfu stats -n assemblies/T4_shovill/contigs.fa 
 ```
 
-## :six:  Long-Read Assembly
+After completing your short-read assembly (for example, using Shovill, SPAdes, or Megahit), you may want to visualize the assembly graph to understand how the assembly is structured and to explore unresolved contigs or connections. For this, we will use [Bandage](https://rrwick.github.io/Bandage/), a tool designed to visualise assembly graphs in an intuitive way.
+
+First, you'll need to install Bandage. Since Bandage is a graphical tool, you'll need to run it on your local machine. It can be installed from [Bandage](https://rrwick.github.io/Bandage/).
+
+The assembly graph is typically generated during the assembly process and is output as a .gfa file. For example, if you used Shovill, the assembly graph will be saved as contigs.gfa in the output directory.
+
+You can check for the presence of this file:
+```bash
+# Check the output directory for the .gfa file
+ls assemblies/T4_shovill/
+```
+To visualise the assembly graph, open Bandage on your local machine or server with a graphical interface:
+
+1. Launch Bandage from your terminal or desktop menu.
+2. In the Bandage interface, click on File and then Load Graph.
+3. Select the .gfa file from your assembly.
+4. Once loaded, the assembly graph will appear. You can zoom in/out, drag to pan, and explore individual nodes (representing contigs) and edges (connections between contigs).
+
+## :seven:  Long-Read Assembly
 
 For long-read assemblies, we will use [Flye](https://github.com/fenderglass/Flye), which is a reliable tool for assembling long reads from Nanopore or PacBio sequencing technologies. Let's begin by creating a new environment for Flye and installing it via conda.
 
@@ -246,11 +265,11 @@ flye --nano-raw trimmed/T4-ONT_filtered.fastq.gz --genome-size 168k --threads 8 
 
 You can modify the `--genome-size` parameter based on the expected genome size (for example, 40k for T7 or 168k for T4). Once Flye has finished, you should have a directory with the assembly and associated log files.
 
-## :seven: Hybrid-Assembly
+## :eight: Hybrid-Assembly
 
 For hybrid assemblies (those that use long and short reads). We will start with Unicycler
 
-## :eight: [Optional] PhageTerm analysis
+## :nine: [Optional] PhageTerm analysis
 
 [PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) will analyse the coverage of the raw reads across 
 the assembly to evaluate the phage genome structure.
