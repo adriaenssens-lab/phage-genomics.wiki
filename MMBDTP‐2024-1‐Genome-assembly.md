@@ -342,7 +342,7 @@ The report on phage T7 is more interesting, as it detected a high coverage regio
 
 :book: We have a stand-alone tutorial on [PhageTerm](PhageTerm-installation-notes)
 
-## :seven: Reorienting the genome based on PhageTerm
+## :one: :one: Reorienting the genome based on PhageTerm
 You can use `seqfu` to reverse complement, restart or both. 
 
 ```bash
