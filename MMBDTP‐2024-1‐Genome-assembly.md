@@ -197,8 +197,7 @@ Alternatively, we can use [Megahit](https://github.com/voutcn/megahit) one of th
 
 ```bash
 # installation of tools
-conda create -n megahit
-mamba install -c bioconda megahit
+mamba create -n megahit -c bioconda megahit
 ```
 Or... [SPAdes](https://ablab.github.io/spades/installation.html) which is very good at assembling phage genomes. 
 
