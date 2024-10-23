@@ -38,7 +38,7 @@ Dr. Teagan Brown (formerly from Evelien's lab) prepared DNA for sequencing from 
 [phage T7](https://en.wikipedia.org/wiki/T7_phage). The raw data is 
 [**available on Zenodo**](https://doi.org/10.5281/zenodo.5702366).
 
-:bulb: These datasets are in our server in a shared directory: ...
+:bulb: These datasets are in our server in a shared directory:
 
 `/shared/team/masterclass/viral_genomics/raw_reads`
 
@@ -142,6 +142,14 @@ As fastp was written for short reads, we will handle our Nanopore data slightly 
 NanoPlot -t 4 --fastq raw_reads/nanopore/T4-ONT.fastq.gz --prefix T4 -o nanoplots
 ```
 
+Nanopore assemblies typically perform best around 100x coverage (i.e. a depth of 100 reads mapping to the genome). This means for a genome of 40,000 bases such as T7, we would want 4,000,000 bases of reads. We can downsample our Nanopore data using FiltLong as such:
+
+```{bash}
+filtlong --target_bases 4000000 raw_reads/nanopore/T7-ONT.fastq.gz | gzip > trimmed/T7-ONT_filtered.fastq.gz
+```
+
+T4 has a genome of ~168,000 bases (I'll let you work that one out)...
+
 And kraken2?
 Results won't likely tell us much, but let's have a look as we already have it installed...
 
@@ -155,7 +163,7 @@ kraken2 --db /shared/public/db/kraken2/standard_8gb/2024-01-12 --threads 4 --pai
 Similarly for the long reads...
 
 ```{bash}
-kraken2 --db /shared/public/db/kraken2/standard_8gb/2024-01-12 --threads 4 --report kraken/T4_ONT.tsv raw_reads/nanopore/T4-ONT.fastq.gz > /dev/null
+kraken2 --db /shared/public/db/kraken2/standard_8gb/2024-01-12 --threads 4 --report kraken/T4_ONT.tsv trimmed/T4-ONT_filtered.fastq.gz > /dev/null
 ```
 
 We can now make a quick MultiQC report to look at some of what we've done so far. This will need the directories where the SeqFu, FastP, Kraken and NanoPlot outputs are found:
@@ -164,9 +172,7 @@ We can now make a quick MultiQC report to look at some of what we've done so far
 multiqc -o report data/ trimmed/ kraken/ nanoplots/
 ```
 
-We can then download the report file using the file browser (top left of screen), and open the report using an internet browser (e.g. Chrome)
-
-
+We can then download the report file using the file browser (top left of screen), and open the report using an internet browser (e.g. Chrome). Take some time to play around with this (and the individual NanoPlot outputs, as they contain lots of information and figures).
 
 
 ## :five:  Assembly 
