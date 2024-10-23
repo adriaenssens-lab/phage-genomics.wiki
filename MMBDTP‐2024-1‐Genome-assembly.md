@@ -115,7 +115,7 @@ seqfu stats --multiqc data/stats_mqc.txt raw_reads/*/*gz
 ```
 (note that if `data` doesn't exist, you may need to make it with mkdir!)
 
-We can then use FastP to trim our reads, removing adapter sequences and low-quality reads:
+We can then use FastP to trim our Illumina reads, removing adapter sequences and low-quality reads:
 
 ```{bash}
 mkdir -p trimmed
@@ -129,9 +129,11 @@ fastp --detect_adapter_for_pe --json trimmed/T4.fastp.json -w 4 -q 20 \
 
 💡 Note that the json file must end with `.fastp.json` to be recognised by fastp
 
-##RYAN EDIT FROM HERE
+As fastp was written for short reads, we will handle our Nanopore data slightly differently. First using NanoPlot:
 
-NANOPLOT STUFF!!!!!
+```{bash}
+NanoPlot -t 4 --fastq raw_reads/nanopore/T4-ONT.fastq.gz --prefix T4 -o nanoplots
+```
 
 And kraken2?
 Results won't likely tell us much, but let's have a look as we already have it installed...
@@ -143,11 +145,16 @@ mkdir -p kraken
 # Run Kraken2 for your sample
 kraken2 --db /shared/public/db/kraken2/standard_8gb/2024-01-12 --threads 4 --paired --report kraken/T4_illumina.tsv trimmed/T4_trimmed_R{1,2}.fastq.gz > /dev/null
 ```
-
-We can now make a quick MultiQC report to look at some of what we've done so far. This will need the directories where the SeqFu, FastP and Kraken outputs are found:
+Similarly for the long reads...
 
 ```{bash}
-multiqc -o report data/ trimmed/ kraken/
+kraken2 --db /shared/public/db/kraken2/standard_8gb/2024-01-12 --threads 4 --report kraken/T4_ONT.tsv raw_reads/nanopore/T4-ONT.fastq.gz > /dev/null
+```
+
+We can now make a quick MultiQC report to look at some of what we've done so far. This will need the directories where the SeqFu, FastP, Kraken and NanoPlot outputs are found:
+
+```{bash}
+multiqc -o report data/ trimmed/ kraken/ nanoplots/
 ```
 
 We can then download the report file using the file browser (top left of screen), and open the report using an internet browser (e.g. Chrome)
