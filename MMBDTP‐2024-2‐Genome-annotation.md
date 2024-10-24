@@ -52,6 +52,8 @@ pharokka_plotter.py -i my_virus.fa -o my_virus_pharokka
 ```
 `-i` corresponds to the fasta file and `-o` corresponds to the pharokka output directory we just made
 
+Sometimes this script fails to properly find the input files. Instead of `-o` you may need to use `--gff` and `--genbank`
+
 ### Visualisation with UGene
 I (Evelien) sometimes use [UniPro UGene](https://doc.ugene.net/wiki/display/UM38/Unipro+UGENE+User+Manual) for visualisation and data exploration. I am in no way affiliated with this programme, but do enjoy using it.  
   
@@ -81,6 +83,8 @@ IMPORTANT: This method of reorienting the genome assumes that the assembly is ot
 
 
 ## 4️⃣ : Improving the functional annotations with Phold
+
+Phold used for this...
 
 ### [Optional] Curating the CDS annotations
 ⚠️ Download the latest `.gbk` file you made to your computer and open it in UGene as shown before. 
