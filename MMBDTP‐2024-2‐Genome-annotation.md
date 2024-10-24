@@ -227,3 +227,5 @@ mamba create -n bakta -c conda-forge -c bioconda bakta
 
 conda activate bakta
 ```
+
+Compare the annotations of all the tools we've used. Which one do you think has worked best? Why?
