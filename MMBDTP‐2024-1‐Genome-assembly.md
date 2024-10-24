@@ -319,7 +319,7 @@ echo "my_tasty_phage" >phage_contig_name.txt
 seqfu list phage_contig_name.txt assembly.fasta >my_phage_contig.fa
 ```
 
-## :one: :two: [Optional] PhageTerm analysis
+## :one: :one: [Optional] PhageTerm analysis
 
 [PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) will analyse the coverage of the raw reads across 
 the assembly to evaluate the phage genome structure.
@@ -354,7 +354,7 @@ The report on phage T7 is more interesting, as it detected a high coverage regio
 
 :book: We have a stand-alone tutorial on [PhageTerm](PhageTerm-installation-notes)
 
-## :one: :one: Reorienting the genome based on PhageTerm
+## :one: :two: Reorienting the genome based on PhageTerm
 You can use `seqfu` to reverse complement, restart or both. 
 
 ```bash
