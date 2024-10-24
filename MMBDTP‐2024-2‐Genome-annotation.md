@@ -86,7 +86,17 @@ IMPORTANT: This method of reorienting the genome assumes that the assembly is ot
 
 ## 4️⃣ : Improving the functional annotations with Phold
 
-Phold used for this...
+Once you have predicted the CDSs in your phage genome, you can refine and improve the functional annotations by using [Phold](https://github.com/gbouras13/phold). Phold is a powerful tool for predicting protein folds and performing structural homology searches, which can help annotate hypothetical proteins and those with no known function based on sequence similarity alone.
+
+Phold works by identifying structural similarities between your phage proteins and known protein structures, providing additional functional information for hypothetical or poorly characterized genes.
+
+```bash
+# Create an environment and install Phold
+mamba create -n phold -c bioconda -c conda-forge phold
+
+# Activate the environment
+conda activate phold
+```
 
 ### [Optional] Curating the CDS annotations
 ⚠️ Download the latest `.gbk` file you made to your computer and open it in UGene as shown before. 
