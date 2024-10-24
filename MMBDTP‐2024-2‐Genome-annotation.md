@@ -54,6 +54,8 @@ pharokka_plotter.py -i my_virus.fa -o my_virus_pharokka
 
 Sometimes this script fails to properly find the input files. Instead of `-o` you may need to use `--gff` and `--genbank`
 
+Can you customise the plot at all? For example, an informative title?
+
 ### Visualisation with UGene
 I (Evelien) sometimes use [UniPro UGene](https://doc.ugene.net/wiki/display/UM38/Unipro+UGENE+User+Manual) for visualisation and data exploration. I am in no way affiliated with this programme, but do enjoy using it.  
   
