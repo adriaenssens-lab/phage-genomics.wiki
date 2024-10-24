@@ -47,11 +47,10 @@ Let's take some time looking at the output files!
 After annotating, we can visualise the annotations using pharokka_plotter.py
 
 ```bash
-#-i corresponds to the fasta file and -o corresponds to the pharokka output directory we just made
-
 #Running the plotter
 pharokka_plotter.py -i my_virus.fa -o my_virus_pharokka
 ```
+`-i` corresponds to the fasta file and `-o` corresponds to the pharokka output directory we just made
 
 ### Visualisation with UGene
 I (Evelien) sometimes use [UniPro UGene](https://doc.ugene.net/wiki/display/UM38/Unipro+UGENE+User+Manual) for visualisation and data exploration. I am in no way affiliated with this programme, but do enjoy using it.  
