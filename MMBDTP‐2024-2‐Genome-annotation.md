@@ -36,7 +36,7 @@ pharokka.py -i <phage fasta file> -o <output directory> -d /shared/team/db/pharo
 #Invoke the help menu to look at all of the options
 pharokka.py --help
 
-#Ryan likes to modify -p and -l. It's also important to understand -g
+#Ryan likes to modify -p and -l (especially when large numbers of genomes are concerned). It's also important to understand -g
 ``` 
 Let's take some time looking at the output files!
 
