@@ -198,9 +198,11 @@ At this point, we're suggesting you check out the guidance by NCBI in the [The G
 While Pharokka is a phage-optimised tool, you may want to try other general annotation tools like Prokka and Bakta. Both of these tools are widely used for bacterial genomes but can also be used for phage genomes, providing alternative annotations for comparison.
 
 **Option 1: Annotation with Prokka**
+
 [Prokka](https://github.com/tseemann/prokka) is a popular tool for prokaryotic genome annotation and can be applied to bacteriophages. It uses a comprehensive set of databases and gene callers, and although it is not phage-specific, it can still provide useful annotations for phage genomes.
 
 Step 1: Install Prokka
+
 Prokka can be easily installed using conda:
 
 ```bash
