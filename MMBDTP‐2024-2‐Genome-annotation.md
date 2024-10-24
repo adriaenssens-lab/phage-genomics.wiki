@@ -122,9 +122,10 @@ The changes you may make to CDS annotations can include:
 ## 5️⃣ Adding additional functional information
 
 We can update the predictions manually by incorporating data from BLAST and from HMM searches. There are a couple of different ways of performing these searches:
-1. Using the BLAST interface of [NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi). Make sure to limit your search to `viruses (taxid:10239)` or `Caudoviricetes (taxid:2731619)` for tailed phages, to reduce computational demands. The entire nucleotide or protein database can be used in cases where no homology is found, but might not yield a result. 
-2. Using [HHPred](https://toolkit.tuebingen.mpg.de/tools/hhpred) or [HHBlits](https://toolkit.tuebingen.mpg.de/tools/hhblits) from the University of Tübingen Bioinformatics Toolkit
-3. The [STEP3](https://step3.erc.monash.edu/) virion prediction tool from Monash University 
+1. Uploading your translated CDS sequences (.faa file) to [eggNOG mapper](http://eggnog-mapper.embl.de/). Choose "Proteins", upload your file and include your email address. No parameters need changing. This makes a useful excel or csv file for functional annotations of your sequences.
+2. Using the BLAST interface of [NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi). Make sure to limit your search to `viruses (taxid:10239)` or `Caudoviricetes (taxid:2731619)` for tailed phages, to reduce computational demands. The entire nucleotide or protein database can be used in cases where no homology is found, but might not yield a result. 
+3. Using [HHPred](https://toolkit.tuebingen.mpg.de/tools/hhpred) or [HHBlits](https://toolkit.tuebingen.mpg.de/tools/hhblits) from the University of Tübingen Bioinformatics Toolkit
+4. The [STEP3](https://step3.erc.monash.edu/) virion prediction tool from Monash University 
 
 We can also add other information on features to the CDS annotations, such as prediction of transmembrane domains with [Phobius](https://phobius.sbc.su.se/), [TMHMM](https://services.healthtech.dtu.dk/service.php?TMHMM-2.0) or signal peptides with [SignalP](https://services.healthtech.dtu.dk/service.php?SignalP-5.0). 
 
