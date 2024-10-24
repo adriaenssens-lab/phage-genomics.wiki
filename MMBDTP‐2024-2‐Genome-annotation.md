@@ -226,6 +226,11 @@ Installation, again, is nice and simple.
 mamba create -n bakta -c conda-forge -c bioconda bakta
 
 conda activate bakta
+
+#With basic usage looking like this...
+bakta --db /shared/team/db/bakta/ --output my_phage_bakta assemblies/my_phage.fa
+
+#Use the help menu again. Are there any parameters you want to change?
 ```
 
 Compare the annotations of all the tools we've used. Which one do you think has worked best? Why?
