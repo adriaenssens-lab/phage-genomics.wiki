@@ -307,7 +307,19 @@ hybracter -1 trimmed/T4_trimmed_R1.fastq.gz -2 trimmed/T4_trimmed_R2.fastq.gz \
   -l trimmed/T4-ONT_filtered.fastq.gz -o assemblies/T4_hybracter --threads 8
 ```
 
-## :one: :zero: [Optional] PhageTerm analysis
+## :one: :zero: Extracting Phage Genome Only
+
+Does your assembly have more than one contig? If so, you will need to extract the contig which corresponds to your genome only. This can be done with a combination of bash and seqfu as such:
+
+```bash
+#Create a text file with the name of my contig
+echo "my_tasty_phage" >phage_contig_name.txt
+
+#Use seqfu list to extract the contig
+seqfu list phage_contig_name.txt assembly.fasta >my_phage_contig.fa
+```
+
+## :one: :two: [Optional] PhageTerm analysis
 
 [PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) will analyse the coverage of the raw reads across 
 the assembly to evaluate the phage genome structure.
