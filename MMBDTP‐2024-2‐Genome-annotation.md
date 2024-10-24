@@ -27,11 +27,16 @@ mamba create -n pharokka -c conda-forge -c bioconda pharokka
 #Activate the environment
 conda activate pharokka 
 ```
-Pharokka uses specific databases to perform its annotations. We have already placed them in one of the folders, so you don't have to download a large file. The path is XXX. 
+Pharokka uses specific databases to perform its annotations. We have already placed them in one of the folders, so you don't have to download a large file. The path is `/shared/team/db/pharokka/`. 
 
 ```bash
-# choose your own files here
-pharokka.py -i <phage fasta file> -o <output directory> -d <path/to/database_dir> -t <threads>
+#Basic usage looks like this
+pharokka.py -i <phage fasta file> -o <output directory> -d /shared/team/db/pharokka -t <threads> -g prodigal
+
+#Invoke the help menu to look at all of the options
+pharokka.py --help
+
+#Ryan likes to modify -p and -l. It's also important to understand -g
 ``` 
 Let's take some time looking at the output files!
 
