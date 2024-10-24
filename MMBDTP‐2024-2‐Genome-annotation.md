@@ -21,9 +21,11 @@ We will use the annotation tool [Pharokka](https://github.com/gbouras13/pharokka
 
 We can install this programme easily with conda.   
 ```bash
-conda create -n pharokka
+#Create the environment
+mamba create -n pharokka -c conda-forge -c bioconda pharokka
+
+#Activate the environment
 conda activate pharokka 
-mamba install -c bioconda pharokka
 ```
 Pharokka uses specific databases to perform its annotations. We have already placed them in one of the folders, so you don't have to download a large file. The path is XXX. 
 
