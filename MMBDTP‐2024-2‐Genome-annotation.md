@@ -92,11 +92,19 @@ Phold works by identifying structural similarities between your phage proteins a
 
 ```bash
 # Create an environment and install Phold
-mamba create -n phold -c bioconda -c conda-forge phold
+mamba create -n phold -c conda-forge -c bioconda phold 
 
 # Activate the environment
 conda activate phold
+
+#Usage requires the pharokka output as input
+phold run -i my_phage_pharokka/my_phage.gbk  -o my_phage_phold -t 8 -d /shared/team/db/phold
+
+#Having issues with finding the database? If so, can install it yourself using
+phold install
 ```
+
+Once this has finished, try running the `phold plot` function. It's similar to `pharokka_plotter.py`. You can then compare the two. Have any additional annotations been found?
 
 ### [Optional] Curating the CDS annotations
 ⚠️ Download the latest `.gbk` file you made to your computer and open it in UGene as shown before. 
