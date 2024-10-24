@@ -193,7 +193,25 @@ grep -v "/inference" PROKKA_T4.gbk > clean.gbk
 
 At this point, we're suggesting you check out the guidance by NCBI in the [The GenBank Submissions Handbook](https://www.ncbi.nlm.nih.gov/books/NBK51157/). We hope to update this with more practical tips and tricks soon. 
 
-  
+## :nine: [Optional] Comparing Other Annotation Pipelines
 
+While Pharokka is a phage-optimised tool, you may want to try other general annotation tools like Prokka and Bakta. Both of these tools are widely used for bacterial genomes but can also be used for phage genomes, providing alternative annotations for comparison.
 
- 
+**Option 1: Annotation with Prokka**
+[Prokka](https://github.com/tseemann/prokka) is a popular tool for prokaryotic genome annotation and can be applied to bacteriophages. It uses a comprehensive set of databases and gene callers, and although it is not phage-specific, it can still provide useful annotations for phage genomes.
+
+Step 1: Install Prokka
+Prokka can be easily installed using conda:
+
+```bash
+mamba create -n prokka -c conda-forge -c bioconda -c defaults prokka
+conda activate prokka
+
+#The most basic usage looks like this...
+prokka --outdir my_phage_prokka assemblies/my_phage.fa
+
+#Inspect the output. Have many things been annotated? If not, try adding HMMs for a specific viral database
+prokka --hmms /shared/team/db/PHROGs/all_phrogs.hmm --outdir my_phage_prokka assemblies/my_phage.fa
+
+#Has that changed anything?
+```
