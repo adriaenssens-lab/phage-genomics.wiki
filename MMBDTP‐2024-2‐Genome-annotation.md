@@ -215,3 +215,15 @@ prokka --hmms /shared/team/db/PHROGs/all_phrogs.hmm --outdir my_phage_prokka ass
 
 #Has that changed anything?
 ```
+
+**Option 2: Annotation with Bakta**
+
+Prokka has more recently been succeeded by [Bakta](https://github.com/oschwengers/bakta), another great and lightweight tool for annotating prokaryotic genomes.
+
+Installation, again, is nice and simple.
+
+```bash
+mamba create -n bakta -c conda-forge -c bioconda bakta
+
+conda activate bakta
+```
