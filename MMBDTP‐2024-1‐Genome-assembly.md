@@ -334,6 +334,8 @@ seqfu list phage_contig_name.txt assembly.fasta >my_phage_contig.fa
 [PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) will analyse the coverage of the raw reads across 
 the assembly to evaluate the phage genome structure.
 
+See the [Installation instructions for PhageTerm](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/wiki/PhageTerm-installation-notes) for how to install.
+
 ```bash
 PhageTerm -f /data/reads/illumina/T7_R1.fastq.gz \
    -p  /data/reads/illumina/T7_R2.fastq.gz \
