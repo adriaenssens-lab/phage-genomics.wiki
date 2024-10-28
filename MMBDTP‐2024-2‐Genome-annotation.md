@@ -228,7 +228,7 @@ mamba create -n bakta -c conda-forge -c bioconda bakta
 conda activate bakta
 
 #With basic usage looking like this...
-bakta --db /shared/team/db/bakta/ --output my_phage_bakta assemblies/my_phage.fa
+bakta --db /shared/team/db/bakta/db --output my_phage_bakta assemblies/my_phage.fa
 
 #Use the help menu again. Are there any parameters you want to change?
 ```
