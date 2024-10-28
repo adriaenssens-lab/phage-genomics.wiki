@@ -267,6 +267,12 @@ You can modify the `--genome-size` parameter based on the expected genome size (
 
 Try running Seqfu and Bandage on these long-read assemblies to see how they compare to the short reads. Are there any differences? If so, why?
 
+There are loads of other long-read assemblers that are worth trying if your first pass with Flye ever fails. There is: [canu](https://github.com/marbl/canu), [Raven](https://github.com/lbcb-sci/raven), [redbean/wtdbg2](https://github.com/ruanjue/wtdbg2), and [Uniccyler](https://github.com/rrwick/Unicycler) that uses [miniasm](https://github.com/lh3/miniasm) and [racon](https://github.com/isovic/racon). There are many others too, these are the first few that come to Ryan's mind.
+
+It's worth noting as well that long-read assemblies are still noisier/messier than short read, with higher rates of errors. Although this is getting better all the time. It's typical to polish long-read assemblies with the long reads using a tool such as [medaka](https://github.com/nanoporetech/medaka).
+
+Long-read assemblies can also be "polished" with short reads, assuming the same material/genome(s) have been sequenced. This can be done with [polypolish](https://github.com/rrwick/Polypolish) and [pypolca](https://github.com/gbouras13/pypolca).
+
 ## :eight: Hybrid-Assembly
 
 For hybrid assemblies, which combine both short and long reads, we will use [Unicycler](https://github.com/rrwick/Unicycler), a powerful tool that integrates both types of data to produce high-quality assemblies.
