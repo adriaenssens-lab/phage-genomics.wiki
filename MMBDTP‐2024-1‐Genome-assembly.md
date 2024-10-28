@@ -337,14 +337,14 @@ the assembly to evaluate the phage genome structure.
 See the [Installation instructions for PhageTerm](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/wiki/PhageTerm-installation-notes) for how to install.
 
 ```bash
-PhageTerm -f /data/reads/illumina/T7_R1.fastq.gz \
-   -p  /data/reads/illumina/T7_R2.fastq.gz \
-   -r ~/assembly/T7.fasta \
+python2 {path-to}/PhageTerm.py -f trimmed/T7_trimmed_R1.fastq.gz \
+   -p  trimmed/T7_trimmed_R2.fastq.gz \
+   -r assemblies/T7_shovill/contigs.fa \
    -c 4 -n T7
 
-PhageTerm -f /data/reads/illumina/T4_R1.fastq.gz \
-   -p  /data/reads/illumina/T4_R2.fastq.gz \
-   -r  ~/assembly/T4.fasta \
+python2 {path-to}/PhageTerm.py -f trimmed/T4_trimmed_R1.fastq.gz \
+   -p  trimmed/T4_trimmed_R2.fastq.gz \
+   -r assemblies/T4_shovill/contigs.fa \
    -c 4 -n T4
 ```
 
