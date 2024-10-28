@@ -311,9 +311,11 @@ Once Hybracter is installed, running it is simple. You only need to provide the 
 
 ```bash
 # Run Hybracter for hybrid assembly
-hybracter -1 trimmed/T4_trimmed_R1.fastq.gz -2 trimmed/T4_trimmed_R2.fastq.gz \
-  -l trimmed/T4-ONT_filtered.fastq.gz -o assemblies/T4_hybracter --threads 8
+hybracter -1 raw_reads/illumina/T4_R1.fastq.gz -2 raw_reads/illumina/T4_R2.fastq.gz \
+  -l raw_reads/nanopore/T4-ONT.fastq.gz -o assemblies/T4_hybracter --threads 8
 ```
+
+If you can't install this on the notebook (which I suspect we can't because of an annoying conda admin issue), you can run this online using Colab which is pretty cool! [Find it here](https://colab.research.google.com/github/gbouras13/hybracter/blob/main/run_hybracter.ipynb)
 
 ## :one: :zero: Extracting Phage Genome Only
 
