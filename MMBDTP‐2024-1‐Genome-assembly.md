@@ -269,6 +269,8 @@ Try running Seqfu and Bandage on these long-read assemblies to see how they comp
 
 There are loads of other long-read assemblers that are worth trying if your first pass with Flye ever fails. There is: [canu](https://github.com/marbl/canu), [Raven](https://github.com/lbcb-sci/raven), [redbean/wtdbg2](https://github.com/ruanjue/wtdbg2), and [Uniccyler](https://github.com/rrwick/Unicycler) that uses [miniasm](https://github.com/lh3/miniasm) and [racon](https://github.com/isovic/racon). There are many others too, these are the first few that come to Ryan's mind.
 
+If a single long-read assembler isn't resolving your chromosome/genome into a single contig, you can try [trycycler](https://github.com/rrwick/Trycycler)! This isn't a single assembler, rather a workflow that creates a consensus assembly out of multiple assemblies. If you're struggling to resolve a bacterial genome with a single tool, this is probably the way to go. However, there are many manual steps- so it's probably not scalable if you have 100's of genomes.
+
 It's worth noting as well that long-read assemblies are still noisier/messier than short read, with higher rates of errors. Although this is getting better all the time. It's typical to polish long-read assemblies with the long reads using a tool such as [medaka](https://github.com/nanoporetech/medaka).
 
 Long-read assemblies can also be "polished" with short reads, assuming the same material/genome(s) have been sequenced. This can be done with [polypolish](https://github.com/rrwick/Polypolish) and [pypolca](https://github.com/gbouras13/pypolca).
