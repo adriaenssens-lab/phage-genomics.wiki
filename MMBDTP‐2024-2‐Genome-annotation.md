@@ -237,7 +237,7 @@ Compare the annotations of all the tools we've used. Which one do you think has 
 
 ## :one: :zero: Identifying ARGs and Virulence Factors with Abricate
 
-Abricate is a tool for detecting antimicrobial resistance genes (ARGs) and virulence factors by scanning nucleotide sequences against various databases. It’s widely used for bacterial and phage genomes to assess potential pathogenicity or resistance factors.
+[Abricate](https://github.com/tseemann/abricate) is a tool for detecting antimicrobial resistance genes (ARGs) and virulence factors by scanning nucleotide sequences against various databases. It’s widely used for bacterial and phage genomes to assess potential pathogenicity or resistance factors.
 
 Install Abricate via conda:
 
@@ -257,4 +257,19 @@ And run abricate for ARGs and virulence factors (note that you may need to speci
 
 ```bash
 abricate my_phage.fa >abricate_results.tsv
+```
+
+## :one: :one: Visualising GenBank files with Clinker
+
+[Clinker](https://github.com/gamcil/clinker) is a powerful tool for visualising and comparing GenBank files, enabling you to quickly identify synteny and structural similarities across phage genomes.
+
+```bash
+mamba create -n clinker -c conda-forge -c bioconda clinker-py
+conda activate clinker
+```
+
+It can be used on multiple or individual GenBank format files as such:
+
+```bash
+clinker my_phage.gbff (or maybe gbk) -p my_plot.html
 ```
