@@ -277,3 +277,5 @@ clinker my_phage.gbff (or maybe gbk) -p my_plot.html
 ```
 
 Maybe you can include the archetypal T4 and T7 in your comparisons? How similar are our lab phages to the reference genomes? [NC_000866](https://www.ncbi.nlm.nih.gov/nuccore/NC_000866.4) and [NC_001604](https://www.ncbi.nlm.nih.gov/nuccore/NC_001604.1)
+
+Maybe annotate and include one of the assemblies too? Do the Illumina and Nanopore T7 assemblies have the same predicted genes?
