@@ -84,7 +84,7 @@ If you've had to perform these actions, you will have to rerun pharokka to proce
 IMPORTANT: This method of reorienting the genome assumes that the assembly is otherwise correct and circular, i.e. no assembler-based repeats at the ends of the original contig and no missing sections. Use read mapping and - if necessary - PCR for verification. 
 
 
-## 4️⃣ : Improving the functional annotations with Phold
+## 4️⃣ : Improving the functional annotations with Phold (maybe do this at the end of the day to run overnight. It's rapid with GPUs (~30 seconds) but it's very slow with CPU only and I assume we're all on CPU notebooks right now)
 
 Once you have predicted the CDSs in your phage genome, you can refine and improve the functional annotations by using [Phold](https://github.com/gbouras13/phold). Phold is a powerful tool for predicting protein folds and performing structural homology searches, which can help annotate hypothetical proteins and those with no known function based on sequence similarity alone.
 
