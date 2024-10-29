@@ -1,1 +1,1 @@
-_content managed by Evelien Adriaenssens_
+_content managed by Evelien Adriaenssens and Ryan Cook_
