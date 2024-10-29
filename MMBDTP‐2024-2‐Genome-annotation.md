@@ -130,7 +130,7 @@ We can update the predictions manually by incorporating data from BLAST and from
 3. Using [HHPred](https://toolkit.tuebingen.mpg.de/tools/hhpred) or [HHBlits](https://toolkit.tuebingen.mpg.de/tools/hhblits) from the University of Tübingen Bioinformatics Toolkit
 4. The [STEP3](https://step3.erc.monash.edu/) virion prediction tool from Monash University 
 
-We can also add other information on features to the CDS annotations, such as prediction of transmembrane domains with [Phobius](https://phobius.sbc.su.se/), [DeepTMHMM](https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/) or signal peptides with [SignalP](https://services.healthtech.dtu.dk/service.php?SignalP-5.0). 
+We can also add other information on features to the CDS annotations, such as prediction of transmembrane domains with [Phobius](https://phobius.sbc.su.se/), [TMHMM](https://services.healthtech.dtu.dk/services/TMHMM-2.0/), [DeepTMHMM](https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/) or signal peptides with [SignalP](https://services.healthtech.dtu.dk/service.php?SignalP-5.0). 
 
 All changes can be made in UGene using the `add` button or the `edit` buttons to add new qualifiers, features or change the names. 
 
