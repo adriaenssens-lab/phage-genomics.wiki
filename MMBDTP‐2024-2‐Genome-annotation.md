@@ -83,17 +83,7 @@ If you've had to perform these actions, you will have to rerun pharokka to proce
 
 IMPORTANT: This method of reorienting the genome assumes that the assembly is otherwise correct and circular, i.e. no assembler-based repeats at the ends of the original contig and no missing sections. Use read mapping and - if necessary - PCR for verification. 
 
-### [Optional] Curating the CDS annotations
-⚠️ Download the latest `.gbk` file you made to your computer and open it in UGene as shown before. 
 
-Take your time to scroll through the gene annotations in UGene. Zoom in to the predicted CDS so you can look for gaps. Verify that there aren't missing CDSs, by looking for unannotated stretches of sequence.   
-Make a note of locations where regulatory features may be present, e.g in the 5' end of a genome with defined ends, or in the intergenic region between CDSs on opposite strands.
-
-The changes you may make to CDS annotations can include:
-
-* extending the CDS by choosing a different initiation codon
-* reducing the size of the CDS by choosing a different initiation codon
-* adding (a) small CDS(s) in an unannotated region
 ### [Optional] Curating the CDS annotations
 ⚠️ Download the latest `.gbk` file you made to your computer and open it in UGene as shown before. 
 
