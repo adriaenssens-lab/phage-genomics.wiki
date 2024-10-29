@@ -193,7 +193,7 @@ grep -v "/inference" PROKKA_T4.gbk > clean.gbk
 
 At this point, we're suggesting you check out the guidance by NCBI in the [The GenBank Submissions Handbook](https://www.ncbi.nlm.nih.gov/books/NBK51157/). We hope to update this with more practical tips and tricks soon. 
 
-## :nine: [Optional] Comparing Other Annotation Pipelines
+## :nine: Comparing Other Annotation Pipelines
 
 While Pharokka is a phage-optimised tool, you may want to try other general annotation tools like Prokka and Bakta. Both of these tools are widely used for bacterial genomes but can also be used for phage genomes, providing alternative annotations for comparison.
 
@@ -234,3 +234,27 @@ bakta --db /shared/team/db/bakta/db --output my_phage_bakta assemblies/my_phage.
 ```
 
 Compare the annotations of all the tools we've used. Which one do you think has worked best? Why?
+
+## :one: :zero: Identifying ARGs and Virulence Factors with Abricate
+
+Abricate is a tool for detecting antimicrobial resistance genes (ARGs) and virulence factors by scanning nucleotide sequences against various databases. It’s widely used for bacterial and phage genomes to assess potential pathogenicity or resistance factors.
+
+Install Abricate via conda:
+
+```bash
+mamba create -n abricate -c conda-forge -c bioconda abricate
+conda activate abricate
+```
+
+Check everything is there:
+
+```bash
+abricate --check
+abricate --list
+```
+
+And run abricate for ARGs and virulence factors (note that you may need to specify the db for virulence factors):
+
+```bash
+abricate my_phage.fa >abricate_results.tsv
+```
