@@ -167,9 +167,11 @@ As far as we know, there are no tools looking for phage rho-dependent terminator
 ### Promoters
 Promoters are tricky, because there can be multiple different promoter sequence motifs within one phage, e.g. early, middle & late, or phage-specific promoters recognised by the phage RNA polymerase (if it encodes one). If the bacterial promoter sequences are well characterised, you can use these. Otherwise, a pattern recognition search upstream of each CDSs works best to find new promoters. 
   
-First, we'll need to extract the upstream sequences. We will use the script created by Andrea. 
+First, we'll need to extract the upstream sequences. We will use the script created by Andrea*
+
+*Andrea's script vanished, so using one written by Ryan at 09:36 this morning (needs pharokka env, or other env with biopython to run) 
 ```bash
-getUpstreamFromGbk -i prokka_T4/PROKKA_11152021.gbk  -o upstream_T4 -l 100 
+python /shared/team/masterclass/viral_genomics/scripts/getUpstreamFromGbk.py -i T4.gbk (or gbff) -o 100bp_upstream_T4_seqs.fa -l 100 
 ````
 
 Then we can use the output file to search for patterns using [MEME](https://meme-suite.org/meme/). 
