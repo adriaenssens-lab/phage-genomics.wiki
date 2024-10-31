@@ -74,7 +74,9 @@ We have pre-run the T7 genome with some selected genomes from NCBI Virus as an e
 Today I'm breaking the rules again by producing a conda environment with multiple things installed. I'm sorry, please don't do this in future:
 
 ```bash
-# Create the env mamba create -n taxon -c conda-forge -c bioconda mafft trimal iqtree
+# Create the env
+
+mamba create -n taxon -c conda-forge -c bioconda mafft trimal iqtree
 
 # Remember to activate it!
 conda activate taxon
