@@ -71,53 +71,10 @@ We have pre-run the T7 genome with some selected genomes from NCBI Virus as an e
 
 ## :three: A new environment for the taxonomer
 
-You are now familiar with _conda environments_ and how to create them.
-For this last day of the workshop, we prepared a new environment file with
-the tools for multiple sequence alignment and tree generation.
-
-Today we'll use this repository as the source of the environment file.
-
-1) **Check that you cloned the repository on day1** 
-
-If in your home you have a directory called _phage-annotation-workshop_
-you did so, and you can check this by:
+Today I'm breaking the rules again by producing a conda environment with multiple things installed. I'm sorry, please don't do this in future:
 
 ```bash
-cd ~/phage-annotation-workshop
-```
-
-If you don't find it:
-
-```bash
-# Go to your home directory first
-cd
-# Clone the repository
-git clone https://github.com/quadram-institute-bioscience/phage-annotation-workshop.git
-```
-
-2) **Update the repository**
-
-When you clone a repository you can retrieve the latest updates by entering the directory 
-and invoking _git pull_:
-
-```bash
-# Enter the repository directory
-cd ~/phage-annotation-workshop
-
-# Ask git to download changed files
-git pull
-```
-
-3) **Create the environment**
-
-Similarly to what we did on Day 1,
-we can use the newly added environment
-file to create the new environment:
-
-
-```bash
-# You will have now a taxon.yaml file to use as a recipe for a "taxon" environment
-mamba env create -n taxon --file ~/phage-annotation-workshop/scripts/taxon.yaml
+# Create the env mamba create -n taxon -c conda-forge -c bioconda mafft trimal iqtree
 
 # Remember to activate it!
 conda activate taxon
@@ -144,15 +101,6 @@ Use the protein sequence search function, refine your search to a manageable num
 
 The first step in building a phylogenetic tree is doing a multiple sequence alignment. There are many great tools out there that produce equivalent results. Today we will use MAFFT [version 7](https://doi.org/10.1093/molbev/mst010) on the VM.
 
-First, log in to your VM as during the previous days. 
-We have created a convenient conda environment with the tools you will use 
-
-```bash
-mamba env create -n taxon --file /data/tools/taxon.yaml
-conda activate taxon
-````
-
-We can now run MAFFT
 
 ```bash
 # to access help
