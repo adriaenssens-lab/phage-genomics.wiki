@@ -116,7 +116,7 @@ mafft  --auto {input_file} > {output_file}
 
 ### Checking the MSA
 
-There are a couple of ways to visualise MSAs. We can have a quick look on the command-line with `less`. We can also open the file in UGene to have a closer look and see whether there are any issues with the selection of proteins we have made. In UGene, we can delete sequences if necessary, or use this information to update the original file and redo the alignments. 
+There are a couple of ways to visualise MSAs. We can have a quick look on the command-line with `less`. We can also open the file in UGene to have a closer look and see whether there are any issues with the selection of proteins we have made. In UGene, we can delete sequences if necessary, or use this information to update the original file and redo the alignments. Ryan also likes to use [seaview](https://doua.prabi.fr/software/seaview) (but I understand the permissions issues and am sorry).
 
 ### Trimming the alignment
 
