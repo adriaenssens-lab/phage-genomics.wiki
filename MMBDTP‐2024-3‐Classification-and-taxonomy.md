@@ -2,6 +2,9 @@
 
 ## :one: Finding the closest relatives for your phage
 
+As a quick initial scan, we can determine if our phages are part of an existing species or genus using [taxmyphage](https://ptax.ku.dk/) (a commandline version is also available).
+
+
 ### Using NCBI Virus sequence searches
 When you only have a few genomes, and you are most comfortable with web-based searches, we can recommend [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/). 
 
@@ -63,7 +66,6 @@ cat T7_restart.fasta T7-likes.fasta > T7_viridic.fasta
 When running VIRIDIC, create a project first, this will check the
 validity of the uploaded FASTA file. Then click run. 
 
-I decided to add the link to taxmyphage to this page but wasn't sure where best to add it, so [here it is if you're interested](https://ptax.ku.dk/).
 
 ### VIRIDIC output
 
