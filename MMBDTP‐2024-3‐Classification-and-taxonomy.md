@@ -63,6 +63,8 @@ cat T7_restart.fasta T7-likes.fasta > T7_viridic.fasta
 When running VIRIDIC, create a project first, this will check the
 validity of the uploaded FASTA file. Then click run. 
 
+I decided to add the link to taxmyphage to this page but wasn't sure where best to add it, so [here it is if you're interested](https://ptax.ku.dk/).
+
 ### VIRIDIC output
 
 We have pre-run the T7 genome with some selected genomes from NCBI Virus as an example to investigate available from our [repository of day 3](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/tree/main/day_3).
