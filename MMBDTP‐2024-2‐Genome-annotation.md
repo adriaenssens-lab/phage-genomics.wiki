@@ -31,7 +31,7 @@ Pharokka uses specific databases to perform its annotations. We have already pla
 
 ```bash
 #Basic usage looks like this
-pharokka.py -i <phage fasta file> -o <output directory> -d /shared/team/db/pharokka -t <threads> -g prodigal
+pharokka.py -i <phage fasta file> -o <output directory> -d /shared/team/db/pharokka_db -t <threads> -g prodigal
 
 #Invoke the help menu to look at all of the options
 pharokka.py --help
