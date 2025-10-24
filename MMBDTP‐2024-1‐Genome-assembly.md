@@ -68,7 +68,8 @@ Then we can use a program called `fastq-dump` to download data from the SRA.
 First, we need to install it from the BioConda channel as:
 
 ```bash
-conda install -c bioconda -c conda-forge sra-tools
+mamba create -n sra -c bioconda -c conda-forge sra-tools
+conda activate sra
 ```
 
 Finally, we can download the raw reads providing the accession number.
