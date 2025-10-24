@@ -302,17 +302,19 @@ If you want to streamline the entire assembly process for both short and long re
 First, let’s install Hybracter:
 ```bash
 # Install Hybracter using conda
-mamba create -n hybracter -c bioconda hybracter
+mamba create -n hybracterENV -c bioconda -c conda-forge hybracter --channel-priority flexible
 
 # Activate the Hybracter environment
-conda activate hybracter
+conda activate hybracterENV
+
+hybracter install
 ```
 
 Once Hybracter is installed, running it is simple. You only need to provide the paths to your short-read (Illumina) and long-read (Nanopore) data.
 
 ```bash
 # Run Hybracter for hybrid assembly
-hybracter -1 raw_reads/illumina/T4_R1.fastq.gz -2 raw_reads/illumina/T4_R2.fastq.gz \
+hybracter hybrid-single -1 raw_reads/illumina/T4_R1.fastq.gz -2 raw_reads/illumina/T4_R2.fastq.gz \
   -l raw_reads/nanopore/T4-ONT.fastq.gz -o assemblies/T4_hybracter --threads 8
 ```
 
