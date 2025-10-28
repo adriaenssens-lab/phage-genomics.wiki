@@ -286,3 +286,12 @@ clinker genbank_files_directory/*.gbff (or maybe gbk) -p comparison_plot.html
 Maybe you can include the archetypal T4 and T7 in your comparisons? How similar are our lab phages to the reference genomes? [NC_000866](https://www.ncbi.nlm.nih.gov/nuccore/NC_000866.4) and [NC_001604](https://www.ncbi.nlm.nih.gov/nuccore/NC_001604.1)
 
 Maybe annotate and include one of the assemblies too? Do the Illumina and Nanopore T7 assemblies have the same predicted genes?
+
+Another visualisation tool which Ryan likes (more recent) is [lovis4u](https://github.com/art-egorov/lovis4u). This is really useful for comparing conserved genome structures between related phages. Can be installed as such:
+
+```bash
+mamba create -n lovis4u -c conda-forge -c bioconda lovis4u
+conda activate lovis4u
+```
+
+There's a nice [example-driven guide](https://art-egorov.github.io/lovis4u/ExampleDrivenGuide/cmd_guide/) in their documentation- can you follow one of these to make a nice plot of T4/T7? Maybe even compare different assemblies/annotations of the same genome? Are there differences...?
