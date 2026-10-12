@@ -31,14 +31,13 @@ mkdir $WSUSER
 
 ## :two: Getting your raw datasets
 
-### From our kitchen
+#  From our kitchen
+Dr Teagan Brown (formerly from Evelien's lab) prepared DNA for sequencing from both 
+[phage T4](https://en.wikipedia.org/wiki/Escherichia_virus_T4) and 
+[phage T7](https://en.wikipedia.org/wiki/T7_phage). The raw data is 
+[**available on Zenodo**](https://doi.org/10.5281/zenodo.5702366).
 
-# ## # Dr. Teagan Brown (formerly from Evelien's lab) prepared DNA for sequencing from both 
-# ## # [phage T4](https://en.wikipedia.org/wiki/Escherichia_virus_T4) and 
-# ## # [phage T7](https://en.wikipedia.org/wiki/T7_phage). The raw data is 
-# ## # [**available on Zenodo**](https://doi.org/10.5281/zenodo.5702366).
-
-:bulb: These datasets are in our server in a shared directory:
+:bulb: These datasets are on our server in a shared directory:
 
 `/shared/team/masterclass/viral_genomics/raw_reads`
 
