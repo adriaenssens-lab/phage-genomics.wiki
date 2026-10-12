@@ -14,6 +14,8 @@ CLIMB BIG DATA allows us to run the entire workshop from your browser, using
 Linux terminals (but Jupyter notebooks and R Studio are available too). To learn
 more about the system, you can [check their documentation](https://docs.climb.ac.uk/).
 
+Good practice: Throughout this tutorial, we use explicit directory paths (e.g., $WSUSER/raw_reads) rather than repeatedly changing directories with cd. This makes commands easier to understand, reproduce, and reuse from your command history, regardless of your current working directory.
+
 # _De novo_ assembly of a phage genome
 
 ## :one: Setting up our workspace
@@ -24,11 +26,16 @@ Create a directory for your output files in `/shared/team/users/`. To easily rec
 variable called `WSUSER` (for Workshop User), and then use it to create the directory:
 
 ```bash
+# Define your personal workspace
 export WSUSER=/shared/team/users/{your_name}/
+
+# Create the directory 
 mkdir $WSUSER
+
+List directory details: Check that your workspace directory exists
+ls -lh "$WSUSER"
+
 ```
-
-
 ## :two: Getting your raw datasets
 
 #  From our kitchen
@@ -41,17 +48,22 @@ Dr Teagan Brown (formerly from Evelien's lab) prepared DNA for sequencing from b
 
 `/shared/team/masterclass/viral_genomics/raw_reads`
 
-I can create a symbolic link to these reads in my own directory as such:
+The sequencing files are already available in a shared directory on CLIMB. To make them easy to access from your own workspace, you can create a symbolic link (shortcut) using the following command:
+```bash
 
 `ln -s /shared/team/masterclass/viral_genomics/raw_reads/ /shared/team/users/{your_name}/`
 
-This doesn't copy the files. Instead, it tells the computer where to find them
+# _ls (list): View the available sequencing datasets_
+
+ls "$WSUSER/raw_reads/"
+```
+A symbolic link works like a shortcut on your computer. It lets you access the original files without having to copy them into your workspace.
 
 ### [Optional] From public datasets
 
 It can be convenient to download datasets to test our methods on publicly
 available repositories. In our case we might want to fish some reads for 
-phage T4.
+phages T4 and T7.
 
 Using a tool like [SRA Explorer](https://sra-explorer.info) we can identify
 datasets of interests in the public repositories.
