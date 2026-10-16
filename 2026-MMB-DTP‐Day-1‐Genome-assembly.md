@@ -129,6 +129,10 @@ conda activate qc_env
 
 Let's run SeqFu stats to get some info on the reads (note that you may need to modify the paths as appropriate for your own data organisation and file names...):
 
+Checking sequencing read statistics with SeqFu
+Before quality filtering or genome assembly, we will use SeqFu to summarise our raw sequencing reads. This gives us an overview of the dataset and allows us to compare the reads before and after quality control.
+The command should point to the location of your own FASTQ files. Remember that relative paths depend on your current working directory.
+
 ```{bash}
 seqfu stats --multiqc data/stats_mqc.txt raw_reads/*/*gz
 ```
