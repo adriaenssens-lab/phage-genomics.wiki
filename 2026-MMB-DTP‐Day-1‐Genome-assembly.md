@@ -14,7 +14,10 @@ CLIMB BIG DATA allows us to run the entire workshop from your browser, using
 Linux terminals (but Jupyter notebooks and R Studio are available too). To learn
 more about the system, you can [check their documentation](https://docs.climb.ac.uk/).
 
-Good practice: Throughout this tutorial, we use explicit directory paths (e.g., $WSUSER/raw_reads) rather than repeatedly changing directories with cd. This makes commands easier to understand, reproduce, and reuse from your command history, regardless of your current working directory.
+**A hands-on, beginner-friendly phage genome assembly**
+
+> **Today's goal:** First analyse Illumina short reads from beginning to end, then analyse Nanopore long reads, and finally compare the two assembly approaches to reconstruct the genome of bacteriophage T7, assess the assemblies and learn how to interpret what the software tells us. Follow the **Main workshop** steps in order. Material marked **Optional** is for further practice.
+
 
 # _De novo_ assembly of a phage genome
 
