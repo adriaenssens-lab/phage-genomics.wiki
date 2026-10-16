@@ -126,6 +126,7 @@ As with any conda/mamba environment, you will need to activate the environment t
 ```{bash}
 conda activate qc_env
 ```  
+Before running SeqFu: Check that your input files are located in the expected directory and that the output directory exists. The example paths in this tutorial may need to be adjusted to match your own workspace. You can use pwd to check your current directory and ls to verify the input files.
 
 Let's run SeqFu stats to get some info on the reads (note that you may need to modify the paths as appropriate for your own data organisation and file names...):
 
