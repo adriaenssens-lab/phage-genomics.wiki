@@ -1,11 +1,13 @@
-# Theory
+# Day 1 — Phage Genome Assembly
+
+## Theory
 
 📽️ Presentation by Evelien. Slides...
 
 :movie_camera: Reminder [quick introduction to the command line, YouTube](https://www.youtube.com/watch?v=SIMKZF2oNnU&ab_channel=AndreaTelatin)
 
 
-## External resources
+### External resources
 📁 [Slides on genome assembly by Torsten Seeman](https://www.slideshare.net/torstenseemann/de-novo-genome-assembly-imb-winter-school-7-july-2015?qid=bf58d95f-5943-457b-a97c-1d2af3829974&v=&b=&from_search=8#4)
 
 Support for the workshop was provided by [CLIMB-BIG-DATA](https://www.climb.ac.uk/getting-started/).
@@ -22,7 +24,9 @@ more about the system, you can [check their documentation](https://docs.climb.ac
 
 T7 is a bacteriophage that infects *Escherichia coli*. It has a **linear double-stranded DNA genome**, approximately **40 kb** long. The published reference we will use, **NC_001604.1**, is **39,937 bp**. T7 has **direct terminal repeats**, which means some sequence occurs at both physical ends. This matters when an assembler represents the genome as a single contig or a circular-looking graph.
 
-## 1️⃣  Setting up our workspace
+
+
+## 1. Setting up your CLIMB workspace
 
 ### What are we doing, and why?
 
@@ -46,9 +50,11 @@ mkdir  "$WSUSER"
 
 # List the directory and check that it exists
 ls -ld "$WSUSER"
+```
 
 Reminder: let's explore how to navigate between directories.
 
+```bash
 # pwd = Print Working Directory: shows where you are
 pwd
 
@@ -62,18 +68,19 @@ pwd
 echo "$WSUSER"
 ```
 
-## 2️⃣ . Get your raw sequencing data: 
 
 
-# 2. Get your raw sequencing data
+## 2. Obtaining raw sequencing data
+
+
 
 For this workshop, we will use bacteriophage sequencing datasets prepared by our laboratory. Alternatively, sequencing reads can be downloaded from public repositories.
 
-## 2.1 From our kitchen
+### 2.1 From our kitchen
 
 Dr Teagan Brown (formerly from Evelien's lab) prepared DNA for sequencing from both [phage T4](https://en.wikipedia.org/wiki/Escherichia_virus_T4) and [phage T7](https://en.wikipedia.org/wiki/T7_phage). The raw sequencing data are [**available on Zenodo**](https://doi.org/10.5281/zenodo.5702366).
 
-## 2.2 What are FASTQ files and accession numbers?
+### 2.2 What are FASTQ files and accession numbers?
 
 A **FASTQ** file contains sequencing reads (DNA sequences), their identifiers and quality scores. Files ending in `.fastq.gz` are compressed FASTQ files.
 
@@ -91,7 +98,7 @@ For example, we can use the following T7 datasets:
 
 > **FASTQ vs FASTA:** FASTQ contains sequencing reads and their quality scores, whereas FASTA contains nucleotide or protein sequences without quality scores.
 
-## 2.3 Option A — Use prepared workshop data (recommended)
+### 2.3 Option A — Use prepared workshop data (recommended)
 
 The sequencing datasets are already available in a shared directory on CLIMB. Rather than copying the files, we can create a **symbolic link (shortcut)** to access them from our own workspace.
 
@@ -117,7 +124,7 @@ ls -lh "$WSUSER/raw_reads/"
 
 > **Note:** You only need to create the symbolic link once. If `raw_reads` already exists, check its contents rather than creating it again.
 
-## 2.4 Option B — Download reads from public databases (optional)
+### 2.4 💡 Option B — Download reads from public databases (optional)
 
 Public repositories such as the [NCBI Sequence Read Archive (SRA)](https://www.ncbi.nlm.nih.gov/sra) and [European Nucleotide Archive (ENA)](https://www.ebi.ac.uk/ena/browser/home) provide sequencing datasets that can be used to practise genome assembly.
 
@@ -188,7 +195,7 @@ If the files pass the test, the message `FASTQ files OK` will appear.
 
 > **Tip:** When downloading other datasets, copy the current FASTQ FTP links from their ENA accession pages rather than guessing the file paths. See the [ENA download documentation](https://ena-docs.readthedocs.io/en/latest/retrieval/file-download.html).
 
-## 2.5 Option C — Download reads using NCBI SRA Toolkit (optional)
+### 2.5 💡 Option C — Download reads using NCBI SRA Toolkit (optional)
 
 Alternatively, we can use the [NCBI SRA Toolkit](https://github.com/ncbi/sra-tools) to retrieve sequencing data using their accession numbers.
 
@@ -229,7 +236,7 @@ For more information, see the [SRA Toolkit documentation](https://github.com/ncb
 > **Remember:** All sequencing datasets needed for this workshop are already available on CLIMB (Option A). Options B and C are for independent practice and are not required to complete the genome assembly exercises.
 
 
-**Practice** — Find and download phage T4 sequencing data (Optional)
+### 💡 Independent practice — Find and download phage T4 sequencing data
 
 Now it's your turn! Using what you have learned, try to find and download publicly available sequencing reads for **bacteriophage T4**.
 
@@ -245,9 +252,7 @@ Now it's your turn! Using what you have learned, try to find and download public
 
 ---
 
----
-
-## :three:  Installing and activating Tools on the Notebook Server
+## 3. Installing and managing bioinformatics tools
 
 Most bioinformatics tools rely on other programs and software libraries to work correctly. These are called dependencies.
 Different tools may require different versions of the same dependency, which can sometimes cause conflicts.
@@ -278,13 +283,13 @@ Linux and macOS both use Unix-like command-line environments, so many basic comm
 > If you would like to learn more, see [How to add a directory to PATH in Ubuntu](https://askubuntu.com/questions/60218/how-to-add-a-directory-to-the-path).
 
 
-## :four: Preliminary checks and Quality Control
+## 4. Short-read quality control
 
 The programmes we want to use haven't yet been installed, but the package managers [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) and [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) are already installed, so we can use them immediately.
 
 Let's create our first environment as such:
 
-```{bash}
+```bash
 mamba create -n qc_env seqfu multiqc kraken2 fastp filtlong nanoplot
 ``` 
 
@@ -292,27 +297,29 @@ The above command creates an environment named `qc_env` that contains the progra
 
 As with any conda/mamba environment, you will need to activate the environment to use the programmes within:
 
-```{bash}
+```bash
 conda activate qc_env
 ```  
+### 4.1 Examining raw reads using SeqFu
+
 **What is SeqFu?** A set of small programs for working with FASTA and FASTQ files. Its `stats` command tells us **how much sequencing data we have** and how long the reads are, before any filtering. Before quality filtering or genome assembly, we will use SeqFu to summarise our raw sequencing reads. This gives us an overview of the dataset and allows us to compare the reads before and after quality control.
 
 Let's run SeqFu stats to get some info on the reads (note that you may need to modify the paths as appropriate for your own data organisation and file names...):
 
 SeqFu produces read statistics, while the --multiqc option saves a report that can be incorporated into MultiQC later.
 
-```{bash}
+```bash
 seqfu stats --multiqc data/stats_mqc.txt raw_reads/*/*gz
 ```
 (note that if `data` doesn't exist, you may need to make it with mkdir!)
 
 **Tip**: You can explore the available SeqFu commands and examples in the [official SeqFu documentation](https://telatin.github.io/seqfu2/).
 
-**Short reads: trim paired-end reads with fastp**
+### 4.2 Trimming Illumina paired-end reads with FastP
 
 **What are we doing?** Remove adapters and low-quality bases from Illumina reads. **Why?** Errors and adapter contamination can complicate genome assembly. **What is fastp?** A read-quality and trimming tool that can process paired reads together and create HTML/JSON reports.
 
-```{bash}
+```bash
 mkdir -p trimmed
 
 # This is a single command split across multiple lines! Copy/paste the full command!
@@ -349,24 +356,10 @@ gzip -t Results/T7/fastp/T7_trimmed_R*.fastq.gz
 seqfu stats -n --gc Results/T7/fastp/T7_trimmed_R*.fastq.gz
 ```
 
-As fastp was written for short reads, we will handle our** Nanopore data** slightly differently. First using NanoPlot:
-
-```{bash}
-NanoPlot -t 4 --fastq raw_reads/nanopore/T4-ONT.fastq.gz --prefix T4 -o nanoplots
-```
-
-Nanopore assemblies typically perform best around 100x coverage (i.e. a depth of 100 reads mapping to the genome). This means for a genome of 40,000 bases such as T7, we would want 4,000,000 bases of reads. We can downsample our Nanopore data using FiltLong as such:
-
-```{bash}
-filtlong --target_bases 4000000 raw_reads/nanopore/T7-ONT.fastq.gz | gzip > trimmed/T7-ONT_filtered.fastq.gz
-```
-
-T4 has a genome of ~168,000 bases (I'll let you work that one out)...
-
 **classify reads with Kraken2**
 
 
-### Taxonomic classification using Kraken2
+### 4.3 Taxonomic classification using Kraken2
 
 [Kraken2](https://github.com/DerrickWood/kraken2) is a taxonomic classification tool that compares sequencing reads against a reference database to identify their likely taxonomic origins.
 
@@ -420,7 +413,7 @@ The report summarises how many reads were assigned to each taxonomic group.
 **Do not `cat` the `.output` file:** it can contain very long k-mer information. The `.report` is the right file to read first.
 
 
-### Summarising quality-control results using MultiQC
+### 4.4 Summarising quality-control results using MultiQC
 
 We can now use [MultiQC](https://multiqc.info/) to combine our short-read quality-control and taxonomic classification results into a single interactive HTML report.
 
@@ -447,14 +440,15 @@ We can then download the report file using the file browser (top left of screen)
 
 ---
 
----
-## 5️⃣ Short-Read Assembly – de novo assembly
+## 5. Short-read genome assembly and assessment
 
 
 **What is a de novo assembly?** Rebuilding longer DNA sequences from overlapping reads **without using the reference to dictate their order**. A **contig** is one continuous assembled sequence.
 
 There are several tools for the de novo assembly of short and long reads. For short reads, the two most commonly used assemblers are [Megahit](https://github.com/voutcn/megahit) and [SPAdes](https://ablab.github.io/spades/installation.html).
 
+
+### 5.1 Assembling Illumina reads using Shovill
 
 **What is Shovill, and why have we chosen it?**
 
@@ -468,6 +462,7 @@ Although Shovill was originally developed for bacterial genomes, we can adjust i
 
 Let's start by assembling our T7 Illumina reads using Shovill.
 
+```bash
 #Create a directory to store the assemblies
 
 mkdir -p Results/T7/Assemblies
@@ -486,9 +481,10 @@ shovill \
   --outdir Results/T7/Assemblies/T7_shovill \
   --R1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
   --R2 Results/T7/fastp/T7_trimmed_R2.fastq.gz
+```
 
 
-**Alternative short-read genome assemblers (optional)**
+### 💡 Optional exercise — Alternative short-read assemblers
 
 Although we are using Shovill for our T7 genome assembly, other assemblers are available, including [MEGAHIT](https://github.com/voutcn/megahit) and [SPAdes](https://github.com/ablab/spades).
 
@@ -530,6 +526,7 @@ Both tools can assemble Illumina paired-end reads, but they use different assemb
 
 **If you want to retain the manual SPAdes installation**
 
+```bash
 #Download SPAdes 4.3.0 for Linux
 
 wget https://github.com/ablab/spades/releases/download/v4.3.0/SPAdes-4.3.0-Linux.tar.gz
@@ -544,10 +541,12 @@ cd SPAdes-4.3.0-Linux/bin/
 
 #Check the installation
 ./spades.py --version
+```
 
 [How to add a directory to the path in Ubuntu?](https://askubuntu.com/questions/60218/how-to-add-a-directory-to-the-path)
 
-#Run MEGAHIT
+**Run MEGAHIT**
+
 ```bash
 megahit \
   -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
@@ -555,7 +554,8 @@ megahit \
   -o Results/T7/Assemblies/T7_megahit
 ```
 
-#Run SPAdes (in the SPAdes environment)
+**Run SPAdes (in the SPAdes environment)**
+
 ```bash
 spades.py \
   -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
@@ -564,11 +564,14 @@ spades.py \
   -t 4 -m 8
 ```
 
-6️⃣ Assembly Quality-Control
+### 5.2 Assessing the Shovill assembly
 
 You can check the statistics of the resulting assembly using the following command:
 
-seqfu stats -n assemblies/T4_shovill/contigs.fa 
+```bash
+seqfu stats -n assemblies/T4_shovill/contigs.fa
+```
+
 After completing your short-read assembly (for example, using Shovill, SPAdes, or Megahit), you may want to visualize the assembly graph to understand how the assembly is structured and to explore unresolved contigs or connections. For this, we will use [Bandage](https://rrwick.github.io/Bandage/), a tool designed to visualise assembly graphs in an intuitive way.
 
 First, you'll need to install Bandage. Since Bandage is a graphical tool, you'll need to run it on your local machine. It can be installed from [Bandage](https://rrwick.github.io/Bandage/).
@@ -576,7 +579,7 @@ First, you'll need to install Bandage. Since Bandage is a graphical tool, you'll
 The assembly graph is typically generated during the assembly process and is output as a .gfa file. For example, if you used Shovill, the assembly graph will be saved as contigs.gfa in the output directory.
 
 
-** Checking the Shovill assembly output**
+#### Checking the Shovill assembly output
 
 Let's examine the files generated by Shovill:
 
@@ -602,7 +605,7 @@ find Results/T7/Assemblies/T7_shovill/ -name "*.gfa"
 > **Note:** Shovill does not always retain the assembly graph in its final output directory. If no `.gfa` file is found, this does not mean the assembly failed.
 
 
-### Visualising the assembly graph using Bandage
+### 💡 Visualising the assembly graph using Bandage
 
 [Bandage](https://rrwick.github.io/Bandage/) is a graphical tool for exploring genome assembly graphs. It helps us visualise how assembled DNA sequences are connected and identify potential gaps, repeats or ambiguities in the assembly.
 
@@ -623,7 +626,7 @@ To visualise an assembly graph:
 > **Note:** A simple, continuous assembly graph may suggest an uncomplicated assembly, but it does not necessarily confirm that the genome is complete or error-free. 
 
 
-### Optional exercise — Comparing our T7 assembly with a reference genome using minimap2
+### 💡 Optional exercise — Comparing Shovill with the T7 reference using minimap2
 
 After assembling our T7 genome, we can compare it with a published reference sequence to investigate how closely they match.
 
@@ -706,7 +709,546 @@ A split alignment may occur because of differences in sequence starting position
 >
 
 
-### Extracting and renaming our T7 contig using SeqFu (Optional)
+## 6. Long-read quality control
+
+Unlike Illumina short reads, Oxford Nanopore reads can vary considerably in length and quality. Since FastP was primarily developed for short-read sequencing, we will use **NanoPlot** and **Filtlong** to assess and prepare our long reads for genome assembly.
+
+
+Unlike Illumina short reads, Oxford Nanopore reads can vary considerably in length and quality. Since FastP was primarily developed for short-read sequencing, we will use **NanoPlot** and **Filtlong** to assess and prepare our long reads for genome assembly.
+
+### 6.1 Preparing the environment
+
+We will continue using the `qc_env` environment created during the short-read exercises.
+
+```bash
+cd "$WSUSER"
+conda activate qc_env
+```
+
+Install the additional tools needed for long-read analysis:
+
+```bash
+mamba install -c conda-forge -c bioconda nanoplot filtlong
+```
+
+### 6.2 Assessing read quality using NanoPlot
+
+[NanoPlot](https://github.com/wdecoster/NanoPlot) generates summary statistics and visualisations of long-read sequencing data, including read lengths, quality scores and read-length N50.
+
+First, create a directory for the results:
+
+```bash
+mkdir -p Results/T7/NanoPlot
+```
+
+Run NanoPlot on our T7 Nanopore reads:
+
+```bash
+NanoPlot -t 4 \
+  --fastq raw_reads/nanopore/T7-ONT.fastq.gz \
+  --prefix T7 \
+  -o Results/T7/NanoPlot
+```
+
+**What do the commands and options mean?**
+
+| Command or option | Explanation |
+|---|---|
+| `NanoPlot` | Runs the long-read quality-control tool |
+| `-t 4` | Uses four CPU threads |
+| `--fastq` | Specifies the input FASTQ file |
+| `--prefix T7` | Adds T7 to the output filenames |
+| `-o` | Specifies where the results are saved |
+
+Explore the generated HTML report using JupyterLab.
+
+### 6.3 Filtering and downsampling using Filtlong
+
+[Filtlong](https://github.com/rrwick/Filtlong) selects reads based on their length and estimated quality. It can also reduce excessive sequencing data (**downsampling**) to make assembly more computationally efficient.
+
+For this exercise, we will aim for approximately **100× coverage**.
+
+**What is sequencing coverage?**
+
+Coverage describes the average number of times each position in a genome is represented by sequencing reads.
+
+For T7, with a genome of approximately 40,000 bp:
+
+`40,000 bp × 100 = 4,000,000 bases`
+
+We can therefore use four million bases as our downsampling target.
+
+First, create a directory for the filtered reads:
+
+```bash
+mkdir -p Results/T7/Filtlong
+```
+
+Run Filtlong:
+
+```bash
+filtlong --target_bases 4000000 \
+  raw_reads/nanopore/T7-ONT.fastq.gz \
+  | gzip > Results/T7/Filtlong/T7_ONT_filtered.fastq.gz
+```
+
+| Command or option | Explanation |
+|---|---|
+| `filtlong` | Selects reads based on length and quality |
+| `--target_bases 4000000` | Aims to retain approximately four million bases |
+| `\|` | Passes the output of one command to another |
+| `gzip` | Compresses the selected reads |
+| `>` | Saves the compressed reads to a new file |
+
+> **Note:** 100× is a convenient target for this exercise, not a universal optimal coverage for Nanopore assembly. The calculation assumes the reads originate from T7; contaminating reads would reduce the effective coverage.
+
+### 6.4 Classifying Nanopore reads using Kraken2
+
+We can also use [Kraken2](https://github.com/DerrickWood/kraken2), which we previously used for Illumina reads, to explore the taxonomic composition of our filtered Nanopore reads.
+
+```bash
+kraken2 \
+  --db /shared/public/db/kraken2/standard_8gb/2024-01-12 \
+  --threads 4 \
+  --report Results/T7/Kraken2/T7_ONT.report \
+  --output Results/T7/Kraken2/T7_ONT.output \
+  Results/T7/Filtlong/T7_ONT_filtered.fastq.gz
+```
+
+:bulb: Unlike the Illumina analysis, we do not use `--paired` because the Nanopore reads are supplied as a single read file.
+
+Examine the classification report:
+
+```bash
+cat Results/T7/Kraken2/T7_ONT.report
+```
+
+> **Remember:** Kraken2 classifications depend on which reference sequences are represented in the database. Unclassified reads are not necessarily poor-quality reads.
+
+### 6.5 Creating a combined quality-control report
+
+Now that we have completed quality control for both Illumina and Nanopore reads, we can generate a combined [MultiQC](https://multiqc.info/) report.
+
+Create a separate directory for the combined report:
+
+```bash
+mkdir -p Results/T7/MultiQC_combined
+```
+
+Run MultiQC:
+
+```bash
+multiqc \
+  Results/T7/fastp/ \
+  Results/T7/Kraken2/ \
+  Results/T7/NanoPlot/ \
+  -o Results/T7/MultiQC_combined/
+```
+
+The main output will be:
+
+`Results/T7/MultiQC_combined/multiqc_report.html`
+
+Open the HTML report in JupyterLab, or download it using the JupyterLab file browser and open it in your local web browser.
+
+Take some time to explore the results, particularly the individual NanoPlot figures.
+
+> **Note:** MultiQC only includes results from supported tools and recognised report formats. Some NanoPlot visualisations may need to be viewed in the original NanoPlot HTML report.
+
+
+## 7. Long-read genome assembly using Flye
+
+Now that we have assessed and filtered our Oxford Nanopore reads, we can use them to assemble the T7 phage genome.
+
+**What is Flye, and why have we chosen it?**
+
+[Flye](https://github.com/mikolmogorov/Flye) is a genome assembler designed for long sequencing reads generated by technologies such as Oxford Nanopore and PacBio.
+
+Unlike short-read assemblers, Flye uses overlaps between long reads to reconstruct genomic sequences. Long reads can span repetitive regions and other difficult-to-assemble sequences, potentially producing more continuous assemblies.
+
+We have chosen Flye because it is widely used for long-read assembly, supports Nanopore data and generates an **assembly graph** that we can explore using Bandage.
+
+**Step 1 — Install Flye**
+
+First, return to your workspace:
+
+```bash
+cd "$WSUSER"
+```
+
+Create a new Conda environment containing Flye:
+
+```bash
+mamba create -n flye -c conda-forge -c bioconda flye
+```
+
+Activate the environment:
+
+```bash
+conda activate flye
+```
+
+Check the installation:
+
+```bash
+flye --version
+```
+
+**Step 2 — Assemble our T7 Nanopore reads**
+
+Create a directory to store the assembly results:
+
+```bash
+mkdir -p Results/T7/Assemblies
+```
+
+Run Flye on the filtered Nanopore reads:
+
+```bash
+flye \
+  --nano-raw Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
+  --genome-size 40k \
+  --threads 4 \
+  --out-dir Results/T7/Assemblies/T7_flye
+```
+
+**What do the commands and options mean?**
+
+| Command or option | Explanation |
+|---|---|
+| `flye` | Runs the long-read genome assembler |
+| `--nano-raw` | Specifies regular or older, higher-error Nanopore reads |
+| `--genome-size 40k` | Provides the approximate T7 genome size (40,000 bp) |
+| `--threads 4` | Uses four CPU threads |
+| `--out-dir` | Specifies where the assembly results will be saved |
+
+> **Note:** For newer high-accuracy Nanopore reads, Flye recommends `--nano-hq` instead of `--nano-raw`. The appropriate setting depends on the sequencing chemistry and basecalling method. The `--genome-size` parameter is optional in recent Flye versions, but we include it here to illustrate the expected genome size.
+
+**Step 3 — Examine the assembly results**
+
+Once Flye has finished, explore the output directory:
+
+```bash
+ls -lh Results/T7/Assemblies/T7_flye/
+```
+
+Flye produces several important files:
+
+| Output file | Description |
+|---|---|
+| `assembly.fasta` | The assembled genome sequences (contigs) |
+| `assembly_graph.gfa` | The assembly graph, showing connections between sequence segments |
+| `assembly_info.txt` | Information about assembled contigs, including length and estimated coverage |
+| `flye.log` | Log file describing the assembly process |
+
+Examine the assembly information:
+
+```bash
+cat Results/T7/Assemblies/T7_flye/assembly_info.txt
+```
+
+**Step 4 — Examine the assembly using SeqFu**
+
+We can use SeqFu, introduced earlier in the workshop, to examine the assembled contigs.
+
+Activate our quality-control environment:
+
+```bash
+conda activate qc_env
+```
+
+Run SeqFu:
+
+```bash
+seqfu stats -n --gc \
+  Results/T7/Assemblies/T7_flye/assembly.fasta
+```
+
+### 💡 Optional exercise — Visualising the Flye assembly graph
+
+Flye generates an assembly graph that can be explored using [Bandage](https://rrwick.github.io/Bandage/).
+
+Locate the graph file:
+
+```bash
+ls -lh Results/T7/Assemblies/T7_flye/assembly_graph.gfa
+```
+
+Download the `.gfa` file from CLIMB and open it in Bandage on your local computer.
+
+Compare the long-read assembly graph with the short-read assembly.
+
+> **Remember:** A single contig does not necessarily mean that the genome is complete or error-free. Assembly structure, sequence accuracy and genome termini may require further investigation.
+
+### 🧠 Optional advanced reading — Other assemblers and polishing
+
+Flye is not the only tool available for long-read assembly. Other assemblers include [Canu](https://github.com/marbl/canu), [Raven](https://github.com/lbcb-sci/raven) and [wtdbg2](https://github.com/ruanjue/wtdbg2).
+
+[Trycycler](https://github.com/rrwick/Trycycler) is another approach that combines multiple long-read assemblies to generate a consensus assembly. It was primarily developed for bacterial genomes and involves additional manual steps.
+
+**What is genome polishing?**
+
+Even after assembly, the consensus sequence may contain errors, such as incorrect bases, insertions or deletions.
+
+**Genome polishing** uses sequencing reads to identify and correct potential errors in the assembled sequence.
+
+Examples include:
+
+- [Medaka](https://github.com/nanoporetech/medaka) — Uses Oxford Nanopore reads to improve assembly consensus accuracy.
+- [Polypolish](https://github.com/rrwick/Polypolish) — Uses Illumina short reads for assembly polishing.
+- [Pypolca](https://github.com/gbouras13/pypolca) — Another tool for correcting assemblies using short-read data.
+
+Short-read polishing is appropriate when the Illumina and Nanopore reads originate from the same biological sample or sufficiently equivalent genome population.
+
+These approaches are not required for our main workshop, but they are useful to explore when working with more complex genomes or preparing high-quality genome assemblies.
+
+
+### 💡 Optional exercise — Comparing Flye with the T7 reference
+
+We previously introduced [minimap2](https://github.com/lh3/minimap2) to compare our Shovill short-read assembly against the published T7 reference genome.
+
+We can now use the **same approach for our Flye long-read assembly** to investigate sequence similarity, reference coverage and genome orientation.
+
+The reference sequence and alignment settings remain the same; only the input assembly and output filename change.
+
+First, return to your workspace and activate the minimap2 environment:
+
+```bash
+cd "$WSUSER"
+conda activate my_minimap2
+```
+
+Align the Flye assembly to the T7 reference:
+
+```bash
+minimap2 -x asm5 -c \
+  Input/References/T7_NC_001604.1.fasta \
+  Results/T7/Assemblies/T7_flye/assembly.fasta \
+  > Results/T7/Assemblies/T7_flye_vs_reference.paf
+```
+
+Examine the alignment:
+
+```bash
+cut -f 1-12 Results/T7/Assemblies/T7_flye_vs_reference.paf
+```
+> **Remember:** Reference alignment provides evidence of sequence similarity and coverage, but does not independently confirm the physical genome ends or the absence of assembly errors.
+
+---
+
+
+
+## 8. Hybrid genome assembly using Unicycler
+
+So far, we have assembled our T7 genome using **Illumina short reads (Shovill)** and **Oxford Nanopore long reads (Flye)** separately.
+
+Now, we will combine both sequencing datasets to perform a **hybrid assembly**.
+
+**What is hybrid assembly, and why do we use it?**
+
+Hybrid assembly combines the advantages of both sequencing technologies:
+
+- **Illumina short reads:** Generally provide high base-level accuracy.
+- **Nanopore long reads:** Can span repetitive regions and help resolve connections between assembled sequences.
+
+Together, these reads can improve assembly continuity and sequence accuracy.
+
+**What is Unicycler?**
+
+[Unicycler](https://github.com/rrwick/Unicycler) is a genome assembly pipeline that combines short and long sequencing reads. It first builds an assembly graph using short reads and then uses long reads to help resolve connections and ambiguities.
+
+Although Unicycler was primarily developed for bacterial genomes, we can also explore its performance on our **T7 phage genome (~40 kb)**.
+
+**Step 1 — Install Unicycler**
+
+First, return to your workspace:
+
+```bash
+cd "$WSUSER"
+```
+
+Create a new environment containing Unicycler:
+
+```bash 
+mamba create -n unicycler -c conda-forge -c bioconda unicycler
+```
+
+Activate the environment:
+
+```bash 
+conda activate unicycler
+```
+
+Check the installation:
+
+```bash 
+unicycler --version
+```
+
+**Step 2 — Run the hybrid assembly**
+
+We will use our trimmed Illumina paired-end reads and filtered Nanopore reads as inputs.
+
+Create the assembly output directory:
+
+```bash
+mkdir -p Results/T7/Assemblies
+```
+
+Run Unicycler:
+
+```bash
+unicycler \
+  -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
+  -2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
+  -l Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
+  --out Results/T7/Assemblies/T7_unicycler \
+  --threads 4 \
+  --linear_seqs 1
+```
+
+**What do the commands and options mean?**
+
+| Command or option | Explanation |
+|---|---|
+| `unicycler` | Runs the hybrid genome assembly pipeline |
+| `-1` | Specifies the Illumina forward reads (R1) |
+| `-2` | Specifies the Illumina reverse reads (R2) |
+| `-l` | Specifies the Nanopore long reads |
+| `--out` | Specifies the output directory |
+| `--threads 4` | Uses four CPU threads |
+| `--linear_seqs 1` | Indicates that we expect one linear sequence |
+
+> **Note:** The `--linear_seqs 1` parameter reflects the linear T7 genome. It does not independently verify the physical genome ends. Unicycler was designed primarily for bacterial assemblies, so its output should be assessed carefully when applied to phages.
+
+**Step 3 — Examine the assembly results**
+
+Once Unicycler has completed, list the output files:
+
+```bash 
+ls -lh Results/T7/Assemblies/T7_unicycler/
+```
+
+The main output files include:
+
+| Output file | Description |
+|---|---|
+| `assembly.fasta` | Assembled genome sequences |
+| `assembly.gfa` | Assembly graph showing connections between sequences |
+| `unicycler.log` | Information about the assembly process |
+
+**Step 4 — Examine the assembly using SeqFu**
+
+Activate the quality-control environment:
+
+```bash 
+conda activate qc_env
+```
+
+Examine the assembled sequences:
+
+```bash 
+seqfu stats -n --gc \
+  Results/T7/Assemblies/T7_unicycler/assembly.fasta
+```
+
+### 💡 Optional exercise — Visualising the hybrid assembly graph
+
+Using Seqfu and Bandage again!
+
+---
+
+### 🧠 Optional advanced exercise — Automated assembly using Hybracter
+
+**Can we combine all these steps into one workflow?**
+
+Yes! Rather than running quality control, genome assembly and polishing separately, we can use automated bioinformatics pipelines.
+
+[Hybracter](https://github.com/gbouras13/hybracter) is a genome assembly pipeline designed primarily for bacterial isolates. It integrates short- and long-read processing, genome assembly, polishing and quality assessment into an automated workflow.
+
+**Why might we use Hybracter?**
+
+Automated pipelines help simplify complex analyses, improve reproducibility and make it easier to process multiple samples using consistent settings.
+
+**Step 1 — Install Hybracter**
+
+Create a new Conda environment:
+
+```bash
+mamba create -n hybracterENV -c conda-forge -c bioconda hybracter
+```
+
+Activate the environment:
+
+```bash
+conda activate hybracterENV
+```
+
+Install the required databases:
+
+```bash
+hybracter install
+```
+
+> **Note:** Hybracter requires additional databases and software dependencies. The installation may require substantial storage and internet access.
+
+**Step 2 — Explore the hybrid assembly command**
+
+Hybracter uses the `hybrid-single` command to process one sample containing both Illumina and Nanopore sequencing reads.
+
+For example, the command structure is:
+
+```bash
+hybracter hybrid-single \
+  -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
+  -2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
+  -l Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
+  -s T7 \
+  -c 40000 \
+  -o Results/T7/Assemblies/T7_hybracter \
+  -t 4
+```
+
+**What do the commands and options mean?**
+
+| Option | Explanation |
+|---|---|
+| `hybracter hybrid-single` | Runs hybrid assembly for one sample |
+| `-1` and `-2` | Illumina paired-end reads |
+| `-l` | Oxford Nanopore long reads |
+| `-s T7` | Sample name |
+| `-c 40000` | Approximate minimum chromosome length in base pairs |
+| `-o` | Output directory |
+| `-t 4` | Uses four CPU threads |
+
+> **Important:** Hybracter was designed for bacterial genomes, and the example above has not been validated for T7. Its bacterial genome-size, completeness and reorientation assumptions may not be suitable for a small, linear phage genome. Therefore, this command is provided to illustrate an automated workflow rather than as a recommended T7 assembly method.
+
+For a ready-made introduction, you can also explore the [Hybracter Google Colab notebook](https://colab.research.google.com/github/gbouras13/hybracter/blob/main/run_hybracter.ipynb).
+
+
+## 9. Comparing our three T7 genome assemblies
+
+We have now assembled the T7 genome using three different approaches:
+
+| Assembly approach | Tool | Sequencing data |
+|---|---|---|
+| Short-read assembly | Shovill | Illumina paired-end reads |
+| Long-read assembly | Flye | Oxford Nanopore reads |
+| Hybrid assembly | Unicycler | Illumina + Nanopore reads |
+
+**Discussion questions:**
+
+1. Which assembly produced the fewest contigs?
+2. How do the assembly lengths compare?
+3. What are the advantages and limitations of each approach?
+4. Which assembly would you select for further analysis, and why?
+
+> **Key point:** The best assembly is not necessarily the one with the fewest contigs. We should also consider sequence accuracy, expected genome size, assembly structure and supporting evidence.
+
+
+## 10. Extracting the T7 phage genome
+
+### 10.1 Extracting our T7 phage candidate using SeqFu
 
 Our Shovill assembly contains two contigs, but we have identified **`contig00001`** as our main T7 phage candidate based on its sequence length and reference alignment.
 
@@ -792,613 +1334,7 @@ The original contig identifier is retained in the header description for traceab
 
 > **Remember:** Renaming a FASTA header changes only the sequence identifier, not the nucleotide sequence.
 
-### 🧠 Optional advanced exercise — Exploring DNA strand orientation
-
-A DNA sequence may align to a reference genome in the opposite orientation. We can use [SeqFu](https://github.com/telatin/seqfu2) to generate its **reverse complement** and explore how strand orientation affects sequence alignment.
-
-```bash
-# Activate the SeqFu environment
-conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
-
-# Generate the reverse complement
-seqfu rc \
-  Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta \
-  > Results/T7/Assemblies/T7_shovill/T7_phage_reverse_complement.fasta
-```
-
-The `seqfu rc` command reverses the DNA sequence and replaces each nucleotide with its complementary base (A ↔ T, C ↔ G), without changing the sequence length.
-
-**Question:** Does reverse-complementing a DNA sequence change its biological identity or simply how the sequence is represented?
-
-> **Note:** The original FASTA file remains unchanged. The reverse-complemented sequence is saved as a separate file.
-
----
-
----
-
-##  2. Long reads
-
-Unlike Illumina short reads, Oxford Nanopore reads can vary considerably in length and quality. Since FastP was primarily developed for short-read sequencing, we will use **NanoPlot** and **Filtlong** to assess and prepare our long reads for genome assembly.
-
-
-
-## Quality control and filtering of Oxford Nanopore long reads
-
-Unlike Illumina short reads, Oxford Nanopore reads can vary considerably in length and quality. Since FastP was primarily developed for short-read sequencing, we will use **NanoPlot** and **Filtlong** to assess and prepare our long reads for genome assembly.
-
-#  1. Preparing our environment
-
-We will continue using the `qc_env` environment created during the short-read exercises.
-
-```bash
-cd "$WSUSER"
-conda activate qc_env
-```
-
-Install the additional tools needed for long-read analysis:
-
-```bash
-mamba install -c conda-forge -c bioconda nanoplot filtlong
-```
-
-#  2. Assessing read quality using NanoPlot
-
-[NanoPlot](https://github.com/wdecoster/NanoPlot) generates summary statistics and visualisations of long-read sequencing data, including read lengths, quality scores and read-length N50.
-
-First, create a directory for the results:
-
-```bash
-mkdir -p Results/T7/NanoPlot
-```
-
-Run NanoPlot on our T7 Nanopore reads:
-
-```bash
-NanoPlot -t 4 \
-  --fastq raw_reads/nanopore/T7-ONT.fastq.gz \
-  --prefix T7 \
-  -o Results/T7/NanoPlot
-```
-
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
-|---|---|
-| `NanoPlot` | Runs the long-read quality-control tool |
-| `-t 4` | Uses four CPU threads |
-| `--fastq` | Specifies the input FASTQ file |
-| `--prefix T7` | Adds T7 to the output filenames |
-| `-o` | Specifies where the results are saved |
-
-Explore the generated HTML report using JupyterLab.
-
-# 3. Filtering and downsampling reads using Filtlong
-
-[Filtlong](https://github.com/rrwick/Filtlong) selects reads based on their length and estimated quality. It can also reduce excessive sequencing data (**downsampling**) to make assembly more computationally efficient.
-
-For this exercise, we will aim for approximately **100× coverage**.
-
-**What is sequencing coverage?**
-
-Coverage describes the average number of times each position in a genome is represented by sequencing reads.
-
-For T7, with a genome of approximately 40,000 bp:
-
-`40,000 bp × 100 = 4,000,000 bases`
-
-We can therefore use four million bases as our downsampling target.
-
-First, create a directory for the filtered reads:
-
-```bash
-mkdir -p Results/T7/Filtlong
-```
-
-Run Filtlong:
-
-```bash
-filtlong --target_bases 4000000 \
-  raw_reads/nanopore/T7-ONT.fastq.gz \
-  | gzip > Results/T7/Filtlong/T7_ONT_filtered.fastq.gz
-```
-
-| Command or option | Explanation |
-|---|---|
-| `filtlong` | Selects reads based on length and quality |
-| `--target_bases 4000000` | Aims to retain approximately four million bases |
-| `\|` | Passes the output of one command to another |
-| `gzip` | Compresses the selected reads |
-| `>` | Saves the compressed reads to a new file |
-
-> **Note:** 100× is a convenient target for this exercise, not a universal optimal coverage for Nanopore assembly. The calculation assumes the reads originate from T7; contaminating reads would reduce the effective coverage.
-
-#  4. Taxonomic classification using Kraken2
-
-We can also use [Kraken2](https://github.com/DerrickWood/kraken2), which we previously used for Illumina reads, to explore the taxonomic composition of our filtered Nanopore reads.
-
-```bash
-kraken2 \
-  --db /shared/public/db/kraken2/standard_8gb/2024-01-12 \
-  --threads 4 \
-  --report Results/T7/Kraken2/T7_ONT.report \
-  --output Results/T7/Kraken2/T7_ONT.output \
-  Results/T7/Filtlong/T7_ONT_filtered.fastq.gz
-```
-
-:bulb: Unlike the Illumina analysis, we do not use `--paired` because the Nanopore reads are supplied as a single read file.
-
-Examine the classification report:
-
-```bash
-cat Results/T7/Kraken2/T7_ONT.report
-```
-
-> **Remember:** Kraken2 classifications depend on which reference sequences are represented in the database. Unclassified reads are not necessarily poor-quality reads.
-
-# 5. Summarising our results using MultiQC
-
-Now that we have completed quality control for both Illumina and Nanopore reads, we can generate a combined [MultiQC](https://multiqc.info/) report.
-
-Create a separate directory for the combined report:
-
-```bash
-mkdir -p Results/T7/MultiQC_combined
-```
-
-Run MultiQC:
-
-```bash
-multiqc \
-  Results/T7/fastp/ \
-  Results/T7/Kraken2/ \
-  Results/T7/NanoPlot/ \
-  -o Results/T7/MultiQC_combined/
-```
-
-The main output will be:
-
-`Results/T7/MultiQC_combined/multiqc_report.html`
-
-Open the HTML report in JupyterLab, or download it using the JupyterLab file browser and open it in your local web browser.
-
-Take some time to explore the results, particularly the individual NanoPlot figures.
-
-> **Note:** MultiQC only includes results from supported tools and recognised report formats. Some NanoPlot visualisations may need to be viewed in the original NanoPlot HTML report.
-
-
-## Long-read genome assembly using Flye
-
-Now that we have assessed and filtered our Oxford Nanopore reads, we can use them to assemble the T7 phage genome.
-
-**What is Flye, and why have we chosen it?**
-
-[Flye](https://github.com/mikolmogorov/Flye) is a genome assembler designed for long sequencing reads generated by technologies such as Oxford Nanopore and PacBio.
-
-Unlike short-read assemblers, Flye uses overlaps between long reads to reconstruct genomic sequences. Long reads can span repetitive regions and other difficult-to-assemble sequences, potentially producing more continuous assemblies.
-
-We have chosen Flye because it is widely used for long-read assembly, supports Nanopore data and generates an **assembly graph** that we can explore using Bandage.
-
-** Step 1 — Install Flye**
-
-First, return to your workspace:
-
-```bash
-cd "$WSUSER"
-```
-
-Create a new Conda environment containing Flye:
-
-```bash
-mamba create -n flye -c conda-forge -c bioconda flye
-```
-
-Activate the environment:
-
-```bash
-conda activate flye
-```
-
-Check the installation:
-
-```bash
-flye --version
-```
-
-** Step 2 — Assemble our T7 Nanopore reads**
-
-Create a directory to store the assembly results:
-
-```bash
-mkdir -p Results/T7/Assemblies
-```
-
-Run Flye on the filtered Nanopore reads:
-
-```bash
-flye \
-  --nano-raw Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
-  --genome-size 40k \
-  --threads 4 \
-  --out-dir Results/T7/Assemblies/T7_flye
-```
-
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
-|---|---|
-| `flye` | Runs the long-read genome assembler |
-| `--nano-raw` | Specifies regular or older, higher-error Nanopore reads |
-| `--genome-size 40k` | Provides the approximate T7 genome size (40,000 bp) |
-| `--threads 4` | Uses four CPU threads |
-| `--out-dir` | Specifies where the assembly results will be saved |
-
-> **Note:** For newer high-accuracy Nanopore reads, Flye recommends `--nano-hq` instead of `--nano-raw`. The appropriate setting depends on the sequencing chemistry and basecalling method. The `--genome-size` parameter is optional in recent Flye versions, but we include it here to illustrate the expected genome size.
-
-** Step 3 — Examine the assembly results**
-
-Once Flye has finished, explore the output directory:
-
-```bash
-ls -lh Results/T7/Assemblies/T7_flye/
-```
-
-Flye produces several important files:
-
-| Output file | Description |
-|---|---|
-| `assembly.fasta` | The assembled genome sequences (contigs) |
-| `assembly_graph.gfa` | The assembly graph, showing connections between sequence segments |
-| `assembly_info.txt` | Information about assembled contigs, including length and estimated coverage |
-| `flye.log` | Log file describing the assembly process |
-
-Examine the assembly information:
-
-```bash
-cat Results/T7/Assemblies/T7_flye/assembly_info.txt
-```
-
-** Step 4 — Examine the assembly using SeqFu**
-
-We can use SeqFu, introduced earlier in the workshop, to examine the assembled contigs.
-
-Activate our quality-control environment:
-
-```bash
-conda activate qc_env
-```
-
-Run SeqFu:
-
-```bash
-seqfu stats -n --gc \
-  Results/T7/Assemblies/T7_flye/assembly.fasta
-```
-
-**💡 Optional exercise — Visualising the Flye assembly graph**
-
-Flye generates an assembly graph that can be explored using [Bandage](https://rrwick.github.io/Bandage/).
-
-Locate the graph file:
-
-```bash
-ls -lh Results/T7/Assemblies/T7_flye/assembly_graph.gfa
-```
-
-Download the `.gfa` file from CLIMB and open it in Bandage on your local computer.
-
-Compare the long-read assembly graph with the short-read assembly.
-
-> **Remember:** A single contig does not necessarily mean that the genome is complete or error-free. Assembly structure, sequence accuracy and genome termini may require further investigation.
-
-### 🧠 Optional advanced reading — Other long-read assemblers and genome polishing
-
-Flye is not the only tool available for long-read assembly. Other assemblers include [Canu](https://github.com/marbl/canu), [Raven](https://github.com/lbcb-sci/raven) and [wtdbg2](https://github.com/ruanjue/wtdbg2).
-
-[Trycycler](https://github.com/rrwick/Trycycler) is another approach that combines multiple long-read assemblies to generate a consensus assembly. It was primarily developed for bacterial genomes and involves additional manual steps.
-
-**What is genome polishing?**
-
-Even after assembly, the consensus sequence may contain errors, such as incorrect bases, insertions or deletions.
-
-**Genome polishing** uses sequencing reads to identify and correct potential errors in the assembled sequence.
-
-Examples include:
-
-- [Medaka](https://github.com/nanoporetech/medaka) — Uses Oxford Nanopore reads to improve assembly consensus accuracy.
-- [Polypolish](https://github.com/rrwick/Polypolish) — Uses Illumina short reads for assembly polishing.
-- [Pypolca](https://github.com/gbouras13/pypolca) — Another tool for correcting assemblies using short-read data.
-
-Short-read polishing is appropriate when the Illumina and Nanopore reads originate from the same biological sample or sufficiently equivalent genome population.
-
-These approaches are not required for our main workshop, but they are useful to explore when working with more complex genomes or preparing high-quality genome assemblies.
-
-
-**💡 Optional exercise — Comparing the Flye assembly with the T7 reference genome**
-
-We previously introduced [minimap2](https://github.com/lh3/minimap2) to compare our Shovill short-read assembly against the published T7 reference genome.
-
-We can now use the **same approach for our Flye long-read assembly** to investigate sequence similarity, reference coverage and genome orientation.
-
-The reference sequence and alignment settings remain the same; only the input assembly and output filename change.
-
-First, return to your workspace and activate the minimap2 environment:
-
-```bash
-cd "$WSUSER"
-conda activate my_minimap2
-```
-
-Align the Flye assembly to the T7 reference:
-
-```bash
-minimap2 -x asm5 -c \
-  Input/References/T7_NC_001604.1.fasta \
-  Results/T7/Assemblies/T7_flye/assembly.fasta \
-  > Results/T7/Assemblies/T7_flye_vs_reference.paf
-```
-
-Examine the alignment:
-
-```bash
-cut -f 1-12 Results/T7/Assemblies/T7_flye_vs_reference.paf
-```
-> **Remember:** Reference alignment provides evidence of sequence similarity and coverage, but does not independently confirm the physical genome ends or the absence of assembly errors.
-
----
-
-** Creating a combined quality-control report using MultiQC**
-
-Now that we have analysed both Illumina short reads and Oxford Nanopore long reads, we can use [MultiQC](https://multiqc.info/) to bring our quality-control results together.
-
-MultiQC collects reports generated by other bioinformatics tools into a single interactive HTML report. It does **not** perform read trimming, filtering or genome assembly.
-
-Return to your workspace and activate the quality-control environment:
-
-```bash
-cd "$WSUSER"
-conda activate qc_env
-```
-
-Create a directory for the combined report:
-
-```bash
-mkdir -p Results/T7/MultiQC_combined
-```
-
-Run MultiQC:
-
-```bash
-multiqc \
-  Results/T7/fastp/ \
-  Results/T7/Kraken2/ \
-  Results/T7/NanoPlot/ \
-  -o Results/T7/MultiQC_combined/
-```
-
-Check the output:
-
-```bash
-ls -lh Results/T7/MultiQC_combined/
-```
-
-The main output file is:
-
-`Results/T7/MultiQC_combined/multiqc_report.html`
-
-Open the HTML report in JupyterLab, or download it using the JupyterLab file browser and open it in your local web browser.
-
-> **Note:** MultiQC only includes results from supported tools and recognised report formats. Some results, particularly detailed NanoPlot figures, may need to be examined in their original HTML reports.
-
-
-## Hybrid genome assembly using Unicycler
-
-So far, we have assembled our T7 genome using **Illumina short reads (Shovill)** and **Oxford Nanopore long reads (Flye)** separately.
-
-Now, we will combine both sequencing datasets to perform a **hybrid assembly**.
-
-**What is hybrid assembly, and why do we use it?**
-
-Hybrid assembly combines the advantages of both sequencing technologies:
-
-- **Illumina short reads:** Generally provide high base-level accuracy.
-- **Nanopore long reads:** Can span repetitive regions and help resolve connections between assembled sequences.
-
-Together, these reads can improve assembly continuity and sequence accuracy.
-
-**What is Unicycler?**
-
-[Unicycler](https://github.com/rrwick/Unicycler) is a genome assembly pipeline that combines short and long sequencing reads. It first builds an assembly graph using short reads and then uses long reads to help resolve connections and ambiguities.
-
-Although Unicycler was primarily developed for bacterial genomes, we can also explore its performance on our **T7 phage genome (~40 kb)**.
-
-# Step 1 — Install Unicycler
-
-First, return to your workspace:
-
-```bash id="bqb3iq"
-cd "$WSUSER"
-```
-
-Create a new environment containing Unicycler:
-
-```bash 
-mamba create -n unicycler -c conda-forge -c bioconda unicycler
-```
-
-Activate the environment:
-
-```bash 
-conda activate unicycler
-```
-
-Check the installation:
-
-```bash 
-unicycler --version
-```
-
-# Step 2 — Run the hybrid assembly**
-
-We will use our trimmed Illumina paired-end reads and filtered Nanopore reads as inputs.
-
-Create the assembly output directory:
-
-```bash id="ay6xtv"
-mkdir -p Results/T7/Assemblies
-```
-
-Run Unicycler:
-
-```bash id="j9ibaa"
-unicycler \
-  -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
-  -2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
-  -l Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
-  --out Results/T7/Assemblies/T7_unicycler \
-  --threads 4 \
-  --linear_seqs 1
-```
-
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
-|---|---|
-| `unicycler` | Runs the hybrid genome assembly pipeline |
-| `-1` | Specifies the Illumina forward reads (R1) |
-| `-2` | Specifies the Illumina reverse reads (R2) |
-| `-l` | Specifies the Nanopore long reads |
-| `--out` | Specifies the output directory |
-| `--threads 4` | Uses four CPU threads |
-| `--linear_seqs 1` | Indicates that we expect one linear sequence |
-
-> **Note:** The `--linear_seqs 1` parameter reflects the linear T7 genome. It does not independently verify the physical genome ends. Unicycler was designed primarily for bacterial assemblies, so its output should be assessed carefully when applied to phages.
-
-# Step 3 — Examine the assembly results
-
-Once Unicycler has completed, list the output files:
-
-```bash 
-ls -lh Results/T7/Assemblies/T7_unicycler/
-```
-
-The main output files include:
-
-| Output file | Description |
-|---|---|
-| `assembly.fasta` | Assembled genome sequences |
-| `assembly.gfa` | Assembly graph showing connections between sequences |
-| `unicycler.log` | Information about the assembly process |
-
-# Step 4 — Examine the assembly using SeqFu
-
-Activate the quality-control environment:
-
-```bash 
-conda activate qc_env
-```
-
-Examine the assembled sequences:
-
-```bash 
-seqfu stats -n --gc \
-  Results/T7/Assemblies/T7_unicycler/assembly.fasta
-```
-
-**💡 Optional exercise — Visualising the hybrid assembly graph**
-
-Using Seqfu and Bandage again!
-
----
-
-### Comparing our three T7 genome assemblies
-
-We have now assembled the T7 genome using three different approaches:
-
-| Assembly approach | Tool | Sequencing data |
-|---|---|---|
-| Short-read assembly | Shovill | Illumina paired-end reads |
-| Long-read assembly | Flye | Oxford Nanopore reads |
-| Hybrid assembly | Unicycler | Illumina + Nanopore reads |
-
-**Discussion questions:**
-
-1. Which assembly produced the fewest contigs?
-2. How do the assembly lengths compare?
-3. What are the advantages and limitations of each approach?
-4. Which assembly would you select for further analysis, and why?
-
-> **Key point:** The best assembly is not necessarily the one with the fewest contigs. We should also consider sequence accuracy, expected genome size, assembly structure and supporting evidence.
-
-
-**🧠 Optional advanced exercise — Automated genome assembly using Hybracter**
-
-#  Can we combine all these steps into one workflow?
-
-Yes! Rather than running quality control, genome assembly and polishing separately, we can use automated bioinformatics pipelines.
-
-[Hybracter](https://github.com/gbouras13/hybracter) is a genome assembly pipeline designed primarily for bacterial isolates. It integrates short- and long-read processing, genome assembly, polishing and quality assessment into an automated workflow.
-
-**Why might we use Hybracter?**
-
-Automated pipelines help simplify complex analyses, improve reproducibility and make it easier to process multiple samples using consistent settings.
-
-#  Step 1 — Install Hybracter
-
-Create a new Conda environment:
-
-```bash
-mamba create -n hybracterENV -c conda-forge -c bioconda hybracter
-```
-
-Activate the environment:
-
-```bash
-conda activate hybracterENV
-```
-
-Install the required databases:
-
-```bash
-hybracter install
-```
-
-> **Note:** Hybracter requires additional databases and software dependencies. The installation may require substantial storage and internet access.
-
-# Step 2 — Explore the hybrid assembly command
-
-Hybracter uses the `hybrid-single` command to process one sample containing both Illumina and Nanopore sequencing reads.
-
-For example, the command structure is:
-
-```bash
-hybracter hybrid-single \
-  -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
-  -2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
-  -l Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
-  -s T7 \
-  -c 40000 \
-  -o Results/T7/Assemblies/T7_hybracter \
-  -t 4
-```
-
-**What do the commands and options mean?**
-
-| Option | Explanation |
-|---|---|
-| `hybracter hybrid-single` | Runs hybrid assembly for one sample |
-| `-1` and `-2` | Illumina paired-end reads |
-| `-l` | Oxford Nanopore long reads |
-| `-s T7` | Sample name |
-| `-c 40000` | Approximate minimum chromosome length in base pairs |
-| `-o` | Output directory |
-| `-t 4` | Uses four CPU threads |
-
-> **Important:** Hybracter was designed for bacterial genomes, and the example above has not been validated for T7. Its bacterial genome-size, completeness and reorientation assumptions may not be suitable for a small, linear phage genome. Therefore, this command is provided to illustrate an automated workflow rather than as a recommended T7 assembly method.
-
-For a ready-made introduction, you can also explore the [Hybracter Google Colab notebook](https://colab.research.google.com/github/gbouras13/hybracter/blob/main/run_hybracter.ipynb).
-
-
-#  Extracting the phage genome from an assembly
+### 10.2 Extracting a contig from the hybrid assembly (if needed)
 
 Our genome assemblies may contain more than one contig. Before proceeding with downstream analyses, we need to identify which contig corresponds to our T7 phage genome.
 
@@ -1444,10 +1380,29 @@ seqfu stats -n --gc \
 
 ---
 
+### 🧠 Optional advanced exercise — Exploring DNA strand orientation
+
+A DNA sequence may align to a reference genome in the opposite orientation. We can use [SeqFu](https://github.com/telatin/seqfu2) to generate its **reverse complement** and explore how strand orientation affects sequence alignment.
+
+```bash
+# Activate the SeqFu environment
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
+
+# Generate the reverse complement
+seqfu rc \
+  Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta \
+  > Results/T7/Assemblies/T7_shovill/T7_phage_reverse_complement.fasta
+```
+
+The `seqfu rc` command reverses the DNA sequence and replaces each nucleotide with its complementary base (A ↔ T, C ↔ G), without changing the sequence length.
+
+**Question:** Does reverse-complementing a DNA sequence change its biological identity or simply how the sequence is represented?
+
+> **Note:** The original FASTA file remains unchanged. The reverse-complemented sequence is saved as a separate file.
+
 ---
 
-
-** 🧠 Optional advanced exercises — Phage genome orientation and termini**
+## 11. Optional advanced analysis — Genome orientation and termini
 
 After assembling and extracting our T7 phage genome, we can investigate how the genome is oriented and where its physical DNA ends might be located.
 
@@ -1457,7 +1412,7 @@ These exercises are optional and introduce three tools:
 - **[PhageTerm](https://github.com/avilella/phageterm)** — Investigates phage DNA termini and packaging mechanisms using sequencing reads.
 - **[SeqFu](https://github.com/telatin/seqfu2)** — Allows us to reverse-complement or change the starting position of a sequence.
 
-#  Exploring genome orientation using DNAapler
+### 11.1 🧠 Exploring genome orientation using DNAapler
 
 **What is DNAapler, and why do we use it?**
 
@@ -1490,12 +1445,11 @@ ls -lh Results/T7/DNAapler/
 
 > **Important:** DNAapler identifies a gene-based starting position. It does not determine the physical DNA termini. For linear phages such as T7, reorientation may create an artificial junction, so retain the original sequence.
 
-#  Investigating phage termini using PhageTerm
 
 **What is PhageTerm, and why do we use it?**
 
 
-### 🧠 Optional advanced exercise — Identifying phage genome termini using PhageTerm
+### 11.2 🧠 Investigating phage termini using PhageTerm
 
 [PhageTerm](https://sourceforge.net/projects/phageterm/) uses sequencing read-start positions to investigate phage genome termini and DNA packaging mechanisms.
 
@@ -1530,7 +1484,7 @@ Replace `/path/to/PhageTerm.py` with the actual installation location and confir
 > **Important:** PhageTerm requires suitable sequencing libraries prepared using random DNA fragmentation. Confirm the library preparation method before interpreting the results. The original PhageTerm also requires Python 2.7 and compatible dependencies.
 
 
-### 🧠 Optional advanced exercise — Reorienting the genome based on PhageTerm results
+### 11.3 🧠 Reorienting the genome based on PhageTerm results
 
 After identifying phage genome termini using [PhageTerm](https://sourceforge.net/projects/phageterm/), we may need to adjust the orientation of our assembled sequence.
 
@@ -1567,4 +1521,5 @@ The `rotate` command moves the selected nucleotide to the beginning of the seque
 > **Important:** T7 has a linear genome with direct terminal repeats. Unlike circular genomes, rotating a linear genome can create an artificial junction between its physical ends. Do not rotate the T7 sequence simply to improve its reference alignment. The correct representation of its termini must be supported by additional evidence.
 
 :bulb: Keep the original assembled sequence unchanged for comparison.
+
 
