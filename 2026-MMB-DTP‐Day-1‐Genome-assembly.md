@@ -316,31 +316,43 @@ seqfu stats --multiqc data/stats_mqc.txt raw_reads/*/*gz
 **Tip**: You can explore the available SeqFu commands and examples in the [official SeqFu documentation](https://telatin.github.io/seqfu2/).
 
 
-# **:bulb: Understanding sequencing coverage**
+
+### 💡 Understanding sequencing coverage
 
 **What is sequencing coverage, and why is it important?**
 
-Sequencing coverage (or **depth**) describes the average number of times each position in a genome is represented by sequencing reads.
+Sequencing coverage (or **depth of coverage**) describes how many times a particular position in a genome is represented by sequencing reads.
 
 For example:
 
-- 1× coverage — Each base is sequenced once on average.
-- 10× coverage — Each base is sequenced 10 times on average.
-- 100× coverage — Each base is sequenced 100 times on average.
+- **1× coverage** — A genome position is covered by one read.
+- **10× coverage** — A genome position is covered by ten reads.
+- **100× coverage** — A genome position is covered by one hundred reads.
 
-Higher coverage generally provides more information for genome assembly and helps distinguish genuine DNA sequences from sequencing errors. However, excessive coverage does not necessarily improve an assembly.
+However, coverage is not always uniform across the genome. Some regions may have higher coverage, while others may have lower coverage or no reads at all.
 
-**How do we calculate coverage?**
+**Average coverage** describes the average sequencing depth across the entire genome.
 
-For sequencing reads of equal length, we can estimate coverage using:
+Higher coverage generally provides more information for genome assembly and can help distinguish genuine sequences from sequencing errors. However, excessive coverage does not necessarily improve assembly quality.
 
-**Coverage (×) = (Number of reads × Read length) / Genome size**
+**How do we calculate average sequencing coverage?**
 
-For **paired-end Illumina sequencing**, remember to include the bases from both R1 and R2:
 
-**Coverage (×) = (Number of read pairs × 2 × Read length) / Genome size**
+<img width="917" height="283" alt="Screenshot 2026-10-20 at 09 09 04" src="https://github.com/user-attachments/assets/b4020189-71b8-42fc-a7d8-116dede69e1c" />
 
-**Example** — Calculating coverage for a 100 kb genome
+
+
+We can estimate coverage using the following formula:
+
+**Coverage (×) = (Number of reads × Average read length) / Expected genome size**
+
+For **paired-end Illumina sequencing**, we must include the bases from both forward (R1) and reverse (R2) reads.
+
+If both reads have the same average length:
+
+**Coverage (×) = (Number of read pairs × 2 × Average read length) / Expected genome size**
+
+#### Example — Calculating coverage for a 100 kb genome
 
 Imagine we have the following sequencing data:
 
@@ -348,20 +360,22 @@ Imagine we have the following sequencing data:
 |---|---|
 | Expected genome size | 100,000 bp (100 kb) |
 | Number of read pairs | 20,000 |
-| Read length | 150 bp per read |
+| Average read length | 150 bp per read |
 | Sequencing type | Illumina paired-end |
 
-Step 1 — Calculate the total number of sequenced bases
+**Step 1 — Calculate the total number of sequenced bases**
 
 `20,000 × 2 × 150 = 6,000,000 bases`
 
-Step 2 — Calculate the estimated coverage
+**Step 2 — Calculate the estimated coverage**
 
 `6,000,000 / 100,000 = 60×`
 
-Therefore, our estimated sequencing coverage is 60×, meaning that each position in the genome is represented by approximately 60 sequencing bases on average.
+Therefore, our estimated coverage is **60×**. This means we have generated enough sequencing data to represent each position in the genome approximately 60 times **on average**.
 
-This is a theoretical average. In practice, coverage may vary across the genome, and not all sequencing reads necessarily belong to the target organism.
+In practice, some positions may be covered more than 60 times, others less, and some may not be covered at all.
+
+> **Remember:** Estimated coverage assumes that all the reads originate from our target genome. If the sample contains contaminating DNA, the actual coverage of the target genome will be lower.
 
 #### How can we find the number of reads?
 
@@ -371,34 +385,57 @@ We can use [SeqFu](https://github.com/telatin/seqfu2), which we introduced earli
 seqfu stats -n --gc raw_reads/illumina/T7_R*.fastq.gz
 ```
 
-Alternatively, we can count the number of reads directly from a compressed FASTQ file:
+Alternatively, we can count the reads directly from our compressed FASTQ files using the command line.
+
+**Count the number of lines in R1 and R2:**
 
 ```bash
+# Forward reads (R1)
 zcat raw_reads/illumina/T7_R1.fastq.gz | grep "@" | wc -l
 
+# Reverse reads (R2)
+zcat raw_reads/illumina/T7_R2.fastq.gz | grep "@" | wc -l
 ```
 
-Here:
+**What do the commands and options mean?**
 
 | Command or option | Explanation |
 |---|---|
 | `zcat` | Reads compressed `.gz` files without extracting them |
-| `\|` | A pipe that passes the output of one command to the next |
-|grep "@" | searches for lines containing the @ character|
-| `wc` | Word count: a command that can count lines, words and characters |
+| `\|` | Passes the output of one command to the next |
+| `grep "@"` | searches for lines containing the @ character |
+| `wc` | Word count: a command for counting lines, words and characters |
 | `-l` | Tells `wc` to count lines only |
 
-> **Check:** R1 and R2 should contain the same number of reads if the paired-end files are properly synchronised. 
+**How do we interpret the results?**
 
-#### 💡 Question — Calculate coverage for T7
+Each FASTQ read consists of **four lines**: a read identifier beginning with `@`, the DNA sequence, a `+` separator and the quality scores.
 
-The T7 phage genome is approximately **40,000 bp**.
+Therefore:
 
-If we generated 20,000 paired-end reads, with each read being 150 bp long, what would the estimated sequencing coverage be?
+**Number of reads = Total number of lines / 4**
 
-Try calculating it using the formula above.
+> **Check:** Do R1 and R2 contain the same number of reads? They should match when the files contain properly paired reads. Why is this important before genome assembly?
 
-### 💡 Additional concept — What is downsampling?
+#### 💡 Practice — Calculate sequencing coverage for T7
+
+
+The T7 phage genome is approximately **40,000 bp (40 kb)**.
+
+Imagine we generated **20,000 read pairs**, each containing two reads of 150 bp.
+
+** Optional: 💡 Further reading — Measuring coverage from aligned reads**
+
+So far, we have estimated coverage using the number and length of sequencing reads. However, this assumes that all reads originate from our target genome and does not tell us how evenly reads cover individual genome positions.
+
+For a more accurate assessment, we can align reads to a reference genome and calculate coverage directly from the resulting alignment file (BAM).
+
+Tools such as [BamToCov](https://telatin.github.io/bamtocov/) can measure nucleotide-level coverage, helping us identify regions with high, low or zero coverage.
+
+You can also explore [BamToCounts](https://telatin.github.io/bamtocov/commands/bamtocounts/), which counts reads overlapping selected genomic regions.
+
+
+Tip 💡 Additional concept — What is downsampling?
 
 Sometimes sequencing produces more reads than we need for genome assembly. Processing excessive coverage can increase computational requirements without necessarily improving the results.
 
