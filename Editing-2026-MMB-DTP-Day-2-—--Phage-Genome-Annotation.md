@@ -238,9 +238,6 @@ It is also important to distinguish between two related processes:
 In the next section, we will use **Pharokka**, a phage-specific genome annotation pipeline that combines gene prediction with functional annotation, to investigate the coding sequences and potential protein functions in our assembled T7 genome.
 
 ---
----
-
-
 ## 3. Automated Phage Genome Annotation with Pharokka
 
 ### 3.1. Introducing Pharokka
@@ -343,10 +340,10 @@ Check that the output directory was created:
 ls -lh Results/T7/Annotation/T7_Pharokka/
 ```
 
-You can also inspect the final lines of the log file:
+You can also check whether a log file was generated:
 
 ```bash
-tail -n 10 Results/T7/Annotation/T7_Pharokka/pharokka_*.log
+find Results/T7/Annotation/T7_Pharokka -maxdepth 1 -type f -name "*.log"
 ```
 
 💡 Pharokka generates several output files containing different types of annotation information.
@@ -360,8 +357,8 @@ Some important files include:
 | `T7_cds_final_merged_output.tsv` | Detailed annotation information for predicted CDSs |
 | `T7_cds_functions.tsv` | Summary of CDS functional categories |
 | `T7_length_gc_cds_density.tsv` | Genome length, GC content and coding density |
-| `phanotate.faa` | Protein sequences predicted by PHANOTATE |
-| `T7_top_hits_mash_inphared.tsv` | Closest database matches identified using Mash |
+| Protein FASTA (`.faa`) | Amino acid sequences of predicted proteins; inspect the output directory for the exact filename |
+| Mash hit tables (where generated) | Closest database matches identified using Mash |
 
 Let's take some time to examine the output files!
 
@@ -399,8 +396,6 @@ Your results may differ if you use a different assembly or gene-prediction metho
 💡 **Key concept:** Automated genome annotation produces predictions based on computational evidence. A predicted CDS or assigned protein function is not necessarily experimentally validated.
 
 ---
----
-
 ## 4. Understanding and Visualising Genome Annotation Results
 
 After annotating our T7 genome with Pharokka, we can explore the predicted coding sequences (CDSs), examine their potential functions and visualise how genes are organised across the genome.
@@ -409,7 +404,7 @@ Genome visualisation is particularly useful for identifying gene orientation, ov
 
 ### 4.1. Visualising the Genome with Pharokka Plotter
 
-Pharokka includes a plotting function that generates a graphical representation of the annotated genome.The genome map displays predicted genes, their positions and orientations, and their assigned functional categories.The plotting function is included in our existing `annotation_tools` environment, so no additional installation is required.
+Pharokka includes a plotting function that generates a graphical representation of the annotated genome. The genome map displays predicted genes, their positions and orientations, and their assigned functional categories. The plotting function is included in our existing `annotation_tools` environment, so no additional installation is required.
 
 If necessary, reactivate the environment:
 
@@ -451,16 +446,15 @@ ls -lh Results/T7/Annotation/T7_Pharokka/*.png
 
 We can modify the plot to make it more informative and easier to interpret.
 
-For example, to display labels for hypothetical proteins:
+For example, you can try a more informative title:
 
 ```bash
 pharokka plot \
   -i "$T7_GENOME" \
   -o Results/T7/Annotation/T7_Pharokka \
   -p T7 \
-  -n T7_genome_map_hypotheticals \
-  -t "T7 genome annotation including hypothetical proteins" \
-  --label_hypotheticals
+  -n T7_genome_map_custom \
+  -t "T7 genome annotation and hypothetical proteins"
 ```
 
 You can explore additional plotting options using:
@@ -469,11 +463,11 @@ You can explore additional plotting options using:
 pharokka plot --help
 ```
 
-If Pharokka Plotter cannot locate the required annotation files automatically, it also accepts explicit `--gff` and `--genbank` arguments. These options are explained in the help menu.
+Use `pharokka plot --help` to examine further options. If the required annotation files cannot be found automatically, check the file paths and the arguments supported by the installed version.
 
 💡 **Key concept:** Genome maps provide a useful overview of gene organisation, but they do not establish the accuracy of every predicted gene or functional assignment.
 
-**Optional** ### 4.2. Exploring Annotated Genomes with UGENE
+### 4.2. Exploring Annotated Genomes with UGENE — Optional
 
 [Unipro UGENE](https://ugene.net/) is a free, open-source bioinformatics application used to visualise and explore biological sequences and their annotations.
 
@@ -507,7 +501,7 @@ UGENE allows you to examine several types of information, including:
 
 The arrangement of these views may vary depending on the version of UGENE and the selected display settings.
 
-**Optional** ### 4.3. Checking the Orientation of the T7 Genome
+### 4.3. Checking the Orientation of the T7 Genome — Optional
 
 Genome orientation is an important consideration when comparing newly assembled phage genomes with reference sequences.
 
@@ -527,7 +521,7 @@ Examine the predicted coding sequences (CDSs) and their strand orientations.
 - ❓ How does the direction of the predicted genes compare with the T7 reference genome?
 - ❓ Does a difference in orientation necessarily indicate an assembly error?
 
-**Optional** #### Step 2 — Compare the assembled genome with the reference
+#### Step 2 — Compare the Assembled Genome with the Reference (Optional)
 
 If you have downloaded the T7 reference genome during Day 1, you can use UGENE's **dotplot** feature to compare the assembled sequence with the reference.
 
@@ -537,7 +531,7 @@ Alternatively, we can inspect the alignment results generated during Day 1 using
 
 A reverse-complement alignment does not necessarily indicate an incorrect assembly. It may simply reflect how the assembler represented the nucleotide sequence.
 
-**Optional** #### Step 3 — Understanding reverse complementation
+#### Step 3 — Understanding Reverse Complementation (Optional)
 
 If an assembled sequence is found to be in the reverse-complement orientation relative to the reference, SeqFu can generate its reverse complement.
 
@@ -568,580 +562,7 @@ If the genome sequence is reverse-complemented, any existing annotations must al
 💡 **Key concept:** Genome orientation, sequence completeness and physical genome termini are related but distinct considerations. A genome may align in the reverse-complement orientation without being incorrectly assembled.
 
 ---
----
-
 ## 5. Improving Functional Annotations with Phold — Advanced Optional
-
-After predicting coding sequences (CDSs) and assigning potential protein functions using Pharokka, we can attempt to improve the annotations of proteins whose functions remain unknown.
-
-[Phold](https://github.com/gbouras13/phold) is a bioinformatics tool that uses predicted protein structural information and structural similarity searches to help identify potential functions of bacteriophage proteins.
-
-Unlike approaches that primarily rely on amino acid sequence similarity, Phold can detect relationships between proteins based on their predicted structural features, even when their sequences are relatively divergent.
-
-This can be particularly useful for investigating **hypothetical proteins**, which are common in bacteriophage genomes.
-
-💡 **Note:** Phold can use GPU acceleration to speed up its analyses. In this workshop, we will use the CPU-based approach. Although our T7 test completed in approximately two minutes, larger analyses may take longer. You may wish to start this optional activity towards the end of the workshop.
-
-### 5.1. Introducing tmux: Keeping Analyses Running
-
-Some bioinformatics analyses take considerable time to complete. If you close your terminal or lose your connection to CLIMB, a process running directly in that terminal may be interrupted.
-
-[tmux](https://github.com/tmux/tmux/wiki) is a terminal multiplexer that allows you to create persistent terminal sessions.
-
-This means you can **disconnect from a terminal session without stopping the analysis** and return to it later.
-
-#### Step 1 — Start a tmux session
-
-In your CLIMB JupyterLab Terminal, run:
-
-```bash
-tmux new -s phold
-```
-
-This creates a new tmux session called `phold`.
-
-You are now working inside the tmux session.
-
-#### Step 2 — Activate the annotation environment
-
-A new tmux session may not automatically use the same Conda environment as your original terminal.
-
-Activate the shared annotation environment:
-
-```bash
-conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
-```
-
-Return to your workspace:
-
-```bash
-cd "$WSUSER"
-```
-
-If `$WSUSER` is not defined inside tmux, replace it with your own workspace path:
-
-```bash
-cd /shared/team/users/your_username
-```
-
-💡 **Remember:** Your normal JupyterLab Terminal and your tmux session can have different active Conda environments. Always check which environment is active before running an analysis.
-
-### 5.2. Running Phold on Our T7 Genome
-
-Phold can use the annotated GenBank file generated by Pharokka as its input.
-
-Our input file is:
-
-`Results/T7/Annotation/T7_Pharokka/T7.gbk`
-
-The shared Phold databases are already installed at:
-
-`/shared/team/db/phold`
-
-Therefore, no additional installation or database download is required.
-
-Run the following command **inside your tmux session**:
-
-```bash
-phold run \
-  -i Results/T7/Annotation/T7_Pharokka/T7.gbk \
-  -o Results/T7/Annotation/T7_Phold \
-  -d /shared/team/db/phold \
-  -t 4 \
-  -p T7 \
-  --cpu \
-  --hyps
-```
-
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
-|---|---|
-| `phold run` | Runs the Phold functional annotation workflow |
-| `-i` | Specifies the annotated GenBank input file |
-| `-o` | Specifies the output directory |
-| `-d` | Specifies the shared Phold database directory |
-| `-t 4` | Uses four CPU threads |
-| `-p T7` | Sets the output filename prefix |
-| `--cpu` | Runs Phold using CPU resources rather than GPU acceleration |
-| `--hyps` | Focuses the structural annotation analysis on hypothetical proteins |
-
-Using `--hyps` allows us to concentrate on proteins for which Pharokka did not assign a confident functional annotation.
-
-### 5.3. Detaching and Returning to Your tmux Session
-
-While Phold is running, you can detach from tmux without terminating the analysis.
-
-To detach, press:
-
-**`Ctrl + B`**, release both keys, then press **`D`**.
-
-You will return to your normal terminal, while the analysis continues inside tmux.
-
-To see your existing sessions:
-
-```bash
-tmux ls
-```
-
-To return to the Phold session:
-
-```bash
-tmux attach -t phold
-```
-
-If the session is still running, you can inspect the progress of your analysis.
-
-Once Phold has finished, you can exit the tmux session by typing:
-
-```bash
-exit
-```
-
-💡 **Important:** Detaching from tmux does not stop your analysis, but tmux cannot protect a job if the underlying CLIMB server or computational session itself is terminated.
-
-### 5.4. Exploring the Phold Results
-
-Once Phold finishes, examine the output directory:
-
-```bash
-ls -lh Results/T7/Annotation/T7_Phold/
-```
-
-Phold produces updated annotation files and tables that can help us investigate possible functions for previously uncharacterised proteins.
-
-Of particular interest are:
-
-| File | Description |
-|---|---|
-| `T7_per_cds_predictions.tsv` | Structural annotation predictions for individual CDSs |
-| `T7_all_cds_functions.tsv` | Functional annotation summary for the CDSs |
-| `T7.gbk` | Updated annotated genome in GenBank format |
-
-#### Comparing Pharokka and Phold
-
-In our tested T7 analysis:
-
-| Annotation result | Pharokka | After Phold |
-|---|---:|---:|
-| Predicted CDSs | 59 | 59 |
-| CDSs with unknown functions | 24 | 21 |
-
-Phold provided additional candidate functional assignments for three previously hypothetical proteins, including proteins with predicted similarity to:
-
-- A Gp5.5-like host H-NS inhibitor
-- An endonuclease
-- A putative toxin–antitoxin-system inhibitor
-
-These assignments are computational predictions and should not be interpreted as experimentally confirmed protein functions.
-
-**Questions to consider:**
-
-- ❓ Did Phold provide additional functional annotations compared with Pharokka?
-- ❓ Which hypothetical proteins gained potential functional assignments?
-- ❓ Why might structural similarity help identify proteins that sequence-based methods could not annotate?
-- ❓ Does a structural match always establish the biological function of a protein?
-
-💡 **Key concept:** Structure-informed annotation complements sequence-based annotation. Combining different types of evidence can improve our understanding of phage proteins, but experimental validation may still be required.
-
-### 5.5. Optional: Visualising the Updated Annotations
-
-Phold also provides a plotting function for visualising its annotation results.
-
-Explore the available options using:
-
-```bash
-phold plot --help
-```
-
-Try generating a genome map based on the updated annotations and compare it with the map previously generated using Pharokka Plotter.
-
-Can you identify any differences in the functional annotations?
-
----
-
-## 5. Improving Functional Annotations with Phold — Advanced Optional
-
-After predicting coding sequences (CDSs) and assigning potential protein functions using Pharokka, we can attempt to improve the annotations of proteins whose functions remain unknown.
-
-[Phold](https://github.com/gbouras13/phold) is a bioinformatics tool that uses predicted protein structural information and structural similarity searches to help identify potential functions of bacteriophage proteins.
-
-Unlike approaches that primarily rely on amino acid sequence similarity, Phold can detect relationships between proteins based on their predicted structural features, even when their sequences are relatively divergent.
-
-This can be particularly useful for investigating **hypothetical proteins**, which are common in bacteriophage genomes.
-
-💡 **Note:** Phold can use GPU acceleration to speed up its analyses. In this workshop, we will use the CPU-based approach. Although our T7 test completed in approximately two minutes, larger analyses may take longer. You may wish to start this optional activity towards the end of the workshop.
-
-### 5.1. Introducing tmux: Keeping Analyses Running
-
-Some bioinformatics analyses take considerable time to complete. If you close your terminal or lose your connection to CLIMB, a process running directly in that terminal may be interrupted.
-
-[tmux](https://github.com/tmux/tmux/wiki) is a terminal multiplexer that allows you to create persistent terminal sessions.
-
-This means you can **disconnect from a terminal session without stopping the analysis** and return to it later.
-
-#### Step 1 — Start a tmux session
-
-In your CLIMB JupyterLab Terminal, run:
-
-```bash
-tmux new -s phold
-```
-
-This creates a new tmux session called `phold`.
-
-You are now working inside the tmux session.
-
-#### Step 2 — Activate the annotation environment
-
-A new tmux session may not automatically use the same Conda environment as your original terminal.
-
-Activate the shared annotation environment:
-
-```bash
-conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
-```
-
-Return to your workspace:
-
-```bash
-cd "$WSUSER"
-```
-
-If `$WSUSER` is not defined inside tmux, replace it with your own workspace path:
-
-```bash
-cd /shared/team/users/your_username
-```
-
-💡 **Remember:** Your normal JupyterLab Terminal and your tmux session can have different active Conda environments. Always check which environment is active before running an analysis.
-
-### 5.2. Running Phold on Our T7 Genome
-
-Phold can use the annotated GenBank file generated by Pharokka as its input.
-
-Our input file is:
-
-`Results/T7/Annotation/T7_Pharokka/T7.gbk`
-
-The shared Phold databases are already installed at:
-
-`/shared/team/db/phold`
-
-Therefore, no additional installation or database download is required.
-
-Run the following command **inside your tmux session**:
-
-```bash
-phold run \
-  -i Results/T7/Annotation/T7_Pharokka/T7.gbk \
-  -o Results/T7/Annotation/T7_Phold \
-  -d /shared/team/db/phold \
-  -t 4 \
-  -p T7 \
-  --cpu \
-  --hyps
-```
-
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
-|---|---|
-| `phold run` | Runs the Phold functional annotation workflow |
-| `-i` | Specifies the annotated GenBank input file |
-| `-o` | Specifies the output directory |
-| `-d` | Specifies the shared Phold database directory |
-| `-t 4` | Uses four CPU threads |
-| `-p T7` | Sets the output filename prefix |
-| `--cpu` | Runs Phold using CPU resources rather than GPU acceleration |
-| `--hyps` | Focuses the structural annotation analysis on hypothetical proteins |
-
-Using `--hyps` allows us to concentrate on proteins for which Pharokka did not assign a confident functional annotation.
-
-### 5.3. Detaching and Returning to Your tmux Session
-
-While Phold is running, you can detach from tmux without terminating the analysis.
-
-To detach, press:
-
-**`Ctrl + B`**, release both keys, then press **`D`**.
-
-You will return to your normal terminal, while the analysis continues inside tmux.
-
-To see your existing sessions:
-
-```bash
-tmux ls
-```
-
-To return to the Phold session:
-
-```bash
-tmux attach -t phold
-```
-
-If the session is still running, you can inspect the progress of your analysis.
-
-Once Phold has finished, you can exit the tmux session by typing:
-
-```bash
-exit
-```
-
-💡 **Important:** Detaching from tmux does not stop your analysis, but tmux cannot protect a job if the underlying CLIMB server or computational session itself is terminated.
-
-### 5.4. Exploring the Phold Results
-
-Once Phold finishes, examine the output directory:
-
-```bash
-ls -lh Results/T7/Annotation/T7_Phold/
-```
-
-Phold produces updated annotation files and tables that can help us investigate possible functions for previously uncharacterised proteins.
-
-Of particular interest are:
-
-| File | Description |
-|---|---|
-| `T7_per_cds_predictions.tsv` | Structural annotation predictions for individual CDSs |
-| `T7_all_cds_functions.tsv` | Functional annotation summary for the CDSs |
-| `T7.gbk` | Updated annotated genome in GenBank format |
-
-#### Comparing Pharokka and Phold
-
-In our tested T7 analysis:
-
-| Annotation result | Pharokka | After Phold |
-|---|---:|---:|
-| Predicted CDSs | 59 | 59 |
-| CDSs with unknown functions | 24 | 21 |
-
-Phold provided additional candidate functional assignments for three previously hypothetical proteins, including proteins with predicted similarity to:
-
-- A Gp5.5-like host H-NS inhibitor
-- An endonuclease
-- A putative toxin–antitoxin-system inhibitor
-
-These assignments are computational predictions and should not be interpreted as experimentally confirmed protein functions.
-
-**Questions to consider:**
-
-- ❓ Did Phold provide additional functional annotations compared with Pharokka?
-- ❓ Which hypothetical proteins gained potential functional assignments?
-- ❓ Why might structural similarity help identify proteins that sequence-based methods could not annotate?
-- ❓ Does a structural match always establish the biological function of a protein?
-
-💡 **Key concept:** Structure-informed annotation complements sequence-based annotation. Combining different types of evidence can improve our understanding of phage proteins, but experimental validation may still be required.
-
-### 5.5. Optional: Visualising the Updated Annotations
-
-Phold also provides a plotting function for visualising its annotation results.
-
-Explore the available options using:
-
-```bash
-phold plot --help
-```
-
-Try generating a genome map based on the updated annotations and compare it with the map previously generated using Pharokka Plotter.
-
-Can you identify any differences in the functional annotations?
-
----
-
-## 5. Improving Functional Annotations with Phold — Advanced Optional
-
-After predicting coding sequences (CDSs) and assigning potential protein functions using Pharokka, we can attempt to improve the annotations of proteins whose functions remain unknown.
-
-[Phold](https://github.com/gbouras13/phold) is a bioinformatics tool that uses predicted protein structural information and structural similarity searches to help identify potential functions of bacteriophage proteins.
-
-Unlike approaches that primarily rely on amino acid sequence similarity, Phold can detect relationships between proteins based on their predicted structural features, even when their sequences are relatively divergent.
-
-This can be particularly useful for investigating **hypothetical proteins**, which are common in bacteriophage genomes.
-
-💡 **Note:** Phold can use GPU acceleration to speed up its analyses. In this workshop, we will use the CPU-based approach. Although our T7 test completed in approximately two minutes, larger analyses may take longer. You may wish to start this optional activity towards the end of the workshop.
-
-### 5.1. Introducing tmux: Keeping Analyses Running
-
-Some bioinformatics analyses take considerable time to complete. If you close your terminal or lose your connection to CLIMB, a process running directly in that terminal may be interrupted.
-
-[tmux](https://github.com/tmux/tmux/wiki) is a terminal multiplexer that allows you to create persistent terminal sessions.
-
-This means you can **disconnect from a terminal session without stopping the analysis** and return to it later.
-
-#### Step 1 — Start a tmux session
-
-In your CLIMB JupyterLab Terminal, run:
-
-```bash
-tmux new -s phold
-```
-
-This creates a new tmux session called `phold`.
-
-You are now working inside the tmux session.
-
-#### Step 2 — Activate the annotation environment
-
-A new tmux session may not automatically use the same Conda environment as your original terminal.
-
-Activate the shared annotation environment:
-
-```bash
-conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
-```
-
-Return to your workspace:
-
-```bash
-cd "$WSUSER"
-```
-
-If `$WSUSER` is not defined inside tmux, replace it with your own workspace path:
-
-```bash
-cd /shared/team/users/your_username
-```
-
-💡 **Remember:** Your normal JupyterLab Terminal and your tmux session can have different active Conda environments. Always check which environment is active before running an analysis.
-
-### 5.2. Running Phold on Our T7 Genome
-
-Phold can use the annotated GenBank file generated by Pharokka as its input.
-
-Our input file is:
-
-`Results/T7/Annotation/T7_Pharokka/T7.gbk`
-
-The shared Phold databases are already installed at:
-
-`/shared/team/db/phold`
-
-Therefore, no additional installation or database download is required.
-
-Run the following command **inside your tmux session**:
-
-```bash
-phold run \
-  -i Results/T7/Annotation/T7_Pharokka/T7.gbk \
-  -o Results/T7/Annotation/T7_Phold \
-  -d /shared/team/db/phold \
-  -t 4 \
-  -p T7 \
-  --cpu \
-  --hyps
-```
-
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
-|---|---|
-| `phold run` | Runs the Phold functional annotation workflow |
-| `-i` | Specifies the annotated GenBank input file |
-| `-o` | Specifies the output directory |
-| `-d` | Specifies the shared Phold database directory |
-| `-t 4` | Uses four CPU threads |
-| `-p T7` | Sets the output filename prefix |
-| `--cpu` | Runs Phold using CPU resources rather than GPU acceleration |
-| `--hyps` | Focuses the structural annotation analysis on hypothetical proteins |
-
-Using `--hyps` allows us to concentrate on proteins for which Pharokka did not assign a confident functional annotation.
-
-### 5.3. Detaching and Returning to Your tmux Session
-
-While Phold is running, you can detach from tmux without terminating the analysis.
-
-To detach, press:
-
-**`Ctrl + B`**, release both keys, then press **`D`**.
-
-You will return to your normal terminal, while the analysis continues inside tmux.
-
-To see your existing sessions:
-
-```bash
-tmux ls
-```
-
-To return to the Phold session:
-
-```bash
-tmux attach -t phold
-```
-
-If the session is still running, you can inspect the progress of your analysis.
-
-Once Phold has finished, you can exit the tmux session by typing:
-
-```bash
-exit
-```
-
-💡 **Important:** Detaching from tmux does not stop your analysis, but tmux cannot protect a job if the underlying CLIMB server or computational session itself is terminated.
-
-### 5.4. Exploring the Phold Results
-
-Once Phold finishes, examine the output directory:
-
-```bash
-ls -lh Results/T7/Annotation/T7_Phold/
-```
-
-Phold produces updated annotation files and tables that can help us investigate possible functions for previously uncharacterised proteins.
-
-Of particular interest are:
-
-| File | Description |
-|---|---|
-| `T7_per_cds_predictions.tsv` | Structural annotation predictions for individual CDSs |
-| `T7_all_cds_functions.tsv` | Functional annotation summary for the CDSs |
-| `T7.gbk` | Updated annotated genome in GenBank format |
-
-#### Comparing Pharokka and Phold
-
-In our tested T7 analysis:
-
-| Annotation result | Pharokka | After Phold |
-|---|---:|---:|
-| Predicted CDSs | 59 | 59 |
-| CDSs with unknown functions | 24 | 21 |
-
-Phold provided additional candidate functional assignments for three previously hypothetical proteins, including proteins with predicted similarity to:
-
-- A Gp5.5-like host H-NS inhibitor
-- An endonuclease
-- A putative toxin–antitoxin-system inhibitor
-
-These assignments are computational predictions and should not be interpreted as experimentally confirmed protein functions.
-
-**Questions to consider:**
-
-- ❓ Did Phold provide additional functional annotations compared with Pharokka?
-- ❓ Which hypothetical proteins gained potential functional assignments?
-- ❓ Why might structural similarity help identify proteins that sequence-based methods could not annotate?
-- ❓ Does a structural match always establish the biological function of a protein?
-
-💡 **Key concept:** Structure-informed annotation complements sequence-based annotation. Combining different types of evidence can improve our understanding of phage proteins, but experimental validation may still be required.
-
-### 5.5. Optional: Visualising the Updated Annotations
-
-Phold also provides a plotting function for visualising its annotation results.
-
-Explore the available options using:
-
-```bash
-phold plot --help
-```
-
-Try generating a genome map based on the updated annotations and compare it with the map previously generated using Pharokka Plotter.
-
-Can you identify any differences in the functional annotations?
-
----
----
-
-## 🧠 **Advanced Optional** 5. Improving Functional Annotations with Phold 
 
 After predicting coding sequences (CDSs) and assigning potential protein functions using Pharokka, we can attempt to improve the annotations of proteins whose functions remain unknown.
 
@@ -1321,61 +742,146 @@ Try generating a genome map based on the updated annotations and compare it with
 💡 Optional– Can you identify any differences in the functional annotations?
 
 ---
+## 6. Adding Additional Functional Information — Optional
+
+Although Pharokka and Phold provide functional annotations, some predicted proteins may remain classified as **hypothetical proteins** or have uncertain functions.
+
+We can investigate these proteins further using additional sequence similarity searches, protein family comparisons and protein feature predictions.
+
+### 6.1. Additional Functional Annotation Tools
+
+| Tool | Purpose |
+|---|---|
+| [eggNOG-mapper](https://eggnog-mapper.cgmlab.org/) | Functional annotation of protein sequences using orthology information |
+| [NCBI BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) | Identifies similar nucleotide or protein sequences in reference databases |
+| [HHpred](https://toolkit.tuebingen.mpg.de/tools/hhpred) / [HHblits](https://toolkit.tuebingen.mpg.de/tools/hhblits) | Detects distant protein relationships using profile-based searches |
+| [STEP3](https://step3.erc.monash.edu/) | Predicts potential phage virion-associated proteins |
+| [DeepTMHMM](https://dtu.biolib.com/DeepTMHMM) / [TMHMM](https://services.healthtech.dtu.dk/services/TMHMM-2.0/) / [Phobius](https://phobius.sbc.su.se/) | Predict transmembrane regions |
+| [SignalP](https://services.healthtech.dtu.dk/services/SignalP-6.0/) | Predicts signal peptides |
+
+### 6.2. **Optional Exercise** — Investigating Hypothetical Proteins
+
+1. Select one or two hypothetical proteins from the Pharokka annotations.
+2. Retrieve their amino acid sequences from the `.faa` output file.
+3. Use **NCBI BLASTp**, **eggNOG-mapper** or **HHpred** to investigate their potential functions.
+4. Compare the results with the original Pharokka annotations.
+
+For BLASTp, you can initially restrict the search to **Viruses (taxid:10239)** or **Caudoviricetes (taxid:2731619)**, then broaden the search if necessary.
+
+### 6.3. Optional Manual Annotation with UGENE
+
+If you identify convincing evidence for a new functional assignment, you can use [UGENE](https://ugene.net/) to edit the corresponding CDS annotation in the `T7.gbk` file.
+
+Record the supporting evidence, including database names, accession numbers and relevant similarity statistics. Save the updated GenBank file under a new name to preserve the original annotation.
+
+💡 **Remember:** Computational predictions should not be treated as experimentally confirmed functions. Retain uncertain annotations where supporting evidence is insufficient.
+
 ---
-## 6. Adding Additional Functional Information — Optional Investigation
+## 7. Identifying Regulatory Elements
 
-Automatic functional assignments may be incomplete. The original workshop suggested several complementary resources, which remain useful when a protein's predicted function is uncertain:
+Regulatory elements do not have to be annotated in phage genomes for them to be deposited as complete genomes, but it is good practice to do so. 
 
-- [eggNOG-mapper](http://eggnog-mapper.embl.de/) — functional annotation of protein sequences; upload a `.faa` file and inspect the returned matches and descriptions.
-- [NCBI BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) — compare nucleotide or protein sequences with public databases; for a targeted search, consider limiting to viruses or tailed phages while recognising this may miss cellular homologues.
-- [HHpred / MPI Bioinformatics Toolkit](https://toolkit.tuebingen.mpg.de/tools/hhpred) — remote-homology detection using profile comparisons.
-- [DeepTMHMM](https://dtu.biolib.com/DeepTMHMM) — predicted transmembrane regions; [SignalP](https://services.healthtech.dtu.dk/services/SignalP-6.0/) — signal-peptide predictions.
+### 7.1. Terminators
+We will use the programme [ARNold](http://rssf.i2bc.paris-saclay.fr/toolbox/arnold/index.php) to predict stem-loop structures that could represent rho-independent terminators. All you need to do is paste the nucleotide sequence of your phage genome in the webserver and click `Run`. 
 
-The original workshop also mentions STEP3 virion-prediction and Phobius/TMHMM. These external services may change; confirm their availability before including them in a timed classroom exercise. Curated additions should include provenance (database, accession, evidence and date), not just a more confident-sounding product name.
+The output is a simple text file with the stem-loop structure indicated in blue and red. You may want to narrow down the search results to 
+    
+* motifs found with both programmes
+* motifs with a free energy lower than -10 kcal/mol
+* motifs containing a poly-T tail
+* motifs in intergenic regions
+   
+```text
+# Example output for phage T4 (retained from the original workshop)
+   3537  Rnamotif + CTTGAACAATAGCATGCTCATCATATTGGCGTGCaTATTTCTTAAAA -8.90
+   4319  Rnamotif - TTTAAATAAAAGGCCTTCGGGCCTTTAGCTTTATG -7.30
+   4320  Rnamotif + ATAAAGCTAAAGGCCCGAAGGCCTTTTATTTAAAA -6.40
+   4931  Rnamotif + ATTTCTTTTCTTCGCCTTCGCGAAGGCGATATTTCTTACCG -9.40
+   7093      Both + GTATTTGACATTGTCTGGAAATCAATTTCAGATGgTTTTTTCATTTG -5.50
+  14821      Both - AATAAATTTAAGGACTCCTTCGGGAGTCCTTTTTCATTTAA -13.00
+  14822      Both + TAAATGAAAAAGGACTCCCGAAGGAGTCCTTAAATTTATTCA NA
+  15775  Rnamotif - TTTTATTACCTTTGATGGCATTAACAAGTGCCATTAATTTTTGTACCAT -8.40
+  15831  Rnamotif + AGCTTTTACTATTTCTGCTATGGTAGGAATTTTACTCTGGA -4.80
+  22200      Both - TTATCAGCGTGTAGGGGCAGTTTCTGCCCTTGaTATGTTTCCGAC -10.90
+  23939      Both - GAATAAATCTAGGGACCTCCGGGTCCCTTTTTCACACAA -12.80
+  27598  Rnamotif + AATCAGCAGCAGATTGGACAGCTGTCCAATCTTTTGAATACCA -11.30
+  33712  Rnamotif - TAGGCATTTAGCTGGATATCATGGTTCAGTTTTATCTAAAA -4.70
+``` 
+Try it out for yourself. You can copy-paste the stem-loop sequence into the search field of UGene and use the `Add annotation` feature to include terminators. 
 
----
----
-## **🧠 Advanced Optional** 7. Identifying Regulatory Elements 
+Predicting phage transcription termination is challenging, particularly because host and phage RNA polymerases may recognise different termination signals. ARNold predictions are candidates, not experimentally validated terminators. 
 
-Functional annotation includes more than CDSs. Some phage genomes also contain promoters, transcription terminators and other regulatory signals; their presence and recognition mechanisms can differ between bacterial host and phage transcription systems.
-
-### 7.1. Candidate transcription terminators
-
-The original workshop uses the [ARNold terminator prediction server](http://rssf.i2bc.paris-saclay.fr/toolbox/arnold/) to search for putative intrinsic (rho-independent) terminators. When the server is available, paste a suitable nucleotide sequence and examine candidate hairpins, free-energy predictions, poly-U-associated sequence features and genomic context.
-
-A predicted hairpin is **not proof of transcription termination**. Check whether candidate sites are positioned sensibly relative to annotated genes and promoter regions.
-
-### 7.2. Candidate promoters and sequence motifs
-
-Phages can use host and/or phage-encoded RNA polymerases. Therefore, one promoter consensus may not apply to every transcriptional class. The original workshop uses upstream sequence extraction followed by motif searches with [MEME Suite](https://meme-suite.org/meme/).
-
-The shared workshop originally referenced:
+### 7.2. Promoters
+Promoters can be difficult to predict because phages may use different promoter classes. In T7, early transcription uses the host *E. coli* RNA polymerase, whereas many later genes are transcribed by the phage-encoded T7 RNA polymerase. Their promoter motifs differ. When known motifs are unavailable, searching upstream sequences for recurring patterns can suggest candidate promoters, but a motif alone is not confirmation. 
+  
+First, we will extract sequences upstream of predicted CDSs using Ryan's script from the original workshop, which is available on CLIMB and requires Biopython.
 
 ```bash
+conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
+cd "$WSUSER"
 python /shared/team/masterclass/viral_genomics/scripts/getUpstreamFromGbk.py \
   -i Results/T7/Annotation/T7_Pharokka/T7.gbk \
-  -o Results/T7/Annotation/T7_100bp_upstream.fa \
+  -o Results/T7/Annotation/T7_100bp_upstream.fasta \
   -l 100
 ```
 
-**Not tested in this revision:** Check that this script exists and accepts these arguments before making this exercise compulsory. In a linear genome, upstream sequence must not wrap around the ends. For genes near the ends of a **linear** genome, upstream extraction must not wrap across the ends as though the genome were circular. Use [MEME](https://meme-suite.org/meme/tools/meme) to explore candidate motifs, then verify strand, location and biological plausibility.
+Check the extracted FASTA before uploading it:
+
+```bash
+ls -lh Results/T7/Annotation/T7_100bp_upstream.fasta
+grep -c '^>' Results/T7/Annotation/T7_100bp_upstream.fasta
+head -n 10 Results/T7/Annotation/T7_100bp_upstream.fasta
+```
+
+💡 **Note:** The script and its help menu have been confirmed on CLIMB, but the T7 extraction output still needs checking. The 100 bp upstream of an individual CDS may not contain its transcriptional promoter, especially if multiple CDSs share a transcript.
+
+Then we can use the output file to search for patterns using [MEME](https://meme-suite.org/meme/). 
+If all goes well, you will be able to find conserved ribosome binding site motifs and at least one putative promoter sequence. As with the terminators, you will now need to verify whether these promoters are logically situated given the location of the CDSs.  
+
+## 8. Tidying Up Your GenBank File
+
+### 8.1. Adding Source Modifiers
+
+A very important item on your to-do list for phage genomics, should be providing the correct metadata for each genome. This can be done by providing the necessary source modifiers in your GenBank file, or at the time of submission. A detailed overview of all the possible information to use and the correct qualifiers, can be found [on the INSDC website](https://www.insdc.org/documents/feature-table#7.3).
+
+### 8.2. Removing Unwanted Information from GenBank Files
+
+Genome annotation tools such as Pharokka and Prokka may add additional information, known as **qualifiers**, to annotated features such as genes, CDSs and tRNAs.
+
+These qualifiers can provide useful supporting information, but some may be unnecessary for the final annotation. The important thing is to keep the `/product` and `/gene` descriptions clear, concise and biologically meaningful.
+
+Qualifiers can be edited or removed manually in UGENE or a text editor. Here, we will use `grep` to remove a specific qualifier from a GenBank file.
+
+For example, to remove all lines containing the `/inference` qualifier:
+
+```bash
+grep -v '^[[:space:]]*/inference=' \
+  Results/T7/Annotation/T7_Pharokka/T7.gbk \
+  > Results/T7/Annotation/T7_clean.gbk
+```
+
+**What do the commands and options mean?**
+
+| Command or option | Explanation |
+|---|---|
+| `grep` | Searches for lines matching a specified pattern |
+| `-v` | Selects lines that do **not** match the pattern |
+| `^` | Matches the beginning of a line |
+| `[[:space:]]*` | Matches zero or more whitespace characters |
+| `/inference=` | Identifies the GenBank inference qualifier |
+| `>` | Saves the filtered output to a new file |
+
+Check whether any `/inference` qualifiers remain:
+
+```bash
+grep -n '^[[:space:]]*/inference=' Results/T7/Annotation/T7_clean.gbk
+```
+
+If no lines are returned, no matching qualifier lines remain.
+
+💡 **Important:** The `/inference` qualifier records evidence supporting an annotation and can be valuable for database submissions. Removing it is only a demonstration of text filtering, **not a recommended routine cleaning step**. Keep the original GenBank file and remove qualifiers only when justified by the requirements of your analysis or submission.
 
 ---
-
-## 8. Preparing and Tidying GenBank Files
-
-### 8.1. Source information and genome metadata
-
-An annotated genome is more useful when accompanied by accurate source metadata: host, isolation source, collection date, country or location where appropriate, sequencing and assembly methods, and supporting accession information. Use the current [INSDC](https://www.insdc.org/) and [NCBI GenBank submission guidance](https://www.ncbi.nlm.nih.gov/genbank/) to check which qualifiers are expected. Never invent missing source information.
-
-### 8.2. Review feature descriptions and qualifiers
-
-Open the GenBank file in a text viewer or UGENE and inspect features and qualifiers. Predictive qualifiers such as `/product` and `/inference` serve different purposes. Avoid unverified product names or casual deletion of provenance.
-
-The original workshop demonstrated a `grep -v` command to remove selected qualifier lines. **Do not use indiscriminate line-deletion commands for submission-ready GenBank files**: they can remove evidence or accidentally alter structured multi-line fields. Instead, curate features deliberately and validate the exported record with an appropriate submission/format checker.
-
----
-
 ## 9. Submission to INSDC
 
 The International Nucleotide Sequence Database Collaboration (INSDC) consists of GenBank, ENA and DDBJ. Annotation and submission are related but distinct: a local `*.gbk` file generated by an annotation tool is **not automatically submission-ready**.
@@ -1461,7 +967,7 @@ Retain the individual reports to avoid losing the distinction between the screen
 
 ---
 
-## 12. Visualising GenBank Comparisons with Clinker — Advanced Optional
+## 12. Visualising GenBank Comparisons with Clinker 
 
 [Clinker](https://github.com/gamcil/clinker) creates interactive comparisons of annotated genomic regions using GenBank files. It is useful for examining homologous genes and their organisation (synteny).
 
@@ -1485,7 +991,7 @@ The original workshop also mentions [LoVis4u](https://github.com/ArtInScience/Lo
 
 ---
 
-## **🧠 Advanced Optional** 13.Optional 1 — Annotating a Long-Read T7 Assembly
+## 13. Annotating a Long-Read T7 Assembly — Advanced Optional
 
 **Aim:** Apply the same Pharokka workflow to the Nanopore **Flye** assembly and compare its annotation with the Illumina **Shovill** assembly.
 
@@ -1521,11 +1027,11 @@ Our tested Flye assembly produced **63 CDSs**, with **28 unknown-function** CDSs
 
 ---
 
-**🧠 Advanced Optional** 14. Advanced Optional 2 — Comparing Annotations Across Three Assembly Strategies
+## 14. Comparing Annotations Across Three Assembly Strategies — Advanced Optional
 
 **Aim:** Compare annotations of **Shovill (Illumina)**, **Flye (Nanopore)** and **Unicycler (hybrid)**, using the **same phage** rather than mixing different viral contigs. Students who have not completed all assemblies can examine the provided example results.
 
-**🧠 Advanced Optional** 14.1. Check the Unicycler assembly *before* comparing gene counts
+### 14.1. Check the Unicycler Assembly Before Comparing Gene Counts
 
 ```bash
 grep '^>' Results/T7/Assembly/T7_unicycler/assembly.fasta
@@ -1540,7 +1046,7 @@ In the tested workshop data the hybrid assembly contained **two sequences**:
 
 **Important:** A close Mash match supports identification but does not establish genome completeness or physical topology. Unicycler labelled both as circular; do not accept that as proof that linear T7 has a circular chromosome. The additional phiX174-like sequence must **not** be included in T7-only comparisons. Its origin in the sequencing data is not established by these results.
 
-**🧠 Advanced Optional** 14.2. Extract the T7-like contig (tested example)
+### 14.2. Extract the T7-Like Contig (Tested Example)
 
 Run this Python snippet **only if** the T7-like sequence in your assembly is contig `1`. Otherwise, change the contig identifier after examining your own assembly.
 
@@ -1576,7 +1082,7 @@ seqfu stats Results/T7/Assembly/T7_unicycler/T7_hybrid.fasta
 
 Our extracted file was **one sequence of 39,778 bp**.
 
-**🧠 Advanced Optional** 14.3. Inspect the existing hybrid Pharokka annotation
+### 14.3. Inspect the Existing Hybrid Pharokka Annotation
 
 The tested annotation was run on the **full, two-contig** Unicycler assembly:
 
@@ -1588,7 +1094,7 @@ cat Results/T7/Annotation/T7_Unicycler_Pharokka/T7_Unicycler_cds_functions.tsv
 
 Pharokka predicted **58 CDSs** on T7-like contig `1` and **8 CDSs** on phiX174-like contig `2` (**66 across the entire file**). For a T7 comparison, use only the statistics and category counts for **contig `1`**. Alternatively, annotate the extracted `T7_hybrid.fasta` as a separate single-contig exercise (not required if the per-contig annotation is already available).
 
-**🧠 Advanced Optional** 14.4. Generate a reliable three-assembly comparison table
+### 14.4. Generate a Reliable Three-Assembly Comparison Table
 
 The following Python script uses Pharokka's actual TSV files and **selects the correct contig for each assembly**, rather than accidentally mixing the first genome statistics row with the last contig's CDS counts. It saves a TSV summary suitable for opening in a spreadsheet.
 
@@ -1650,10 +1156,3 @@ PY
 | Predicted CDSs | 59 | 63 | 58 |
 | Unknown-function CDSs | 24 | 28 | 24 |
 | CDS coding density (%) | 94.54 | 94.75 | 94.57 |
-
-
-
-
-
-
-
