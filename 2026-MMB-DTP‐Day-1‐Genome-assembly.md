@@ -315,6 +315,122 @@ seqfu stats --multiqc data/stats_mqc.txt raw_reads/*/*gz
 
 **Tip**: You can explore the available SeqFu commands and examples in the [official SeqFu documentation](https://telatin.github.io/seqfu2/).
 
+
+# **:bulb: Understanding sequencing coverage**
+
+**What is sequencing coverage, and why is it important?**
+
+Sequencing coverage (or **depth**) describes the average number of times each position in a genome is represented by sequencing reads.
+
+For example:
+
+- 1× coverage — Each base is sequenced once on average.
+- 10× coverage — Each base is sequenced 10 times on average.
+- 100× coverage — Each base is sequenced 100 times on average.
+
+Higher coverage generally provides more information for genome assembly and helps distinguish genuine DNA sequences from sequencing errors. However, excessive coverage does not necessarily improve an assembly.
+
+**How do we calculate coverage?**
+
+For sequencing reads of equal length, we can estimate coverage using:
+
+**Coverage (×) = (Number of reads × Read length) / Genome size**
+
+For **paired-end Illumina sequencing**, remember to include the bases from both R1 and R2:
+
+**Coverage (×) = (Number of read pairs × 2 × Read length) / Genome size**
+
+**Example** — Calculating coverage for a 100 kb genome
+
+Imagine we have the following sequencing data:
+
+| Parameter | Value |
+|---|---|
+| Expected genome size | 100,000 bp (100 kb) |
+| Number of read pairs | 20,000 |
+| Read length | 150 bp per read |
+| Sequencing type | Illumina paired-end |
+
+Step 1 — Calculate the total number of sequenced bases
+
+`20,000 × 2 × 150 = 6,000,000 bases`
+
+Step 2 — Calculate the estimated coverage
+
+`6,000,000 / 100,000 = 60×`
+
+Therefore, our estimated sequencing coverage is 60×, meaning that each position in the genome is represented by approximately 60 sequencing bases on average.
+
+This is a theoretical average. In practice, coverage may vary across the genome, and not all sequencing reads necessarily belong to the target organism.
+
+#### How can we find the number of reads?
+
+We can use [SeqFu](https://github.com/telatin/seqfu2), which we introduced earlier, to examine the number and length of reads in our FASTQ files:
+
+```bash
+seqfu stats -n --gc raw_reads/illumina/T7_R*.fastq.gz
+```
+
+Alternatively, we can count the number of reads directly from a compressed FASTQ file:
+
+```bash
+zcat raw_reads/illumina/T7_R1.fastq.gz | grep "@" | wc -l
+
+```
+
+Here:
+
+| Command or option | Explanation |
+|---|---|
+| `zcat` | Reads compressed `.gz` files without extracting them |
+| `\|` | A pipe that passes the output of one command to the next |
+|grep "@" | searches for lines containing the @ character|
+| `wc` | Word count: a command that can count lines, words and characters |
+| `-l` | Tells `wc` to count lines only |
+
+> **Check:** R1 and R2 should contain the same number of reads if the paired-end files are properly synchronised. 
+
+#### 💡 Question — Calculate coverage for T7
+
+The T7 phage genome is approximately **40,000 bp**.
+
+If we generated 20,000 paired-end reads, with each read being 150 bp long, what would the estimated sequencing coverage be?
+
+Try calculating it using the formula above.
+
+### 💡 Additional concept — What is downsampling?
+
+Sometimes sequencing produces more reads than we need for genome assembly. Processing excessive coverage can increase computational requirements without necessarily improving the results.
+
+**Downsampling (or subsampling)** reduces the amount of sequencing data by selecting a subset of reads.
+
+For example, we might reduce a dataset from 500× to approximately 100× coverage to make an analysis more computationally efficient.
+
+Tools such as [BBNorm](https://github.com/BioInfoTools/BBMap/blob/master/sh/bbnorm.sh) can perform coverage normalisation using **k-mers** (short DNA sequences of length *k*) to preferentially reduce reads from highly covered regions.
+
+However, downsampling must be applied carefully:
+
+- **Purified phage samples:** Very high coverage may make downsampling useful.
+- **Environmental or virome samples:** Reads originate from many different genomes, often with uneven abundance. Downsampling may remove important low-abundance sequences and is generally not appropriate without a specific reason.
+
+> **For this workshop:** We will not perform an additional short-read downsampling exercise. Our aim is to understand sequencing coverage and how it can influence genome assembly. Shovill already provides coverage-reduction functionality as part of its assembly workflow.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### 4.2 Trimming Illumina paired-end reads with FastP
 
 **What are we doing?** Remove adapters and low-quality bases from Illumina reads. **Why?** Errors and adapter contamination can complicate genome assembly. **What is fastp?** A read-quality and trimming tool that can process paired reads together and create HTML/JSON reports.
