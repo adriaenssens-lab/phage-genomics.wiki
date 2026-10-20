@@ -1156,3 +1156,28 @@ PY
 | Predicted CDSs | 59 | 63 | 58 |
 | Unknown-function CDSs | 24 | 28 | 24 |
 | CDS coding density (%) | 94.54 | 94.75 | 94.57 |
+
+
+
+### 🧠 Advanced Optional Challenge — Annotating Bacteriophage T4
+
+Finished the T7 exercises and looking for an additional challenge?
+
+Try applying the annotation workflow to **bacteriophage T4**, which has a considerably larger and more complex genome than T7.
+
+You can retrieve the reference genome from [NCBI (NC_000866.4)](https://www.ncbi.nlm.nih.gov/nuccore/NC_000866.4).
+
+Using what you have learned:
+
+1. Annotate the T4 genome using Pharokka.
+2. Explore the predicted CDSs and functional categories.
+3. Compare the annotation results with those obtained for T7.
+
+**Questions to consider:**
+
+- How does genome size influence the number of predicted CDSs?
+- Are the proportions of hypothetical proteins similar?
+- What additional challenges arise when annotating a larger phage genome?
+
+💡 **Note:** This exercise is entirely optional and can be completed after the workshop.
+
