@@ -1378,7 +1378,7 @@ hybracter hybrid-single \
 For a ready-made introduction, you can also explore the [Hybracter Google Colab notebook](https://colab.research.google.com/github/gbouras13/hybracter/blob/main/run_hybracter.ipynb).
 
 
-## 9. Comparing our three T7 genome assemblies
+## 9. 🧠 Comparing our three T7 genome assemblies
 
 We have now assembled the T7 genome using three different approaches:
 
@@ -1554,7 +1554,7 @@ The `seqfu rc` command reverses the DNA sequence and replaces each nucleotide wi
 
 ---
 
-## 11. Optional advanced analysis — Genome orientation and termini
+## 11. 🧠 Optional advanced analysis — Genome orientation and termini
 
 After assembling and extracting our T7 phage genome, we can investigate how the genome is oriented and where its physical DNA ends might be located.
 
