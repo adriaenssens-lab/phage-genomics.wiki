@@ -1023,15 +1023,15 @@ cat Results/T7/Annotation/T7_Flye_Pharokka/T7_Flye_length_gc_cds_density.tsv
 cat Results/T7/Annotation/T7_Flye_Pharokka/T7_Flye_cds_functions.tsv
 ```
 
-Our tested Flye assembly produced **63 CDSs**, with **28 unknown-function** CDSs, a GC fraction of about **0.48**, and **94.75%** coding density. The short-read assembly produced **59 CDSs**, **24 unknown-function**, and **94.54%** coding density. Do the additional predictions indicate real genes, differing sequence boundaries, or possible assembly/sequence errors? Gene counts alone cannot answer this.
+💡 **Hint:** Our tested Flye assembly produced **63 CDSs**, with **28 unknown-function** CDSs, a GC fraction of about **0.48**, and **94.75%** coding density. The short-read assembly produced **59 CDSs**, **24 unknown-function**, and **94.54%** coding density. Do the additional predictions indicate real genes, differing sequence boundaries, or possible assembly/sequence errors? Gene counts alone cannot answer this.
 
 ---
 
-## 14. Comparing Annotations Across Three Assembly Strategies — Advanced Optional
+## 🧠 14. Comparing Annotations Across Three Assembly Strategies — Advanced Optional
 
 **Aim:** Compare annotations of **Shovill (Illumina)**, **Flye (Nanopore)** and **Unicycler (hybrid)**, using the **same phage** rather than mixing different viral contigs. Students who have not completed all assemblies can examine the provided example results.
 
-### 14.1. Check the Unicycler Assembly Before Comparing Gene Counts
+### 🧠 14.1. Check the Unicycler Assembly Before Comparing Gene Counts
 
 ```bash
 grep '^>' Results/T7/Assembly/T7_unicycler/assembly.fasta
@@ -1046,7 +1046,7 @@ In the tested workshop data the hybrid assembly contained **two sequences**:
 
 **Important:** A close Mash match supports identification but does not establish genome completeness or physical topology. Unicycler labelled both as circular; do not accept that as proof that linear T7 has a circular chromosome. The additional phiX174-like sequence must **not** be included in T7-only comparisons. Its origin in the sequencing data is not established by these results.
 
-### 14.2. Extract the T7-Like Contig (Tested Example)
+### 🧠 14.2. Extract the T7-Like Contig (Tested Example)
 
 Run this Python snippet **only if** the T7-like sequence in your assembly is contig `1`. Otherwise, change the contig identifier after examining your own assembly.
 
@@ -1082,7 +1082,7 @@ seqfu stats Results/T7/Assembly/T7_unicycler/T7_hybrid.fasta
 
 Our extracted file was **one sequence of 39,778 bp**.
 
-### 14.3. Inspect the Existing Hybrid Pharokka Annotation
+### 🧠 14.3. Inspect the Existing Hybrid Pharokka Annotation
 
 The tested annotation was run on the **full, two-contig** Unicycler assembly:
 
@@ -1094,7 +1094,7 @@ cat Results/T7/Annotation/T7_Unicycler_Pharokka/T7_Unicycler_cds_functions.tsv
 
 Pharokka predicted **58 CDSs** on T7-like contig `1` and **8 CDSs** on phiX174-like contig `2` (**66 across the entire file**). For a T7 comparison, use only the statistics and category counts for **contig `1`**. Alternatively, annotate the extracted `T7_hybrid.fasta` as a separate single-contig exercise (not required if the per-contig annotation is already available).
 
-### 14.4. Generate a Reliable Three-Assembly Comparison Table
+### 🧠 14.4. Generate a Reliable Three-Assembly Comparison Table
 
 The following Python script uses Pharokka's actual TSV files and **selects the correct contig for each assembly**, rather than accidentally mixing the first genome statistics row with the last contig's CDS counts. It saves a TSV summary suitable for opening in a spreadsheet.
 
