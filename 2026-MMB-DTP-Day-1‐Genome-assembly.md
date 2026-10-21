@@ -339,9 +339,7 @@ Higher coverage generally provides more information for genome assembly and can 
 
 **How do we calculate average sequencing coverage?**
 
-
-<img width="917" height="283" alt="Screenshot 2026-10-20 at 09 09 04" src="https://github.com/user-attachments/assets/b4020189-71b8-42fc-a7d8-116dede69e1c" />
-
+<img width="2114" height="744" alt="Sequencing Coverage Infographic" src="https://github.com/user-attachments/assets/1c9e976f-70a4-4eab-98d8-861d10008019" />
 
 
 We can estimate coverage using the following formula:
@@ -430,11 +428,9 @@ Imagine we generated **20,000 read pairs**, each containing two reads of 150 bp.
 
 So far, we have estimated coverage using the number and length of sequencing reads. However, this assumes that all reads originate from our target genome and does not tell us how evenly reads cover individual genome positions.
 
-For a more accurate assessment, we can align reads to a reference genome and calculate coverage directly from the resulting alignment file (BAM).
+💡Tools such as **[BamToCov]**(https://telatin.github.io/bamtocov/) can measure nucleotide-level coverage, helping us identify regions with high, low or zero coverage.
 
-Tools such as [BamToCov](https://telatin.github.io/bamtocov/) can measure nucleotide-level coverage, helping us identify regions with high, low or zero coverage.
-
-You can also explore [BamToCounts](https://telatin.github.io/bamtocov/commands/bamtocounts/), which counts reads overlapping selected genomic regions.
+💡You can also explore [BamToCounts](https://telatin.github.io/bamtocov/commands/bamtocounts/), which counts reads overlapping selected genomic regions.
 
 
 Tip 💡 Additional concept — What is downsampling?
