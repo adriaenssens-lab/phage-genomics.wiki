@@ -4,50 +4,53 @@
 
 ## 1. Finding the Closest Relatives for Your Phage
 
-### Using taxMyPhage
+### 1.1 Using taxMyPhage
 
 As a first step, we can investigate whether our phage belongs to an existing species or genus using [taxMyPhage](https://phagecompass.ku.dk/). A command-line version is also available on [GitHub](https://github.com/amillard/tax_myPHAGE).
 
-taxMyPhage compares double-stranded DNA bacteriophage genomes against reference genomes classified by the **International Committee on Taxonomy of Viruses (ICTV)**.
-
-It first uses **Mash** to identify closely related genomes, followed by **BLASTn** to assess genomic similarity and suggest a species- or genus-level classification ([Millard et al., 2025](https://doi.org/10.1089/phage.2024.0050)).
+taxMyPhage compares double-stranded DNA bacteriophage genomes against reference genomes classified by the International Committee on Taxonomy of Viruses (ICTV).
 
 The web server also provides genomic similarity results that can help us investigate the relationship between our phage and its closest classified relatives.
 
 #### Try it Yourself!
 
 1. Open the [taxMyPhage website](https://globeapp.ku.dk/sws/taxmyphage/).
-2. Locate your assembled T7 genome in CLIMB: `Results/T7/Assembly/T7_shovill/T7_phage_AP.fasta`.
+2. Locate your assembled T7 genome in CLIMB: Example:`Results/T7/Assembly/T7_shovill/T7_phage_AP.fasta`.
 3. Submit the genome FASTA sequence using the website's input options.
 4. Run the analysis and examine the suggested classification.
 
-**Questions to consider:**
+**❓Questions to consider:**
 
 - Which species and genus are suggested for our T7 genome?
 - Which classified reference phages are most closely related?
 - What genomic similarity evidence supports the assignment?
 
-💡 **Remember:** taxMyPhage compares against ICTV-classified reference genomes, not every phage sequence deposited in NCBI. Its predictions should be interpreted alongside other taxonomic evidence.
+💡 **Remember:** taxMyPhage compares against ICTV-classified reference genomes, not every phage sequence deposited in NCBI. 
 
-### Using NCBI Virus Sequence Searches
+### 1.2 Using NCBI Virus Sequence Searches
 
 When working with only a few phage genomes, particularly if you prefer web-based searches, we recommend [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/).
 
 You can search for related phages using the `Search by sequence` function with either the whole genome (nucleotide search) or an individual protein sequence. The underlying algorithm is BLAST, which you may have encountered previously.
 
-💡 **Tip:** Start by searching with your assembled T7 genome (`T7_phage_AP.fasta`). If the results show both high `% coverage` and `% identity`, you have likely identified close relatives. If few significant matches are found, searching with conserved protein sequences may help identify more distant relatives.
+💡 **Tip:** What is Blast? Basic Local Alignment Search Tool) compares a DNA or protein sequence against sequences in a database to identify similar sequences, helping us find potential homologues and closely related phages.
+
+💡 **Tip:** Start by searching with your assembled T7 genome. If the results show both high `% coverage` and `% identity`, you have likely identified close relatives. If few significant matches are found, searching with conserved protein sequences may help identify more distant relatives.
 
 Once your search is complete, sort the results by `% coverage` (click on the column heading). This allows you to identify database sequences that align across the largest proportion of your query genome.
 
 You should find that several of the closest matches are closely related to T7, potentially including isolates belonging to the same species.
 
-From these results, select a representative set of closely related genomes for further investigation or download. We recommend selecting **no more than 20 genomes** for the next exercise.
+From these results, select a representative set of closely related genomes for further investigation or download. We recommend selecting **no more than 15 genomes** for the next exercise.
+
+⚠️ Selecting too many genomes may exceed the limits of the web-based analysis tools.
+
 
 #### Tips
 
-- Use **Refine Search** to narrow down the results.
-- Filter by **Sequence type → RefSeq** to focus on curated reference records, rather than every available isolate.
-- Use **Select Columns** to customise the information displayed in the results table.
+- Use Refine Search to narrow down the results.
+- Filter by Sequence type → RefSeq to focus on curated reference records, rather than every available isolate.
+- Use Select Columns to customise the information displayed in the results table.
 
 #### Further Investigations within NCBI Virus
 
@@ -55,7 +58,6 @@ Once you have selected a subset of sequences, you can explore the `Align` and `B
 
 Remember that these analyses include the selected database sequences, **not automatically your own assembled T7 genome**.
 
-⚠️ Selecting too many genomes may exceed the limits of the web-based analysis tools.
 
 ### Using NCBI Virus Taxonomy Information
 
@@ -73,11 +75,11 @@ Try filtering the results to display **complete genomes** or **RefSeq records**.
 
 💡 **Remember:** NCBI sequence records and officially recognised ICTV taxa are not equivalent. Multiple isolates may belong to the same species.
 
-### Using ViPTree to Find Closest Relatives
+### 1.3 Using ViPTree to Find Closest Relatives
 
 If your BLAST searches identify few closely related genomes, you can alternatively submit your phage genome to the [ViPTree server](https://www.genome.jp/viptree/upload).
 
-ViPTree compares the **predicted proteins encoded by viral genomes** using genome-wide amino acid similarity and places your phage within a reference-based viral proteomic tree. This can help identify evolutionary relationships that may not be apparent from nucleotide sequence comparisons alone.
+ViPTree compares the predicted proteins encoded by viral genomes using genome-wide amino acid similarity and places your phage within a reference-based viral proteomic tree. This can help identify evolutionary relationships that may not be apparent from nucleotide sequence comparisons alone.
 
 #### Try It Yourself!
 
@@ -209,7 +211,7 @@ For the next part of the workshop, we will use three bioinformatics tools to con
 | [TrimAl](https://trimal.readthedocs.io/) | Removes poorly aligned regions from multiple sequence alignments |
 | [IQ-TREE](https://iqtree.github.io/) | Constructs maximum-likelihood phylogenetic trees and assesses branch support |
 
-💡 **Note:** To save installation time and disk space during the workshop, these tools have already been installed together in a Conda environment on CLIMB. You do not need to install them individually. **Workshop organisers should confirm that all participants can access this environment path before the session.**
+💡 **Note:** To save installation time and disk space during the workshop, these tools have already been installed together in a Conda environment on CLIMB. You do not need to install them individually. 
 
 Activate the environment:
 
@@ -585,7 +587,7 @@ In Section 6, we will use **iTOL** to visualise our tree and investigate the rel
 
 ---
 
-## 5. One-Click Trees with Phylogeny.fr — Optional
+##  Optional — 5. One-Click Trees with Phylogeny.fr 
 
 If you don't have many sequences and want a quick look at what their phylogenetic tree might look like, we recommend [Phylogeny.fr One Click Mode](https://www.phylogeny.fr/analysis/one-click).
 
@@ -593,10 +595,10 @@ In One Click Mode, the software makes most of the decisions about multiple seque
 
 The current workflow includes:
 
-- **Alignment:** MAFFT
-- **Alignment curation:** ClipKit (optional)
-- **Tree building:** FastTree (Fast mode) or IQ-TREE (Accurate mode)
-- **Tree visualisation:** Interactive tree viewer
+- Alignment: MAFFT
+- Alignment curation: ClipKit (optional)
+- Tree building: FastTree (Fast mode) or IQ-TREE (Accurate mode)
+- Tree visualisation: Interactive tree viewer
 
 ### Try It Yourself!
 
@@ -614,6 +616,16 @@ The current workflow includes:
 ## 6. Investigating Your Tree with iTOL
 
 The [Interactive Tree of Life (iTOL)](https://itol.embl.de/) is a web-based tool commonly used to **visualise, explore and annotate phylogenetic trees**.
+
+
+💡 **New to phylogenetic trees?**
+
+Before exploring your tree in iTOL, take a few minutes to learn how to interpret evolutionary relationships:
+
+- [Reading phylogenetic trees — EMBL-EBI](https://www.ebi.ac.uk/training/online/courses/introduction-to-phylogenetics/what-is-a-phylogeny/interpreting-patterns-of-relatedness/)
+- [Phylogenetic trees — Khan Academy](https://www.khanacademy.org/science/biology/her/tree-of-life/a/phylogenetic-trees)
+
+**Remember:** Two sequences appearing next to each other on a tree are not necessarily the closest relatives. Look at how their branches connect and, for a rooted tree, identify their most recent common ancestor. Branch lengths can also indicate the amount of evolutionary change when the tree is drawn to scale.
 
 You can use the free version to explore your trees, although some features and storage options may require a subscription.
 
@@ -635,5 +647,5 @@ Try displaying your tree in different layouts and examining how closely related 
 
 💡 **Remember:** Changing the visual layout of a tree does not change the inferred evolutionary relationships. However, rooting the tree affects how we interpret the direction of evolutionary relationships, so an appropriate outgroup or other rooting evidence is needed.
 
-💡 **Optional challenge — Explore outgroups:** Our T7 DNA polymerase dataset contains closely related proteins from *Teseptimavirus* but no designated outgroup. Can you find a suitable homologous DNA polymerase from a related, more distant genus, repeat the MAFFT → TrimAl → IQ-TREE workflow, and compare the rooted and unrooted representations in iTOL? Select an outgroup that can still be aligned reliably with the ingroup.
+**🧠 Optional advanced challenge** — Explore outgroups: Our T7 DNA polymerase dataset contains closely related proteins from *Teseptimavirus* but no designated outgroup. Can you find a suitable homologous DNA polymerase from a related, more distant genus, repeat the MAFFT → TrimAl → IQ-TREE workflow, and compare the rooted and unrooted representations in iTOL? Select an outgroup that can still be aligned reliably with the ingroup.
 
