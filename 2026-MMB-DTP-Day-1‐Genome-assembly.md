@@ -339,7 +339,7 @@ Higher coverage generally provides more information for genome assembly and can 
 
 **How do we calculate average sequencing coverage?**
 
-<img width="2114" height="744" alt="Sequencing Coverage Infographic" src="https://github.com/user-attachments/assets/1c9e976f-70a4-4eab-98d8-861d10008019" />
+<img width="1657" height="465" alt="Screenshot 2026-10-21 at 12 49 23" src="https://github.com/user-attachments/assets/11b02b86-a0e7-4e54-a4fc-ff9868cd6b12" />
 
 
 We can estimate coverage using the following formula:
