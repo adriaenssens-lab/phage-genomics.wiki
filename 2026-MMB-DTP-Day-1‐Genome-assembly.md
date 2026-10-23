@@ -18,7 +18,8 @@ more about the system, you can [check their documentation](https://docs.climb.ac
 
 **A hands-on, beginner-friendly phage genome assembly**
 
-This workshop workflow was originally developed by Dr Ryan Cook (formerly a member of Evelien Adriaenssens' lab) and has since been revised and updated by me (Arezoo) for the 2026 MMB DTP training.
+This workshop workflow was originally developed by Professor Evelien Adriaenssens, in collaboration with Dr Andrea Telatin. Dr Ryan Cook (a former member of Adriaenssens’ lab) has also previously contributed to the workshop. The material has since been revised and updated by me (Arezoo) for the 2026 MMB DTP training.
+
 
 > **Today's goal:** First analyse Illumina short reads from beginning to end, then analyse Nanopore long reads, and finally compare the two assembly approaches to reconstruct the genome of bacteriophage T7, assess the assemblies and learn how to interpret what the software tells us. Follow the **Main workshop** steps in order. Material marked **Optional** is for further practice.
 
