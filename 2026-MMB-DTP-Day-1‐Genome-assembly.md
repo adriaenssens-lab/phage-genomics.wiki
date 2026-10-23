@@ -226,7 +226,7 @@ For more information, see the [SRA Toolkit documentation](https://github.com/ncb
 > **Remember:** All sequencing datasets needed for this workshop are already available on CLIMB (Option A). Options B and C are for independent practice and are not required to complete the genome assembly exercises.
 
 
-### 💡 Independent practice — Find and download phage T4 sequencing data
+### 💡 Independent practice — Find and download phage T4 sequencing data – Optional
 
 Now it's your turn! Using what you have learned, try to find and download publicly available sequencing reads for **bacteriophage T4**.
 
@@ -281,6 +281,7 @@ Let's create our first environment as such:
 
 ```bash
 mamba create -n qc_env seqfu multiqc kraken2 fastp filtlong nanoplot
+
 ``` 
 
 The above command creates an environment named `qc_env` that contains the programmes [SeqFu](https://telatin.github.io/seqfu2/), [multiqc](https://github.com/MultiQC/MultiQC), [kraken2](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown), [fastp](https://github.com/OpenGene/fastp), [FiltLong](https://github.com/rrwick/Filtlong), and [NanoPlot](https://github.com/wdecoster/NanoPlot).
@@ -289,7 +290,25 @@ As with any conda/mamba environment, you will need to activate the environment t
 
 ```bash
 conda activate qc_env
-```  
+``` 
+💡 Note: If you encounter problems installing the tools, or if the installation takes too long, a QC environment containing the required tools has already been prepared on CLIMB.
+
+You can activate it directly using:
+
+```bash
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
+```
+To confirm that the environment is active and the tools are available, run:
+```bash
+echo "$CONDA_PREFIX"
+seqfu --version
+fastp --version
+```
+
+You can now continue with the quality-control exercises without installing the tools yourself.
+
+🛑 Note: This is a shared environment. Please do not install, update or remove packages within it.
+
 ### 4.1 Examining raw reads using SeqFu
 
 **What is SeqFu?** A set of small programs for working with FASTA and FASTQ files. Its `stats` command tells us **how much sequencing data we have** and how long the reads are, before any filtering. Before quality filtering or genome assembly, we will use SeqFu to summarise our raw sequencing reads. This gives us an overview of the dataset and allows us to compare the reads before and after quality control.
