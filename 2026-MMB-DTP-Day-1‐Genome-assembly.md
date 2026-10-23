@@ -478,8 +478,8 @@ mkdir -p trimmed
 # This is a single command split across multiple lines! Copy/paste the full command!
 
 fastp --detect_adapter_for_pe --json trimmed/T4.fastp.json -w 4 -q 20 \
-  -i raw_reads/illumina/T4_R1.fastq.gz -I  raw_reads/illumina/T4_R2.fastq.gz \
-  -o  trimmed/T4_trimmed_R1.fastq.gz -O trimmed/T4_trimmed_R2.fastq.gz 
+  -i raw_reads/illumina/T7_R1.fastq.gz -I  raw_reads/illumina/T7_R2.fastq.gz \
+  -o  trimmed/T7_trimmed_R1.fastq.gz -O trimmed/T7_trimmed_R2.fastq.gz 
 ```
 💡 <html><head></head><body><p><strong><span>What do the commands and options mean?</span></strong></p>
 Command / option | Explanation
