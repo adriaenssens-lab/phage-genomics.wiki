@@ -321,7 +321,7 @@ First, navigate to your workspace and create a directory for the quality-control
 
 ```bash
 cd "$WSUSER"
-mkdir -p Results/Workshop_2026/QC
+mkdir -p Results/T7/QC
 ```
 | `-p` | Creates a directory and any missing parent directories. Does not produce an error if the directory already exists. |
 
