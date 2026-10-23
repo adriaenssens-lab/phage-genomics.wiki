@@ -104,18 +104,23 @@ cd "$WSUSER"
 grep '^>' Results/T7/Assembly/T7_shovill/contigs.fa
 ```
 
+
 In our tested assembly, `contig00001` is 39,905 bp long, close to the expected T7 genome size (~40 kb).
 
 Create the annotation directory and extract this candidate contig:
 
+💡 **Note:** Replace `XX` with your own initials (e.g., `T7_phage_AP.fasta`). Use the same filename throughout the workshop.
+
 ```bash
+# Create the annotation directory
 mkdir -p Results/T7/Annotation
 
+# Replace XX with your own initials
 awk '
   /^>/ {keep = ($1 == ">contig00001")}
   keep {print}
 ' Results/T7/Assembly/T7_shovill/contigs.fa \
-  > Results/T7/Annotation/T7_phage_AP.fasta
+  > Results/T7/Annotation/T7_phage_XX.fasta
 ```
 
 **What do the commands and options mean?**
@@ -130,19 +135,20 @@ awk '
 
 This creates a separate FASTA file containing the **T7-associated contig**, without modifying the original Shovill assembly.
 
-
-:bulb: The selected contig should be confirmed as T7 using the reference-alignment exercise from Day 1, rather than genome length alone.
+💡 The selected contig should be confirmed as T7 using the reference-alignment exercise from Day 1, rather than genome length alone.
 
 Save the genome path as a variable for later commands:
 
 ```bash
-export T7_GENOME="$WSUSER/Results/T7/Annotation/T7_phage_AP.fasta"
+# Replace XX with your own initials
+export T7_GENOME="$WSUSER/Results/T7/Annotation/T7_phage_XX.fasta"
 
 ls -lh "$T7_GENOME"
 grep '^>' "$T7_GENOME"
 ```
 
 > **Remember:** `$T7_GENOME` stores the location of our selected T7 sequence. We will use it throughout Day 2 for annotation and comparison.
+
 
 ### 1.4. Activate the shared annotation environment
 
@@ -187,7 +193,10 @@ We will use the **first 10,000 base pairs (bp)** of the T7 genome assembled from
 
 Our input genome is the extracted T7 sequence from the Shovill assembly:
 
-`Results/T7/Assembly/T7_shovill/T7_phage_AP.fasta`
+`Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta`
+
+**Note:** Replace `XX` with your own initials when naming your T7 genome FASTA file (e.g., `T7_phage_XX.fasta`). This helps identify your files and distinguish them from those of other students.
+
 
 First, return to your workspace:
 
@@ -224,7 +233,7 @@ This creates a new FASTA file without modifying the original T7 assembly. It ass
 Activate the Conda environment containing SeqFu:
 
 ```bash
-conda activate /shared/team/conda/rlwesya.mmb-dtp/qc_env
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 ```
 
 Check the FASTA file:
