@@ -114,15 +114,24 @@ Create the annotation directory and extract this candidate contig:
 ```bash
 # Create the annotation directory
 mkdir -p Results/T7/Annotation
-
+```
+```bash
 # Replace XX with your own initials
 awk '
   /^>/ {keep = ($1 == ">contig00001")}
   keep {print}
 ' Results/T7/Assembly/T7_shovill/contigs.fa \
-  > Results/T7/Annotation/T7_phage_XX.fasta
+  > Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta ## Replace XX with your own initials
 ```
 
+```bash
+# Replace XX with your own initials
+export T7_GENOME="$WSUSER/Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta"
+
+ls -lh "$T7_GENOME"
+grep '^>' "$T7_GENOME"
+
+```
 **What do the commands and options mean?**
 
 | Command / option | Explanation |
