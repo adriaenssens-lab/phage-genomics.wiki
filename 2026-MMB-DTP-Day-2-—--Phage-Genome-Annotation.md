@@ -1,7 +1,6 @@
 # 2026 MMB DTP — Day 2: Phage Genome Annotation
 
----
----
+
 ## 1. Preparing Your CLIMB Workspace for Genome Annotation
 
 We will continue working with the T7 genome assembled during Day 1. First, confirm your workspace and locate the assembly you want to annotate.
@@ -991,7 +990,7 @@ Review the [NCBI GenBank submission information](https://www.ncbi.nlm.nih.gov/ge
 ---
 ---
 
-## 10. Comparing Other Annotation Pipelines — Optional
+## 10. Optional – Comparing Other Annotation Pipelines 
 
 Pharokka is tailored to phages. The original workshop also introduces **Prokka** and **Bakta**; these tools are primarily developed for prokaryotic genomes. Prokka does offer a viral mode, while Bakta is better introduced here as a bacterial/archaeal annotation tool rather than part of the core T7 analysis.
 
@@ -1092,7 +1091,7 @@ The original workshop also mentions [LoVis4u](https://github.com/ArtInScience/Lo
 ---
 ---
 
-## 13. Annotating a Long-Read T7 Assembly — Advanced Optional
+## 🧠 Advanced Optional – 13. Annotating a Long-Read T7 Assembly 
 
 **Aim:** Apply the same Pharokka workflow to the Nanopore **Flye** assembly and compare its annotation with the Illumina **Shovill** assembly.
 
