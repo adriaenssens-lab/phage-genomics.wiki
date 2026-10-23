@@ -33,7 +33,7 @@ T7 is a bacteriophage that infects *Escherichia coli*. It has a **linear double-
 
 ### What are we doing, and why?
 
-We will create one place for input files (`Input`) and another for outputs (`Results`). Keep original reads unchanged so you can repeat an analysis without downloading everything again.
+We will use the shared `Input_2026` files without modifying them, and save each analysis under `Results/T7/` in our personal workspace. Create each results directory when you reach that step.
 
 Open **JupyterLab → Terminal**, then run:
 
@@ -46,10 +46,10 @@ WSUSER is a variable that stores the location of your personal working directory
 
 ```bash
 # Set your personal workspace using your Linux username
-export WSUSER="/shared/team/users/{your_name}/"
+export WSUSER="/shared/team/users/{your_name}"
 
 # Create your workspace directory 
-mkdir  "$WSUSER"
+mkdir -p "$WSUSER"
 
 # List the directory and check that it exists
 ls -ld "$WSUSER"
@@ -71,6 +71,12 @@ pwd
 echo "$WSUSER"
 ```
 
+The sequencing files are shared. Save their location in a variable for shorter commands later:
+
+```bash
+export INPUT="/shared/team/masterclass/viral_genomics/raw_reads/Input_2026"
+```
+
 
 
 ## 2. Obtaining raw sequencing data
@@ -85,7 +91,7 @@ Dr Teagan Brown (formerly from Evelien's lab) prepared DNA for sequencing from b
 
 ### 2.2 Option A — Use prepared workshop data **(recommended)**
 
-The sequencing datasets are already available in a shared directory on CLIMB. Rather than copying the files, we can create a **symbolic link (shortcut)** to access them from our own workspace.
+The sequencing datasets are already available in a shared directory on CLIMB. We will access the shared files using their paths, without copying them.
 
 All sequencing datasets and reference files required for this workshop are already available in the shared CLIMB directory:
 
@@ -102,7 +108,7 @@ Illumina paired-end sequencing reads a DNA fragment from both ends, typically pr
 
 Public sequencing datasets are identified by unique accession numbers, allowing researchers to locate and retrieve them.
 
-⏹️ **Note**: There is no need to download or copy these files. 
+
 
 For example, we can use the following T7 datasets:
 
@@ -289,7 +295,7 @@ The above command creates an environment named `qc_env` that contains the progra
 As with any conda/mamba environment, you will need to activate the environment to use the programmes within:
 
 ```bash
-conda activate qc_env
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 ``` 
 💡 Note: If you encounter problems installing the tools, or if the installation takes too long, a QC environment containing the required tools has already been prepared on CLIMB.
 
@@ -311,7 +317,7 @@ You can now continue with the quality-control exercises without installing the t
 
 ### 4.1 Examining raw reads using SeqFu
 
-**What is SeqFu?** A set of small programs for working with FASTA and FASTQ files. Its `stats` command tells us how much sequencing data we have and how long the reads are, before any filtering. Before quality filtering or genome assembly, we will use SeqFu to summarise our raw sequencing reads. This gives us an overview of the dataset and allows us to compare the reads before and after quality control. Seqfu is developed by Andrea.
+**What is SeqFu?** A set of small programs for working with FASTA and FASTQ files. Its `stats` command tells us how much sequencing data we have and how long the reads are, before any filtering. Before quality filtering or genome assembly, we will use SeqFu to summarise our raw sequencing reads. This gives us an overview of the dataset and allows us to compare the reads before and after quality control. SeqFu was developed by Dr Andrea Telatin.
 
 Let's run SeqFu stats to get some info on the reads (note that you may need to modify the paths as appropriate for your own data organisation and file names...):
 
@@ -321,14 +327,14 @@ First, navigate to your workspace and create a directory for the quality-control
 
 ```bash
 cd "$WSUSER"
-mkdir -p Results/T7/QC
+mkdir -p Results/T7/SeqFu
 ```
 | `-p` | Creates a directory and any missing parent directories. Does not produce an error if the directory already exists. |
 
 Run SeqFu on the raw Illumina reads:
 
 ```bash
-seqfu stats --multiqc Results/Workshop_2026/QC/stats_mqc.txt \
+seqfu stats --multiqc Results/T7/SeqFu/stats_mqc.txt \
   /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/*.fastq.gz
 ```
 **What do the commands and options mean?**
@@ -337,14 +343,14 @@ seqfu stats --multiqc Results/Workshop_2026/QC/stats_mqc.txt \
 |---|---|
 | `seqfu stats` | Calculates basic statistics for sequencing reads, including read counts, lengths and GC content. |
 | `--multiqc` | Generates a report compatible with MultiQC. |
-| `Results/Workshop_2026/QC/stats_mqc.txt` | Specifies the output report file. |
+| `Results/T7/SeqFu/stats_mqc.txt` | Specifies the output report file. |
 | `*.fastq.gz` | Selects all compressed FASTQ files in the specified directory. |
 | `\` | Indicates that the command continues on the next line. |
 
 **Check the output:**
 
 ```bash
-cat Results/Workshop_2026/QC/stats_mqc.txt
+cat Results/T7/SeqFu/stats_mqc.txt
 ```
 
 💡 **Why is this important?**
@@ -475,7 +481,7 @@ Using the results from `seqfu stats`, calculate the estimated sequencing coverag
 
 So far, we have estimated coverage using read counts and lengths. However, this does not tell us how evenly reads cover different positions in the genome.
 
-After aligning reads to a reference genome, tools developed by Andrea, such as [BamToCov](https://telatin.github.io/bamtocov/) can measure coverage across genomic positions, helping identify regions with high, low or zero coverage.You can also explore [BamToCounts](https://telatin.github.io/bamtocov/commands/bamtocounts/), which counts reads overlapping selected genomic regions.
+After aligning reads to a reference genome, tools developed by Dr Andrea Telatin, such as [BamToCov](https://telatin.github.io/bamtocov/), can measure coverage across genomic positions, helping identify regions with high, low or zero coverage. You can also explore [BamToCounts](https://telatin.github.io/bamtocov/commands/bamtocounts/), which counts reads overlapping selected genomic regions.
 
 **Note:** These tools require aligned sequencing reads, typically stored in BAM files, rather than raw FASTQ files.
 
@@ -493,7 +499,7 @@ However, downsampling must be applied carefully:
 - **Purified phage samples:** Very high coverage may make downsampling useful.
 - **Environmental or virome samples:** Reads originate from many different genomes, often with uneven abundance. Downsampling may remove important low-abundance sequences and is generally not appropriate without a specific reason.
 
-> **For this workshop:** We will not perform an additional short-read downsampling exercise. Our aim is to understand sequencing coverage and how it can influence genome assembly. Shovill already provides coverage-reduction functionality as part of its assembly w
+> **For this workshop:** We will not perform an additional short-read downsampling exercise. Our aim is to understand sequencing coverage and how it can influence genome assembly. Shovill includes coverage-reduction functionality as part of its assembly workflow.
 
 
 ### 4.2 Trimming Illumina paired-end reads with fastp
@@ -508,7 +514,7 @@ First, create a directory for the processed reads and reports:
 
 ```bash
 cd "$WSUSER"
-mkdir -p Results/Workshop_2026/QC/fastp
+mkdir -p Results/T7/fastp
 ```
 
 **Run fastp:**
@@ -518,13 +524,13 @@ Copy and paste the entire command below:
 ```bash
 time fastp \
   --detect_adapter_for_pe \
-  --json Results/Workshop_2026/QC/fastp/T7.fastp.json \
-  --html Results/Workshop_2026/QC/fastp/T7.fastp.html \
+  --json Results/T7/fastp/T7.fastp.json \
+  --html Results/T7/fastp/T7.fastp.html \
   -w 4 -q 20 \
   -i /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/SRR831092_1.fastq.gz \
   -I /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/SRR831092_2.fastq.gz \
-  -o Results/Workshop_2026/QC/fastp/T7_trimmed_R1.fastq.gz \
-  -O Results/Workshop_2026/QC/fastp/T7_trimmed_R2.fastq.gz
+  -o Results/T7/fastp/T7_trimmed_R1.fastq.gz \
+  -O Results/T7/fastp/T7_trimmed_R2.fastq.gz
 ```
 
 💡 **What do the commands and options mean?**
@@ -549,28 +555,27 @@ time fastp \
 List the generated files:
 
 ```bash
-ls -lh Results/Workshop_2026/QC/fastp/
+ls -lh Results/T7/fastp/
 ```
 
 Check that the compressed FASTQ files are readable:
 
 ```bash
-gzip -t Results/Workshop_2026/QC/fastp/T7_trimmed_R*.fastq.gz
+gzip -t Results/T7/fastp/T7_trimmed_R*.fastq.gz
 ```
 
 Compare the processed reads using SeqFu:
 
 ```bash
 seqfu stats -n --gc \
-  Results/Workshop_2026/QC/fastp/T7_trimmed_R*.fastq.gz
+  Results/T7/fastp/T7_trimmed_R*.fastq.gz
 ```
 
 Open `T7.fastp.html` using the JupyterLab file browser to examine the quality-control graphs. Alternatively, right-click the file, select **Download**, and open it in a web browser on your computer.
 
 > 🔍 **Check:** Compare the raw and processed reads. Did the number of reads or their average length change? Why might this happen?
 
-----------
-----------
+---
 
 ### 4.3 Taxonomic classification using Kraken2
 
@@ -581,7 +586,7 @@ Although Kraken2 may not identify all phage reads, we can use it to explore the 
 First, create a directory to store the results:
 
 ```bash
-mkdir -p Results/T7/Kraken2
+mkdir -p Results/T7/Kraken2/Illumina
 ```
 
 **Classify the processed Illumina paired-end reads:**
@@ -591,10 +596,10 @@ time kraken2 \
   --db /shared/public/db/kraken2/standard_8gb/2024-01-12 \
   --threads 4 \
   --paired --gzip-compressed \
-  --report Results/Workshop_2026/Kraken2/T7_Illumina.report \
-  --output Results/Workshop_2026/Kraken2/T7_Illumina.output \
-  Results/Workshop_2026/QC/fastp/T7_trimmed_R1.fastq.gz \
-  Results/Workshop_2026/QC/fastp/T7_trimmed_R2.fastq.gz
+  --report Results/T7/Kraken2/Illumina/T7_Illumina.report \
+  --output Results/T7/Kraken2/Illumina/T7_Illumina.output \
+  Results/T7/fastp/T7_trimmed_R1.fastq.gz \
+  Results/T7/fastp/T7_trimmed_R2.fastq.gz
 ```
 
 💡 **What do the commands and options mean?**
@@ -613,7 +618,7 @@ time kraken2 \
 **Examine the Kraken2 report:**
 
 ```bash
-head -n 20 Results/T7/Kraken2/T7_Illumina.report
+head -n 20 Results/T7/Kraken2/Illumina/T7_Illumina.report
 ```
 
 The report summarises how many reads were assigned to each taxonomic group.
@@ -642,33 +647,30 @@ For example, our T7 dataset produced the following results:
 
 ### 4.4 Summarising quality-control results using MultiQC
 
-We can now use [MultiQC](https://multiqc.info/) to combine our short-read quality-control and taxonomic classification results into a single interactive HTML report.
+[MultiQC](https://multiqc.info/) combines supported reports from multiple tools into one interactive HTML summary. Here we will combine the SeqFu and fastp results and check whether our Kraken2 report is recognised by the installed MultiQC version.
+
+Create the Illumina report directory **at this step** and run:
 
 ```bash
-# Navigate to your workspace
+cd "$WSUSER"
+mkdir -p Results/T7/MultiQC/Illumina
 
-cd /shared/team/users/arezoo
-
-# Create the output directory
-mkdir -p Results/Workshop_2026/MultiQC
-
-# Combine QC results
-time multiqc \
-  Results/Workshop_2026/QC/ \
-  Results/Workshop_2026/Kraken2/ \
-  -o Results/Workshop_2026/MultiQC/
-
+multiqc \
+  Results/T7/SeqFu/ \
+  Results/T7/fastp/ \
+  Results/T7/Kraken2/Illumina/ \
+  -o Results/T7/MultiQC/Illumina/
 ```
-Check results:
+
+Check the output:
+
 ```bash
-ls -lh Results/Workshop_2026/MultiQC/
+ls -lh Results/T7/MultiQC/Illumina/
 ```
 
-The main output is:
+The main report should be `Results/T7/MultiQC/Illumina/multiqc_report.html`. Open it in JupyterLab, or right-click it in the file browser to **Download** and open it locally in a web browser.
 
-`Results/T7//Workshop_2026/MultiQC/multiqc_report.html`
-
-We can then download the report file using the file browser (top left of screen), and open the report using an internet browser (e.g. Chrome). Take some time to play around with this.
+> 🔍 **Check:** Which tools appear in the report? MultiQC only includes supported formats, so check which modules are detected. 
 
 ---
 
@@ -697,7 +699,7 @@ Let's start by assembling our T7 Illumina reads using Shovill.
 ```bash
 #Create a directory to store the assemblies
 
-mkdir -p Results/T7/Workshop_2026/Assemblies
+mkdir -p Results/T7/Assemblies
 
 #Create a Conda environment for Shovill
 
@@ -711,8 +713,9 @@ conda activate shovill
 
 shovill \
   --outdir Results/T7/Assemblies/T7_shovill \
-  --R1 Results/T7/Workshop_2026/fastp/T7_trimmed_R1.fastq.gz \
-  --R2 Results/T7/Workshop_2026/fastp/T7_trimmed_R2.fastq.gz
+  --R1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
+  --R2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
+  --gsize 40k --cpus 4
 ```
 
 
@@ -781,18 +784,18 @@ cd SPAdes-4.3.0-Linux/bin/
 
 ```bash
 megahit \
-  -1 Results/T7/Workshop_2026/fastp/T7_trimmed_R1.fastq.gz \
-  -2 Results/T7/Workshop_2026/fastp/T7_trimmed_R2.fastq.gz \
-  -o Results/T7/Workshop_2026/Assemblies/T7_megahit
+  -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
+  -2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
+  -o Results/T7/Assemblies/T7_megahit
 ```
 
 **Run SPAdes (in the SPAdes environment)**
 
 ```bash
 spades.py \
-  -1 Results/T7/Workshop_2026/fastp/T7_trimmed_R1.fastq.gz \
-  -2 Results/T7/Workshop_2026/fastp/T7_trimmed_R2.fastq.gz \
-  -o Results/T7/Workshop_2026/Assemblies/T7_spades \
+  -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
+  -2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
+  -o Results/T7/Assemblies/T7_spades \
   -t 4 -m 8
 ```
 
@@ -801,7 +804,7 @@ spades.py \
 You can check the statistics of the resulting assembly using the following command:
 
 ```bash
-seqfu stats -n assemblies/T7_shovill/contigs.fa
+seqfu stats -n --gc Results/T7/Assemblies/T7_shovill/contigs.fa
 ```
 
 After completing your short-read assembly (for example, using Shovill, SPAdes, or Megahit), you may want to visualize the assembly graph to understand how the assembly is structured and to explore unresolved contigs or connections. For this, we will use [Bandage](https://rrwick.github.io/Bandage/), a tool designed to visualise assembly graphs in an intuitive way.
@@ -817,21 +820,21 @@ Let's examine the files generated by Shovill:
 
 ```bash
 # List the assembly output files
-ls -lh Results/T7/Workshop_2026/Assemblies/T7_shovill/
+ls -lh Results/T7/Assemblies/T7_shovill/
 ```
 
 The main output is `contigs.fa`, which contains the assembled genome sequences in FASTA format.
 
 ```bash
 # View the beginning of the assembled contigs
-head Results/T7/Workshop_2026/Assemblies/T7_shovill/contigs.fa
+head Results/T7/Assemblies/T7_shovill/contigs.fa
 ```
 
 We can also check whether an assembly graph (`.gfa` file) is available:
 
 ```bash
 # Look for GFA assembly graph files
-find Results/T7/Workshop_2026/Assemblies/T7_shovill/ -name "*.gfa"
+find Results/T7/Assemblies/T7_shovill/ -name "*.gfa"
 ```
 
 > **Note:** Shovill does not always retain the assembly graph in its final output directory. If no `.gfa` file is found, this does not mean the assembly failed.
@@ -870,23 +873,12 @@ Sequence alignment compares DNA sequences to identify matching regions, differen
 
 [minimap2](https://github.com/lh3/minimap2) is a fast DNA sequence alignment tool. Here, we will use it to compare our **Shovill contigs** against the published T7 reference genome. It does not modify the assembly.
 
-#### Step 1 — Download the T7 reference genome
+#### Step 1 — Locate the T7 reference genome
 
-We will use the published [T7 reference genome (NC_001604.1)](https://www.ncbi.nlm.nih.gov/nuccore/NC_001604.1) from NCBI.
-
-First, navigate to your workspace and create a directory for reference sequences:
+The reference is already available in the shared `Input_2026/References/` directory, so there is no need to download it:
 
 ```bash
-cd "$WSUSER"
-mkdir -p Input_2026/References
-```
-
-Download the reference genome in FASTA format:
-
-```bash
-curl -L --fail --show-error \
-  'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001604.1&rettype=fasta&retmode=text' \
-  -o Input/References/T7_NC_001604.1.fasta
+ls -lh "$INPUT/References/"
 ```
 
 #### Step 2 — Activate minimap2
@@ -910,9 +902,9 @@ Run minimap2 using the T7 reference genome and our Shovill contigs:
 
 ```bash
 minimap2 -x asm5 -c \
-  Input_2026/References/T7_NC_001604.1.fasta \
-  Results/T7/Workshop_2026/Assemblies/T7_shovill/contigs.fa \
-  > Results/T7/Workshop_2026/Assemblies/T7_shovill_vs_reference.paf
+  "$INPUT/References/T7_NC_001604.1.fasta" \
+  Results/T7/Assemblies/T7_shovill/contigs.fa \
+  > Results/T7/Assemblies/T7_shovill_vs_reference.paf
 ```
 
 **What do the commands and options mean?**
@@ -932,7 +924,7 @@ minimap2 -x asm5 -c \
 Display the first 12 columns of the alignment file:
 
 ```bash
-cut -f 1-12 Results/T7/Workshop_2026/Assemblies/T7_shovill_vs_reference.paf
+cut -f 1-12 Results/T7/Assemblies/T7_shovill_vs_reference.paf
 ```
 
 A split alignment may occur because of differences in sequence starting positions, terminal repeats or other structural differences. Further investigation is needed to determine the cause.
@@ -954,14 +946,10 @@ We will continue using the `qc_env` environment created during the short-read ex
 
 ```bash
 cd "$WSUSER"
-conda activate qc_env
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 ```
 
-Install the additional tools needed for long-read analysis:
-
-```bash
-mamba install -c conda-forge -c bioconda nanoplot filtlong
-```
+The shared QC environment already contains NanoPlot and Filtlong. Do not install or modify packages inside it.
 
 ### 6.2 Assessing read quality using NanoPlot
 
@@ -970,14 +958,14 @@ mamba install -c conda-forge -c bioconda nanoplot filtlong
 First, create a directory for the results:
 
 ```bash
-mkdir -p Results/T7/Workshop_2026/NanoPlot
+mkdir -p Results/T7/NanoPlot
 ```
 
 Run NanoPlot on our T7 Nanopore reads:
 
 ```bash
 NanoPlot -t 4 \
-  --fastq raw_reads/nanopore/T7-ONT.fastq.gz \
+  --fastq "$INPUT/phage_T7_long_read_nanopore/SRR27064712_1.fastq.gz" \
   --prefix T7 \
   -o Results/T7/NanoPlot
 ```
@@ -1013,15 +1001,15 @@ We can therefore use four million bases as our downsampling target.
 First, create a directory for the filtered reads:
 
 ```bash
-mkdir -p Results/T7/Workshop_2026/Filtlong
+mkdir -p Results/T7/Filtlong
 ```
 
 Run Filtlong:
 
 ```bash
 filtlong --target_bases 4000000 \
-  raw_reads/Input_2026/nanopore/T7-ONT.fastq.gz \
-  | gzip > Results/T7/Workshop_2026/Filtlong/T7_ONT_filtered.fastq.gz
+  "$INPUT/phage_T7_long_read_nanopore/SRR27064712_1.fastq.gz" \
+  | gzip > Results/T7/Filtlong/T7_ONT_filtered.fastq.gz
 ```
 
 | Command or option | Explanation |
@@ -1039,12 +1027,16 @@ filtlong --target_bases 4000000 \
 We can also use [Kraken2](https://github.com/DerrickWood/kraken2), which we previously used for Illumina reads, to explore the taxonomic composition of our filtered Nanopore reads.
 
 ```bash
+mkdir -p Results/T7/Kraken2/Nanopore
+```
+
+```bash
 kraken2 \
   --db /shared/public/db/kraken2/standard_8gb/2024-01-12 \
-  --threads 4 \
-  --report Results/T7/Workshop_2026/Kraken2/T7_ONT.report \
-  --output Results/T7/Workshop_2026/Kraken2/T7_ONT.output \
-  Results/T7/Workshop_2026/Filtlong/T7_ONT_filtered.fastq.gz
+  --threads 4 --gzip-compressed \
+  --report Results/T7/Kraken2/Nanopore/T7_ONT.report \
+  --output Results/T7/Kraken2/Nanopore/T7_ONT.output \
+  Results/T7/Filtlong/T7_ONT_filtered.fastq.gz
 ```
 
 :bulb: Unlike the Illumina analysis, we do not use `--paired` because the Nanopore reads are supplied as a single read file.
@@ -1052,41 +1044,31 @@ kraken2 \
 Examine the classification report:
 
 ```bash
-cat Results/T7/Workshop_2026/Kraken2/T7_ONT.report
+head -n 20 Results/T7/Kraken2/Nanopore/T7_ONT.report
 ```
 
 > **Remember:** Kraken2 classifications depend on which reference sequences are represented in the database. Unclassified reads are not necessarily poor-quality reads.
 
 ### 6.5 Creating a combined quality-control report
 
-Now that we have completed quality control for both Illumina and Nanopore reads, we can generate a combined [MultiQC](https://multiqc.info/) report.
-
-Create a separate directory for the combined report:
+After completing Nanopore QC, use [MultiQC](https://multiqc.info/) to combine the supported short-read and long-read reports.
 
 ```bash
-mkdir -p Results/T7/Workshop_2026/MultiQC_combined
-```
+mkdir -p Results/T7/MultiQC/Combined
 
-Run MultiQC:
-
-```bash
 multiqc \
-  Results/T7/Workshop_2026/fastp/ \
-  Results/T7/Workshop_2026/Kraken2/ \
-  Results/T7/Workshop_2026/NanoPlot/ \
-  -o Results/T7/Workshop_2026/MultiQC_combined/
+  Results/T7/SeqFu/ \
+  Results/T7/fastp/ \
+  Results/T7/Kraken2/ \
+  Results/T7/NanoPlot/ \
+  -o Results/T7/MultiQC/Combined/
 ```
 
-The main output will be:
+The main output should be `Results/T7/MultiQC/Combined/multiqc_report.html`. Explore it in JupyterLab or download it to your computer. Some NanoPlot figures may need to be viewed in NanoPlot's own HTML report.
 
-`Results/T7/Workshop_2026/MultiQC_combined/multiqc_report.html`
+> **Note:** Only supported and recognised report formats will appear. This command has not yet been tested with the current shared environment.
 
-Open the HTML report in JupyterLab, or download it using the JupyterLab file browser and open it in your local web browser.
-
-Take some time to explore the results, particularly the individual NanoPlot figures.
-
-> **Note:** MultiQC only includes results from supported tools and recognised report formats. Some NanoPlot visualisations may need to be viewed in the original NanoPlot HTML report.
-
+---
 
 ## 7. Long-read genome assembly using Flye
 
@@ -1131,17 +1113,17 @@ flye --version
 Create a directory to store the assembly results:
 
 ```bash
-mkdir -p Results/T7/Workshop_2026/Assemblies
+mkdir -p Results/T7/Assemblies
 ```
 
 Run Flye on the filtered Nanopore reads:
 
 ```bash
 flye \
-  --nano-raw Results/T7/Workshop_2026/Filtlong/T7_ONT_filtered.fastq.gz \
+  --nano-raw Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
   --genome-size 40k \
   --threads 4 \
-  --out-dir Results/T7/Workshop_2026/Assemblies/T7_flye
+  --out-dir Results/T7/Assemblies/T7_flye
 ```
 
 **What do the commands and options mean?**
@@ -1161,7 +1143,7 @@ flye \
 Once Flye has finished, explore the output directory:
 
 ```bash
-ls -lh Results/T7/Workshop_2026/Assemblies/T7_flye/
+ls -lh Results/T7/Assemblies/T7_flye/
 ```
 
 Flye produces several important files:
@@ -1176,7 +1158,7 @@ Flye produces several important files:
 Examine the assembly information:
 
 ```bash
-cat Results/T7/Workshop_2026/Assemblies/T7_flye/assembly_info.txt
+cat Results/T7/Assemblies/T7_flye/assembly_info.txt
 ```
 
 **Step 4 — Examine the assembly using SeqFu**
@@ -1186,14 +1168,14 @@ We can use SeqFu, introduced earlier in the workshop, to examine the assembled c
 Activate our quality-control environment:
 
 ```bash
-conda activate qc_env
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 ```
 
 Run SeqFu:
 
 ```bash
 seqfu stats -n --gc \
-  Results/T7/Workshop_2026/Assemblies/T7_flye/assembly.fasta
+  Results/T7/Assemblies/T7_flye/assembly.fasta
 ```
 
 ### 💡 Optional exercise — Visualising the Flye assembly graph
@@ -1203,7 +1185,7 @@ Flye generates an assembly graph that can be explored using [Bandage](https://rr
 Locate the graph file:
 
 ```bash
-ls -lh Results/T7/Workshop_2026/Assemblies/T7_flye/assembly_graph.gfa
+ls -lh Results/T7/Assemblies/T7_flye/assembly_graph.gfa
 ```
 
 Download the `.gfa` file from CLIMB and open it in Bandage on your local computer.
@@ -1254,15 +1236,15 @@ Align the Flye assembly to the T7 reference:
 
 ```bash
 minimap2 -x asm5 -c \
-  Input_2026/References/T7_NC_001604.1.fasta \
-  Results/T7/Workshop_2026/Assemblies/T7_flye/assembly.fasta \
-  > Results/T7/Workshop_2026/Assemblies/T7_flye_vs_reference.paf
+  "$INPUT/References/T7_NC_001604.1.fasta" \
+  Results/T7/Assemblies/T7_flye/assembly.fasta \
+  > Results/T7/Assemblies/T7_flye_vs_reference.paf
 ```
 
 Examine the alignment:
 
 ```bash
-cut -f 1-12 Results/T7/Workshop_2026/Assemblies/T7_flye_vs_reference.paf
+cut -f 1-12 Results/T7/Assemblies/T7_flye_vs_reference.paf
 ```
 > **Remember:** Reference alignment provides evidence of sequence similarity and coverage, but does not independently confirm the physical genome ends or the absence of assembly errors.
 
@@ -1324,17 +1306,17 @@ We will use our trimmed Illumina paired-end reads and filtered Nanopore reads as
 Create the assembly output directory:
 
 ```bash
-mkdir -p Results/T7/Workshop_2026/Assemblies
+mkdir -p Results/T7/Assemblies
 ```
 
 Run Unicycler:
 
 ```bash
 unicycler \
-  -1 Results/T7/Workshop_2026/fastp/T7_trimmed_R1.fastq.gz \
-  -2 Results/T7/Workshop_2026/fastp/T7_trimmed_R2.fastq.gz \
-  -l Results/T7/Workshop_2026/Filtlong/T7_ONT_filtered.fastq.gz \
-  --out Results/T7/Workshop_2026/Assemblies/T7_unicycler \
+  -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
+  -2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
+  -l Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
+  --out Results/T7/Assemblies/T7_unicycler \
   --threads 4 \
   --linear_seqs 1
 ```
@@ -1358,7 +1340,7 @@ unicycler \
 Once Unicycler has completed, list the output files:
 
 ```bash 
-ls -lh Results/T7/Workshop_2026/Assemblies/T7_unicycler/
+ls -lh Results/T7/Assemblies/T7_unicycler/
 ```
 
 The main output files include:
@@ -1374,14 +1356,14 @@ The main output files include:
 Activate the quality-control environment:
 
 ```bash 
-conda activate qc_env
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 ```
 
 Examine the assembled sequences:
 
 ```bash 
 seqfu stats -n --gc \
-  Results/T7/Workshop_2026/Assemblies/T7_unicycler/assembly.fasta
+  Results/T7/Assemblies/T7_unicycler/assembly.fasta
 ```
 
 ### 💡 Optional exercise — Visualising the hybrid assembly graph
@@ -1432,12 +1414,12 @@ For example, the command structure is:
 
 ```bash
 hybracter hybrid-single \
-  -1 Results/T7/Workshop_2026/fastp/T7_trimmed_R1.fastq.gz \
-  -2 Results/T7/Workshop_2026/fastp/T7_trimmed_R2.fastq.gz \
-  -l Results/T7/Workshop_2026/Filtlong/T7_ONT_filtered.fastq.gz \
+  -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
+  -2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
+  -l Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
   -s T7 \
   -c 40000 \
-  -o Results/T7/Workshop_2026/Assemblies/T7_hybracter \
+  -o Results/T7/Assemblies/T7_hybracter \
   -t 4
 ```
 
@@ -1482,7 +1464,11 @@ We have now assembled the T7 genome using three different approaches:
 
 ### 10.1 Extracting our T7 phage candidate using SeqFu
 
-Our Shovill assembly contains two contigs, but we have identified **`contig00001`** as our main T7 phage candidate based on its sequence length and reference alignment.
+First examine the Shovill contigs to identify the T7 candidate. In the example below, we use `contig00001`; substitute the identifier from your own assembly if it differs.
+
+```bash
+grep "^>" Results/T7/Assemblies/T7_shovill/contigs.fa
+```
 
 We will use [SeqFu](https://github.com/telatin/seqfu2), a tool for manipulating FASTA and FASTQ files, to extract this contig into a separate FASTA file.
 
@@ -1499,32 +1485,32 @@ conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 **Step 2 — Create a list containing the contig identifier**
 
 ```bash
-printf 'contig00001\n' > Results/T7/Workshop_2026/Assemblies/T7_shovill/phage_contig_name.txt
+printf 'contig00001\n' > Results/T7/Assemblies/T7_shovill/phage_contig_name.txt
 ```
 
 Check the contents:
 
 ```bash
-cat Results/T7/Workshop_2026/Assemblies/T7_shovill/phage_contig_name.txt
+cat Results/T7/Assemblies/T7_shovill/phage_contig_name.txt
 ```
 
 **Step 3 — Extract the selected contig**
 
 ```bash
 seqfu list \
-  Results/T7/Workshop_2026/Assemblies/T7_shovill/phage_contig_name.txt \
-  Results/T7/Workshop_2026/Assemblies/T7_shovill/contigs.fa \
-  > Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_candidate.fasta
+  Results/T7/Assemblies/T7_shovill/phage_contig_name.txt \
+  Results/T7/Assemblies/T7_shovill/contigs.fa \
+  > Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta
 ```
 
 **Step 4 — Check the extracted sequence**
 
 ```bash
 seqfu stats -n --gc \
-  Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_candidate.fasta
+  Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta
 ```
 
-We expect to find **one sequence of approximately 39,905 bp**, corresponding to our selected T7 contig.
+If you selected the correct contig identifier, you should obtain a single FASTA sequence. Check its length and identity rather than assuming a specific assembly length.
 
 **What do the commands mean?**
 
@@ -1546,14 +1532,14 @@ We can rename our extracted sequence to make it easier to recognise in subsequen
 
 ```bash
 sed '1c\>T7_phage_student original_contig=contig00001' \
-  Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_candidate.fasta \
-  > Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_student_named.fasta
+  Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta \
+  > Results/T7/Assemblies/T7_shovill/T7_phage_student_named.fasta
 ```
 
 Check the new FASTA header:
 
 ```bash
-grep '^>' Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_student_named.fasta
+grep '^>' Results/T7/Assemblies/T7_shovill/T7_phage_student_named.fasta
 ```
 
 Expected output:
@@ -1575,14 +1561,14 @@ We previously used [SeqFu](https://github.com/telatin/seqfu2) to extract a selec
 First, activate the SeqFu environment:
 
 ```bash
-conda activate qc_env
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 ```
 
 Check the assembled sequences:
 
 ```bash
 seqfu stats -n --gc \
-  Results/T7/Workshop_2026/Assemblies/T7_unicycler/assembly.fasta
+  Results/T7/Assemblies/T7_unicycler/assembly.fasta
 ```
 
 If multiple contigs are present, identify the candidate phage contig and create a text file containing its sequence identifier:
@@ -1596,16 +1582,16 @@ Extract the selected contig:
 
 ```bash
 seqfu list \
-  Results/T7/Workshop_2026/Assemblies/T7_unicycler/phage_contig_name.txt \
-  Results/T7/Workshop_2026/Assemblies/T7_unicycler/assembly.fasta \
-  > Results/T7/Workshop_2026/Assemblies/T7_unicycler/T7_phage_candidate.fasta
+  Results/T7/Assemblies/T7_unicycler/phage_contig_name.txt \
+  Results/T7/Assemblies/T7_unicycler/assembly.fasta \
+  > Results/T7/Assemblies/T7_unicycler/T7_phage_candidate.fasta
 ```
 
 Check the extracted sequence:
 
 ```bash
 seqfu stats -n --gc \
-  Results/T7/Workshop_2026/Assemblies/T7_unicycler/T7_phage_candidate.fasta
+  Results/T7/Assemblies/T7_unicycler/T7_phage_candidate.fasta
 ```
 
 > **Important:** Do not select a contig based on length alone. Consider its sequence identity, reference alignment and other supporting evidence. Keep the original assembly unchanged.
@@ -1622,8 +1608,8 @@ conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 
 # Generate the reverse complement
 seqfu rc \
-  Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_candidate.fasta \
-  > Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_reverse_complement.fasta
+  Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta \
+  > Results/T7/Assemblies/T7_shovill/T7_phage_reverse_complement.fasta
 ```
 
 The `seqfu rc` command reverses the DNA sequence and replaces each nucleotide with its complementary base (A ↔ T, C ↔ G), without changing the sequence length.
@@ -1663,8 +1649,8 @@ Run DNAapler on our extracted T7 candidate:
 
 ```bash
 dnaapler phage \
-  -i Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_candidate.fasta \
-  -o Results/T7/Workshop_2026/DNAapler \
+  -i Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta \
+  -o Results/T7/DNAapler \
   -p T7 \
   -t 4
 ```
@@ -1672,13 +1658,10 @@ dnaapler phage \
 Examine the output:
 
 ```bash
-ls -lh Results/T7/Workshop_2026/DNAapler/
+ls -lh Results/T7/DNAapler/
 ```
 
 > **Important:** DNAapler identifies a gene-based starting position. It does not determine the physical DNA termini. For linear phages such as T7, reorientation may create an artificial junction, so retain the original sequence.
-
-
-**What is PhageTerm, and why do we use it?**
 
 
 ### 11.2 🧠 Investigating phage termini using PhageTerm
@@ -1687,7 +1670,7 @@ ls -lh Results/T7/Workshop_2026/DNAapler/
 
 For example, T7 has a linear genome with direct terminal repeats (DTRs), which PhageTerm can potentially identify from suitable sequencing data.
 
-**Run PhageTerm on our T7 assembly:**
+**Example command structure (replace the placeholders with your actual files and installation path):**
 
 ```bash
 # Activate an environment containing Python 2 and PhageTerm
@@ -1726,15 +1709,15 @@ First, activate our quality-control environment:
 
 ```bash
 cd "$WSUSER"
-conda activate qc_env
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 ```
 
 **1. Reverse-complement the sequence (if necessary)**
 
 ```bash
 seqfu rc \
-  Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_candidate.fasta \
-  > Results/T7/Workshop_2026/Assemblies/T7_shovill/T7_phage_RC.fasta
+  Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta \
+  > Results/T7/Assemblies/T7_shovill/T7_phage_RC.fasta
 ```
 
 This reverses the DNA sequence and replaces each nucleotide with its complementary base (A ↔ T, C ↔ G).
@@ -1755,3 +1738,6 @@ The `rotate` command moves the selected nucleotide to the beginning of the seque
 :bulb: Keep the original assembled sequence unchanged for comparison.
 
 
+
+
+---
