@@ -1,5 +1,3 @@
-
-
 # 2026 MMB DTP — Day 3: Phage Classification and Taxonomy
 
 ## 1. Finding the Closest Relatives for Your Phage
@@ -124,14 +122,14 @@ mkdir -p Results/T7/Classification
 Set the T7 genome path (adjust the filename if yours differs), then check that the file exists:
 
 ```bash
-export T7_GENOME="$WSUSER/Results/T7/Assembly/T7_shovill/T7_phage_AP.fasta"
+export T7_GENOME="$WSUSER/Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta"  # Hint: XX is your initial!
 ls -lh "$T7_GENOME"
 ```
 
 If `$T7_GENOME` is not defined in your current terminal, set it again using the Shovill assembly:
 
 ```bash
-export T7_GENOME="$WSUSER/Results/T7/Assembly/T7_shovill/T7_phage_AP.fasta"
+export T7_GENOME="$WSUSER/Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta"  # Hint: XX is your initial!
 ```
 
 Download your selected T7-related reference genomes from **NCBI Virus** in FASTA format. We recommend selecting no more than 20 representative genomes for this exercise.
