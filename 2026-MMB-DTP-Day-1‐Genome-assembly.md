@@ -75,21 +75,34 @@ echo "$WSUSER"
 
 ## 2. Obtaining raw sequencing data
 
-
-
 For this workshop, we will use bacteriophage sequencing datasets prepared by our laboratory. Alternatively, sequencing reads can be downloaded from public repositories.
 
 ### 2.1 From our kitchen
 
 Dr Teagan Brown (formerly from Evelien's lab) prepared DNA for sequencing from both [phage T4](https://en.wikipedia.org/wiki/Escherichia_virus_T4) and [phage T7](https://en.wikipedia.org/wiki/T7_phage). The raw sequencing data are [**available on Zenodo**](https://doi.org/10.5281/zenodo.5702366).
 
-### 2.2 What are FASTQ files and accession numbers?
+
+
+### 2.2 Option A — Use prepared workshop data **(recommended)**
+
+The sequencing datasets are already available in a shared directory on CLIMB. Rather than copying the files, we can create a **symbolic link (shortcut)** to access them from our own workspace.
+
+All sequencing datasets and reference files required for this workshop are already available in the shared CLIMB directory:
+
+```bash
+ls -lh /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/
+```
+🛑 Important: These are shared input files. You do not need to download or copy them. However, keep your analysis outputs in your own workspace to avoid modifying the original datasets.
+
+💡  **What are FASTQ files and accession numbers?**
 
 A **FASTQ** file contains sequencing reads (DNA sequences), their identifiers and quality scores. Files ending in `.fastq.gz` are compressed FASTQ files.
 
 Illumina **paired-end** sequencing reads a DNA fragment from both ends, typically producing two files (**R1** and **R2**). Oxford Nanopore sequencing can produce much longer reads, which are useful for genome assembly.
 
 Public sequencing datasets are identified by unique **accession numbers**, allowing researchers to locate and retrieve them.
+
+⏹️ **Note**: There is no need to download or copy these files. 
 
 For example, we can use the following T7 datasets:
 
@@ -101,24 +114,7 @@ For example, we can use the following T7 datasets:
 
 > **FASTQ vs FASTA:** FASTQ contains sequencing reads and their quality scores, whereas FASTA contains nucleotide or protein sequences without quality scores.
 
-**### 2.3 Option A — Use prepared workshop data (recommended)**
-
-The sequencing datasets are already available in a shared directory on CLIMB. Rather than copying the files, we can create a **symbolic link (shortcut)** to access them from our own workspace.
-
-All sequencing datasets and reference files required for this workshop are already available on CLIMB in the following shared directory:
-
-```bash
-cd "$WSUSER"
-```
-
-Create a symbolic link to the shared data:
-
-```bash
-ls -lh /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/
-```
-**🛑 Important: **These are shared input files. You do not need to download or copy them. However, keep your analysis outputs in your own workspace to avoid modifying the original datasets.
-
-### 2.4 💡 Option B — Download reads from public databases (optional)
+### 2.3 💡 Option B — Download reads from public databases (optional)
 
 Public repositories such as the [NCBI Sequence Read Archive (SRA)](https://www.ncbi.nlm.nih.gov/sra) and [European Nucleotide Archive (ENA)](https://www.ebi.ac.uk/ena/browser/home) provide sequencing datasets that can be used to practise genome assembly.
 
@@ -189,7 +185,7 @@ If the files pass the test, the message `FASTQ files OK` will appear.
 
 > **Tip:** When downloading other datasets, copy the current FASTQ FTP links from their ENA accession pages rather than guessing the file paths. See the [ENA download documentation](https://ena-docs.readthedocs.io/en/latest/retrieval/file-download.html).
 
-### 2.5 💡 Option C — Download reads using NCBI SRA Toolkit (optional)
+### 2.4 💡 Option C — Download reads using NCBI SRA Toolkit (optional)
 
 Alternatively, we can use the [NCBI SRA Toolkit](https://github.com/ncbi/sra-tools) to retrieve sequencing data using their accession numbers.
 
