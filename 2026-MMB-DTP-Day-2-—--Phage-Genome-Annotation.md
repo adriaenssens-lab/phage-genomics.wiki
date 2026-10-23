@@ -1,6 +1,7 @@
 # 2026 MMB DTP — Day 2: Phage Genome Annotation
 
-
+---
+---
 ## 1. Preparing Your CLIMB Workspace for Genome Annotation
 
 We will continue working with the T7 genome assembled during Day 1. First, confirm your workspace and locate the assembly you want to annotate.
@@ -160,6 +161,7 @@ mkdir -p Results/T7/Annotation
 ls Results/T7/
 ```
 ---
+---
 
 ## 2. Understanding Open Reading Frames (ORFs) and Coding Sequences (CDSs)
 
@@ -313,6 +315,7 @@ It is also important to distinguish between two related processes:
 
 In the next section, we will use **Pharokka**, a phage-specific genome annotation pipeline that combines gene prediction with functional annotation, to investigate the coding sequences and potential protein functions in our assembled T7 genome.
 
+---
 ---
 ## 3. Automated Phage Genome Annotation with Pharokka
 
@@ -471,6 +474,7 @@ Your results may differ if you use a different assembly or gene-prediction metho
 
 💡 **Key concept:** Automated genome annotation produces predictions based on computational evidence. A predicted CDS or assigned protein function is not necessarily experimentally validated.
 
+---
 ---
 ## 4. Understanding and Visualising Genome Annotation Results
 
@@ -637,6 +641,7 @@ If the genome sequence is reverse-complemented, any existing annotations must al
 
 💡 **Key concept:** Genome orientation, sequence completeness and physical genome termini are related but distinct considerations. A genome may align in the reverse-complement orientation without being incorrectly assembled.
 
+---
 ---
 ## 5. 🧠 Improving Functional Annotations with Phold — Advanced Optional
 
@@ -818,6 +823,7 @@ Try generating a genome map based on the updated annotations and compare it with
 💡 Optional– Can you identify any differences in the functional annotations?
 
 ---
+---
 ## 6. Adding Additional Functional Information — Optional
 
 Although Pharokka and Phold provide functional annotations, some predicted proteins may remain classified as **hypothetical proteins** or have uncertain functions.
@@ -853,39 +859,51 @@ Record the supporting evidence, including database names, accession numbers and 
 💡 **Remember:** Computational predictions should not be treated as experimentally confirmed functions. Retain uncertain annotations where supporting evidence is insufficient.
 
 ---
+---
+
 ## 7. Identifying Regulatory Elements
 
 Regulatory elements do not have to be annotated in phage genomes for them to be deposited as complete genomes, but it is good practice to do so. 
 
 ### 7.1. Terminators
-We will use the programme [ARNold](http://rssf.i2bc.paris-saclay.fr/toolbox/arnold/index.php) to predict stem-loop structures that could represent rho-independent terminators. All you need to do is paste the nucleotide sequence of your phage genome in the webserver and click `Run`. 
 
-The output is a simple text file with the stem-loop structure indicated in blue and red. You may want to narrow down the search results to 
-    
-* motifs found with both programmes
-* motifs with a free energy lower than -10 kcal/mol
-* motifs containing a poly-T tail
-* motifs in intergenic regions
-   
-```text
-# Example output for phage T4 (retained from the original workshop)
-   3537  Rnamotif + CTTGAACAATAGCATGCTCATCATATTGGCGTGCaTATTTCTTAAAA -8.90
-   4319  Rnamotif - TTTAAATAAAAGGCCTTCGGGCCTTTAGCTTTATG -7.30
-   4320  Rnamotif + ATAAAGCTAAAGGCCCGAAGGCCTTTTATTTAAAA -6.40
-   4931  Rnamotif + ATTTCTTTTCTTCGCCTTCGCGAAGGCGATATTTCTTACCG -9.40
-   7093      Both + GTATTTGACATTGTCTGGAAATCAATTTCAGATGgTTTTTTCATTTG -5.50
-  14821      Both - AATAAATTTAAGGACTCCTTCGGGAGTCCTTTTTCATTTAA -13.00
-  14822      Both + TAAATGAAAAAGGACTCCCGAAGGAGTCCTTAAATTTATTCA NA
-  15775  Rnamotif - TTTTATTACCTTTGATGGCATTAACAAGTGCCATTAATTTTTGTACCAT -8.40
-  15831  Rnamotif + AGCTTTTACTATTTCTGCTATGGTAGGAATTTTACTCTGGA -4.80
-  22200      Both - TTATCAGCGTGTAGGGGCAGTTTCTGCCCTTGaTATGTTTCCGAC -10.90
-  23939      Both - GAATAAATCTAGGGACCTCCGGGTCCCTTTTTCACACAA -12.80
-  27598  Rnamotif + AATCAGCAGCAGATTGGACAGCTGTCCAATCTTTTGAATACCA -11.30
-  33712  Rnamotif - TAGGCATTTAGCTGGATATCATGGTTCAGTTTTATCTAAAA -4.70
-``` 
-Try it out for yourself. You can copy-paste the stem-loop sequence into the search field of UGene and use the `Add annotation` feature to include terminators. 
+We will use the programme [ARNold](http://rssf.i2bc.paris-saclay.fr/toolbox/arnold/index.php) to predict stem-loop structures that could represent rho-independent terminators. All you need to do is paste the nucleotide sequence of your phage genome into the web server and click `Run`.
 
-Predicting phage transcription termination is challenging, particularly because host and phage RNA polymerases may recognise different termination signals. ARNold predictions are candidates, not experimentally validated terminators. 
+**💡 Alternative — If ARNold is not accessible**
+
+You can use [TerminatorNet](https://cs.wellesley.edu/~btjaden/TermNet/), which uses a neural network to predict intrinsic (rho-independent) transcription terminators.
+
+Simply paste your T7 genome sequence in FASTA format into the web server and run the analysis. For those interested in running the tool locally, see the [TerminatorNet GitHub repository](https://github.com/btjaden/TerminatorNet).
+
+The output contains predicted stem-loop structures, their genomic positions, folding energies and prediction scores.
+
+You may want to narrow down the search results to:
+
+- motifs found by more than one prediction method
+- motifs with a free energy lower than −10 kcal/mol
+- motifs containing a poly-T tail
+- motifs in intergenic regions
+
+**Example — TerminatorNet predictions for phage T7**
+
+We analysed our 39,905 bp T7 genome using TerminatorNet, which identified nine candidate intrinsic terminators. Some examples are shown below:
+
+| Candidate | Position (bp) | Folding energy (kcal/mol) | Prediction score |
+|---|---|---|---|
+| TERM_2 | 11,406–11,429 | −12.9 | 0.881 |
+| TERM_5 | 19,462–19,481 | −6.7 | 0.881 |
+| TERM_8 | 23,239–23,274 | −15.4 | 0.559 |
+
+**Questions to consider:**
+
+- Which candidate has the most negative folding energy?
+- Does a more stable stem-loop always have a higher prediction score?
+- Are the predicted terminators located within coding sequences or in intergenic regions?
+
+**Optional – Try it out for yourself** You can use [UGENE](https://ugene.net/) to locate the predicted terminators in the annotated genome and use the `Add annotation` feature to include candidate terminators.
+
+Predicting phage transcription termination is challenging, particularly because host and phage RNA polymerases may recognise different termination signals. ARNold and TerminatorNet predictions are candidates, not experimentally validated terminators.
+
 
 ### 7.2. Promoters
 Promoters can be difficult to predict because phages may use different promoter classes. In T7, early transcription uses the host *E. coli* RNA polymerase, whereas many later genes are transcribed by the phage-encoded T7 RNA polymerase. Their promoter motifs differ. When known motifs are unavailable, searching upstream sequences for recurring patterns can suggest candidate promoters, but a motif alone is not confirmation. 
@@ -914,6 +932,8 @@ head -n 10 Results/T7/Annotation/T7_100bp_upstream.fasta
 Then we can use the output file to search for patterns using [MEME](https://meme-suite.org/meme/). 
 If all goes well, you will be able to find conserved ribosome binding site motifs and at least one putative promoter sequence. As with the terminators, you will now need to verify whether these promoters are logically situated given the location of the CDSs.  
 
+---
+---
 ## 8. Tidying Up Your GenBank File
 
 ### 8.1. Adding Source Modifiers
@@ -958,6 +978,8 @@ If no lines are returned, no matching qualifier lines remain.
 💡 **Important:** The `/inference` qualifier records evidence supporting an annotation and can be valuable for database submissions. Removing it is only a demonstration of text filtering, **not a recommended routine cleaning step**. Keep the original GenBank file and remove qualifiers only when justified by the requirements of your analysis or submission.
 
 ---
+---
+
 ## 9. Submission to INSDC
 
 The International Nucleotide Sequence Database Collaboration (INSDC) consists of GenBank, ENA and DDBJ. Annotation and submission are related but distinct: a local `*.gbk` file generated by an annotation tool is **not automatically submission-ready**.
@@ -966,6 +988,7 @@ Review the [NCBI GenBank submission information](https://www.ncbi.nlm.nih.gov/ge
 
 **Discussion:** Which assembly would you submit, and what additional validation would you require first? How would you establish the genome's physical termini and avoid inadvertently reporting assembly artefacts?
 
+---
 ---
 
 ## 10. Comparing Other Annotation Pipelines — Optional
@@ -993,6 +1016,7 @@ On the tested 39,905-bp short-read T7 input, **Prokka (Prodigal) predicted 52 CD
 
 [Bakta](https://github.com/oschwengers/bakta) is chiefly intended for **bacterial and archaeal genome annotation**. The shared CLIMB environment exists, but **we did not run a Bakta T7 annotation**. Students studying bacterial hosts may explore Bakta in a different, appropriate practical; it is not recommended as the main tool for this phage exercise.
 
+---
 ---
 
 ## 11. Identifying ARGs and Virulence Factors with ABRicate
@@ -1042,6 +1066,7 @@ abricate --summary \
 Retain the individual reports to avoid losing the distinction between the screening databases.
 
 ---
+---
 
 ## 12. Visualising GenBank Comparisons with Clinker 
 
@@ -1064,7 +1089,7 @@ clinker \
 The tested output was a portable HTML file, `T7_annotation_comparison.html`, which can be downloaded from JupyterLab and opened in a local browser. Look for differences in CDS coverage and apparent gene boundaries. Clinker similarity links do not by themselves establish which prediction is correct.
 
 The original workshop also mentions [LoVis4u](https://github.com/ArtInScience/LoVis4u) for comparative genomic visualisation. We have **not tested** LoVis4u in the current CLIMB environment; leave it as an additional reading/exploration option.
-
+---
 ---
 
 ## 13. Annotating a Long-Read T7 Assembly — Advanced Optional
@@ -1101,6 +1126,7 @@ cat Results/T7/Annotation/T7_Flye_Pharokka/T7_Flye_cds_functions.tsv
 
 💡 **Hint:** Our tested Flye assembly produced **63 CDSs**, with **28 unknown-function** CDSs, a GC fraction of about **0.48**, and **94.75%** coding density. The short-read assembly produced **59 CDSs**, **24 unknown-function**, and **94.54%** coding density. Do the additional predictions indicate real genes, differing sequence boundaries, or possible assembly/sequence errors? Gene counts alone cannot answer this.
 
+---
 ---
 
 ## 🧠 14. Comparing Annotations Across Three Assembly Strategies — Advanced Optional
