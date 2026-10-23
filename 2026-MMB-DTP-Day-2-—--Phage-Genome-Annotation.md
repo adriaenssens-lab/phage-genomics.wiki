@@ -58,22 +58,33 @@ Display the directory structure:
 tree -L 3 Results/T7/
 ```
 
+
 Your Day 1 workspace may resemble:
 
 ```text
 Results/T7/
 ├── Assembly/
 │   ├── T7_shovill/
+│   │   └── contigs.fa
 │   ├── T7_flye/
+│   │   └── assembly.fasta
 │   └── T7_unicycler/
+│       └── assembly.fasta
 ├── SeqFu/
 ├── fastp/
 ├── Kraken2/
+│   ├── Illumina/
+│   └── Nanopore/
 ├── MultiQC/
+│   ├── Illumina/
+│   └── Combined/
 ├── NanoPlot/
 ├── Filtlong/
 └── PhageTerm/
 ```
+
+> **Remember:** The contents of your `Results/T7/` directory depend on which Day 1 exercises you completed. Optional analysis folders may not be present.
+
 
 💡 **What do the commands and options mean?**
 
