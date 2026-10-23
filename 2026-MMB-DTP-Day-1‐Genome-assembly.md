@@ -1666,37 +1666,68 @@ ls -lh Results/T7/DNAapler/
 
 ### 11.2 🧠 Investigating phage termini using PhageTerm
 
-[PhageTerm](https://sourceforge.net/projects/phageterm/) uses sequencing read-start positions to investigate phage genome termini and DNA packaging mechanisms.
+[PhageTerm](https://pubmed.ncbi.nlm.nih.gov/28811656/) analyses sequencing read-start positions and coverage to predict phage genome termini and DNA packaging mechanisms.
 
-For example, T7 has a linear genome with direct terminal repeats (DTRs), which PhageTerm can potentially identify from suitable sequencing data.
+T7 has a linear double-stranded DNA genome with short direct terminal repeats (DTRs). However, genome assembly does not necessarily reveal the physical ends of the phage genome.
 
-**Example command structure (replace the placeholders with your actual files and installation path):**
+**1. Activate PhageTerm and prepare the reference**
+
+See the [PhageTerm installation instructions](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/wiki/PhageTerm-installation-notes).
 
 ```bash
-# Activate an environment containing Python 2 and PhageTerm
-
-python2 /path/to/PhageTerm.py \
-  -f ? \
-  -p ? \
-  -r ? \
-  -c 4 \
-  -n T7
+conda activate /shared/team/conda/evelien.mmb-dtp/phageterm
+cd "$WSUSER"
+mkdir -p Results/T7/PhageTerm
 ```
 
-Replace `/path/to/PhageTerm.py` with the actual installation location and confirm the raw-read filenames.
+PhageTerm requires a single-contig reference. Extract the candidate T7 contig from the Shovill assembly:
 
-**What do the options mean?**
+```bash
+awk '
+  /^>/ {keep = ($1 == ">contig00001")}
+  keep {print}
+' Results/T7/Assembly/T7_shovill/contigs.fa \
+  > Results/T7/PhageTerm/T7_reference.fasta
+```
+
+**2. Prepare the original Illumina reads**
+
+```bash
+gzip -dc "$INPUT/phage_T7_short_read_illumina/SRR831092_1.fastq.gz" \
+  > Results/T7/PhageTerm/T7_R1.fastq
+
+gzip -dc "$INPUT/phage_T7_short_read_illumina/SRR831092_2.fastq.gz" \
+  > Results/T7/PhageTerm/T7_R2.fastq
+```
+
+**3. Run PhageTerm**
+
+```bash
+cd "$WSUSER/Results/T7/PhageTerm"
+
+ python2 "$WSUSER/Tools/PhageTerm/phageterm-1.0.12/PhageTerm.py" \
+  -f T7_R1.fastq \
+  -p T7_R2.fastq \
+  -r T7_reference.fasta \
+  -c 4 -n T7
+```
 
 | Option | Explanation |
 |---|---|
-| `python2` | Runs the original PhageTerm program using Python 2 |
-| `-f` | Forward sequencing reads (R1) |
-| `-p` | Reverse sequencing reads (R2) |
-| `-r` | Assembled phage genome in FASTA format |
+| `-f` / `-p` | Original forward and reverse Illumina reads |
+| `-r` | Single-contig phage reference genome |
 | `-c 4` | Uses four CPU cores |
-| `-n T7` | Names the sample T7 |
+| `-n T7` | Names the output files T7 |
 
-> **Important:** PhageTerm requires suitable sequencing libraries prepared using random DNA fragmentation. Confirm the library preparation method before interpreting the results. The original PhageTerm also requires Python 2.7 and compatible dependencies.
+**4. Examine the results**
+
+PhageTerm generates a PDF report showing read-start peaks, genome coverage and predicted DNA packaging mechanisms.
+
+In our T7 analysis, PhageTerm identified a 160 bp direct terminal repeat, consistent with the known genome structure of T7.
+
+[T7_PhageTerm_report.pdf](https://github.com/user-attachments/files/33867107/T7_PhageTerm_report.pdf)
+
+> **Important:** PhageTerm requires libraries prepared using suitable random-fragmentation methods. The preparation method of this dataset has not been verified, so the prediction should be interpreted cautiously. The report also flags a high proportion of unmapped reads, and its two classification methods differ.
 
 
 ### 11.3 🧠 Reorienting the genome based on PhageTerm results
