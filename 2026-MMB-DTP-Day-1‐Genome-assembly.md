@@ -284,37 +284,41 @@ Linux and macOS both use Unix-like command-line environments, so many basic comm
 
 ## 4. Short-read quality control
 
-The programmes we want to use haven't yet been installed, but the package managers [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) and [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) are already installed, so we can use them immediately.
+Before analysing our sequencing reads, we need to prepare the software environment.
 
-Let's create our first environment as such:
+We will use **Mamba** to create a Conda environment containing the quality-control tools required for this workshop.
 
-```bash
-mamba create -n qc_env seqfu multiqc kraken2 fastp filtlong nanoplot
-
-``` 
-
-The above command creates an environment named `qc_env` that contains the programmes [SeqFu](https://telatin.github.io/seqfu2/), [multiqc](https://github.com/MultiQC/MultiQC), [kraken2](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown), [fastp](https://github.com/OpenGene/fastp), [FiltLong](https://github.com/rrwick/Filtlong), and [NanoPlot](https://github.com/wdecoster/NanoPlot).
-
-As with any conda/mamba environment, you will need to activate the environment to use the programmes within:
+**Step 1 — Create the environment**
 
 ```bash
-conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
-``` 
-💡 Note: If you encounter problems installing the tools, or if the installation takes too long, a QC environment containing the required tools has already been prepared on CLIMB.
-
-You can activate it directly using:
-
-```bash
-conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
+mamba create -n qc_env -c conda-forge -c bioconda \
+  seqfu multiqc kraken2 fastp filtlong nanoplot
 ```
-To confirm that the environment is active and the tools are available, run:
+
+This installs SeqFu, MultiQC, Kraken2, fastp, Filtlong and NanoPlot, together with their required dependencies.
+
+**Step 2 — Activate the environment**
+
 ```bash
-echo "$CONDA_PREFIX"
+conda activate qc_env
+```
+
+**Step 3 — Check the installation**
+
+```bash
 seqfu --version
 fastp --version
 ```
 
-You can now continue with the quality-control exercises without installing the tools yourself.
+> 💡 **Alternative — Use the prepared CLIMB environment**
+>
+> If installation fails or takes too long, an environment containing all the required QC tools is already available:
+>
+> ```bash
+> conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
+> ```
+>
+> This is a shared environment. Please do not install, update or remove packages within it.
 
 🛑 Note: This is a shared environment. Please do not install, update or remove packages within it.
 
@@ -340,7 +344,7 @@ seqfu stats -n --gc \
 # Save statistics in MultiQC-compatible format
 seqfu stats --multiqc Results/T7/SeqFu/stats_mqc.txt \
   "$INPUT"/phage_T7_short_read_illumina/*.fastq.gz
-``
+```
 **What do the commands and options mean?**
 
 | **Command / Option** | **Explanation** |
@@ -786,7 +790,7 @@ cd SPAdes-4.3.0-Linux/bin/
 megahit \
   -1 Results/T7/fastp/T7_trimmed_R1.fastq.gz \
   -2 Results/T7/fastp/T7_trimmed_R2.fastq.gz \
-  -o Results/T7/Assemblies/T7_megahit
+  -o Results/T7/Assembly/T7_megahit
 ```
 
 **Run SPAdes (in the SPAdes environment)**
@@ -949,6 +953,11 @@ We will continue using the `qc_env` environment created during the short-read ex
 ```bash
 cd "$WSUSER"
 conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
+```
+**💡 Good Practice:** Before proceeding, check the available T7 Nanopore sequencing files:
+
+```bash
+ls -lh "$INPUT/phage_T7_long_read_nanopore/"
 ```
 
 The shared QC environment already contains NanoPlot and Filtlong. Do not install or modify packages inside it.
@@ -1231,7 +1240,7 @@ First, return to your workspace and activate the minimap2 environment:
 
 ```bash
 cd "$WSUSER"
-conda activate my_minimap2
+conda activate /shared/team/users/arezoo/conda/alignment_env
 ```
 
 Align the Flye assembly to the T7 reference:
@@ -1640,11 +1649,18 @@ DNAapler is a tool for reorienting assembled microbial genomes. In its phage mod
 
 This can help standardise genome sequences for comparison and annotation.
 
-First, create a new environment:
+#### Step 1 — Activate DNAapler
+
+DNAapler is already installed on CLIMB. Activate the existing Conda environment:
 
 ```bash
-mamba create -n dnaapler -c conda-forge -c bioconda dnaapler
-conda activate dnaapler
+conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
+```
+
+Check that DNAapler is available:
+
+```bash
+dnaapler --version
 ```
 
 Run DNAapler on our extracted T7 candidate:
@@ -1672,42 +1688,35 @@ ls -lh Results/T7/DNAapler/
 
 T7 has a linear double-stranded DNA genome with short direct terminal repeats (DTRs). However, genome assembly does not necessarily reveal the physical ends of the phage genome.
 
-**1. Activate PhageTerm and prepare the reference**
 
-See the [PhageTerm installation instructions](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/wiki/PhageTerm-installation-notes).
+**1. Activate PhageTerm**
+
+PhageTerm requires Python 2. A prepared environment and the PhageTerm script are available on CLIMB.
 
 ```bash
 conda activate /shared/team/conda/evelien.mmb-dtp/phageterm
-cd "$WSUSER"
-mkdir -p Results/T7/PhageTerm
 ```
 
-PhageTerm requires a single-contig reference. Extract the candidate T7 contig from the Shovill assembly:
+Set the path to the existing PhageTerm script:
 
 ```bash
-awk '
-  /^>/ {keep = ($1 == ">contig00001")}
-  keep {print}
-' Results/T7/Assembly/T7_shovill/contigs.fa \
-  > Results/T7/PhageTerm/T7_reference.fasta
+export PHAGETERM="/shared/team/users/arezoo/Tools/PhageTerm/phageterm-1.0.12/PhageTerm.py"
 ```
 
-**2. Prepare the original Illumina reads**
+Check that the script is accessible:
 
 ```bash
-gzip -dc "$INPUT/phage_T7_short_read_illumina/SRR831092_1.fastq.gz" \
-  > Results/T7/PhageTerm/T7_R1.fastq
-
-gzip -dc "$INPUT/phage_T7_short_read_illumina/SRR831092_2.fastq.gz" \
-  > Results/T7/PhageTerm/T7_R2.fastq
+python2 "$PHAGETERM" -h
 ```
 
-**3. Run PhageTerm**
+**4. Run PhageTerm**
+
+After preparing the single-contig reference and original Illumina reads:
 
 ```bash
 cd "$WSUSER/Results/T7/PhageTerm"
 
- python2 "$WSUSER/Tools/PhageTerm/phageterm-1.0.12/PhageTerm.py" \
+python2 "$PHAGETERM" \
   -f T7_R1.fastq \
   -p T7_R2.fastq \
   -r T7_reference.fasta \
