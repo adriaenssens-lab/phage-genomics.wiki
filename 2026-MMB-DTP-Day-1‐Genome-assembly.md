@@ -495,48 +495,80 @@ However, downsampling must be applied carefully:
 
 > **For this workshop:** We will not perform an additional short-read downsampling exercise. Our aim is to understand sequencing coverage and how it can influence genome assembly. Shovill already provides coverage-reduction functionality as part of its assembly w
 
-### 4.2 Trimming Illumina paired-end reads with FastP
 
-**What are we doing?** Remove adapters and low-quality bases from Illumina reads. **Why?** Errors and adapter contamination can complicate genome assembly. **What is fastp?** A read-quality and trimming tool that can process paired reads together and create HTML/JSON reports.
+### 4.2 Trimming Illumina paired-end reads with fastp
 
-```bash
-mkdir -p trimmed
+**What are we doing?** Removing adapter sequences and filtering low-quality reads.
 
-# This is a single command split across multiple lines! Copy/paste the full command!
+**Why?** Sequencing errors and adapter contamination can affect genome assembly.
 
-fastp --detect_adapter_for_pe --json trimmed/T4.fastp.json -w 4 -q 20 \
-  -i raw_reads/illumina/T7_R1.fastq.gz -I  raw_reads/illumina/T7_R2.fastq.gz \
-  -o  trimmed/T7_trimmed_R1.fastq.gz -O trimmed/T7_trimmed_R2.fastq.gz 
-```
-💡 <html><head></head><body><p><strong><span>What do the commands and options mean?</span></strong></p>
-Command / option | Explanation
--- | --
-time | Measures how long the analysis takes to run.
-fastp | Runs the program that checks sequencing-read quality, removes adapters and filters reads.
-\ | Indicates that the command continues on the next line, making longer commands easier to read.
---detect_adapter_for_pe | Automatically detects adapter sequences in paired-end reads.
---json | Saves the quality-control results in JSON format for further analysis.
---html | Creates an HTML report containing graphs and summaries of read quality before and after filtering.
--w 4 | Uses four CPU threads to process the reads.
--q 20 | Sets the Phred quality threshold to Q20 for quality-based trimming.
--i | Specifies the input file containing forward reads (R1).
--I | Specifies the input file containing reverse reads (R2).
--o | Specifies the output file for processed forward reads (R1).
--O | Specifies the output file for processed reverse reads (R2).
+**What is fastp?** [fastp](https://github.com/OpenGene/fastp) is a tool for processing sequencing reads and generating quality-control reports.
 
-<p><strong><span>Note:</span></strong><span> Command-line options are case-sensitive. In </span><code><span>fastp</span></code><span>, lowercase </span><code><span>-i</span></code><span> and </span><code><span>-o</span></code><span> refer to Read 1 (R1), while uppercase </span><code><span>-I</span></code><span> and </span><code><span>-O</span></code><span> refer to Read 2 (R2). Make sure you use the correct letters when running the command.</span></p></body></html>
-
-💡 Note that the json file must end with `.fastp.json` to be recognised by fastp
-
-**Inspect a concise report (avoid dumping huge files):**
+First, create a directory for the processed reads and reports:
 
 ```bash
-python -c 'import json; d=json.load(open("Results/T7/fastp/T7.fastp.json")); print("BEFORE:", d["summary"]["before_filtering"]); print("AFTER:", d["summary"]["after_filtering"])'
-gzip -t Results/T7/fastp/T7_trimmed_R*.fastq.gz
-seqfu stats -n --gc Results/T7/fastp/T7_trimmed_R*.fastq.gz
+cd "$WSUSER"
+mkdir -p Results/Workshop_2026/QC/fastp
 ```
 
-**classify reads with Kraken2**
+**Run fastp:**
+
+Copy and paste the entire command below:
+
+```bash
+time fastp \
+  --detect_adapter_for_pe \
+  --json Results/Workshop_2026/QC/fastp/T7.fastp.json \
+  --html Results/Workshop_2026/QC/fastp/T7.fastp.html \
+  -w 4 -q 20 \
+  -i /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/SRR831092_1.fastq.gz \
+  -I /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/SRR831092_2.fastq.gz \
+  -o Results/Workshop_2026/QC/fastp/T7_trimmed_R1.fastq.gz \
+  -O Results/Workshop_2026/QC/fastp/T7_trimmed_R2.fastq.gz
+```
+
+💡 **What do the commands and options mean?**
+
+| Command / option | Explanation |
+|---|---|
+| `time` | Measures how long the analysis takes. |
+| `fastp` | Runs the read-processing program. |
+| `\` | Continues the command on the next line. |
+| `--detect_adapter_for_pe` | Enables adapter detection for paired-end reads. |
+| `--json` | Saves a machine-readable QC report. |
+| `--html` | Creates a visual QC report with graphs. |
+| `-w 4` | Uses four CPU threads. |
+| `-q 20` | Sets the qualified-base quality threshold to Q20 for filtering. |
+| `-i` / `-I` | Input files for R1 / R2. |
+| `-o` / `-O` | Output files for processed R1 / R2. |
+
+> 🛑 **Important:** Options are case-sensitive! Lowercase `-i` and `-o` refer to R1, while uppercase `-I` and `-O` refer to R2. The `-q 20` option does not automatically trim every base below Q20.
+
+#### Check the results
+
+List the generated files:
+
+```bash
+ls -lh Results/Workshop_2026/QC/fastp/
+```
+
+Check that the compressed FASTQ files are readable:
+
+```bash
+gzip -t Results/Workshop_2026/QC/fastp/T7_trimmed_R*.fastq.gz
+```
+
+Compare the processed reads using SeqFu:
+
+```bash
+seqfu stats -n --gc \
+  Results/Workshop_2026/QC/fastp/T7_trimmed_R*.fastq.gz
+```
+
+Open `T7.fastp.html` using the JupyterLab file browser to examine the quality-control graphs. Alternatively, right-click the file, select **Download**, and open it in a web browser on your computer.
+
+> 🔍 **Check:** Compare the raw and processed reads. Did the number of reads or their average length change? Why might this happen?
+
 
 
 ### 4.3 Taxonomic classification using Kraken2
