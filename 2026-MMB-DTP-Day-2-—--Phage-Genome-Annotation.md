@@ -159,12 +159,6 @@ pharokka --version
 
 The tested installation reports `pharokka v1.10.1`. The environment includes PHANOTATE, MMseqs2, PyHMMER-related functionality, and Pharokka Plotter. Conda activation **does not** install new tools. If you are in a different terminal or `tmux` session, reactivate the environment when needed.
 
-### 1.5. Prepare output folders
-
-```bash
-mkdir -p Results/T7/Annotation
-ls Results/T7/
-```
 ---
 ---
 
@@ -382,7 +376,7 @@ We will annotate the **T7 genome assembled from Illumina short reads using Shovi
 
 Our input FASTA file is:
 
-`Results/T7/Assembly/T7_shovill/T7_phage_AP.fasta`
+`Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta`
 
 First, return to your workspace:
 
@@ -626,7 +620,7 @@ If an assembled sequence is found to be in the reverse-complement orientation re
 First, activate the environment containing SeqFu:
 
 ```bash
-conda activate /shared/team/conda/rlwesya.mmb-dtp/qc_env
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 ```
 
 For example:
@@ -1158,7 +1152,7 @@ In the tested workshop data the hybrid assembly contained **two sequences**:
 
 ### 🧠 14.2. Extract the T7-Like Contig (Tested Example)
 
-Run this Python snippet **only if** the T7-like sequence in your assembly is contig `1`. Otherwise, change the contig identifier after examining your own assembly.
+Run this Python snippet only if the T7-like sequence in your assembly is contig `1`. Otherwise, change the contig identifier after examining your own assembly.
 
 ```bash
 python - <<'PY'
@@ -1186,7 +1180,7 @@ PY
 With SeqFu available (for example in the shared `qc_env`), verify the extracted file:
 
 ```bash
-conda activate /shared/team/conda/rlwesya.mmb-dtp/qc_env
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 seqfu stats Results/T7/Assembly/T7_unicycler/T7_hybrid.fasta
 ```
 
