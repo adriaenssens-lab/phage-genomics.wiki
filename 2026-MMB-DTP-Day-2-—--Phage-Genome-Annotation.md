@@ -19,20 +19,46 @@ pwd
 ls
 ```
 
+
 ### 1.2. Explore the results hierarchy
 
+Before starting Day 2, let's explore the files and directories created during Day 1.
+
+First, return to your workspace and list the results:
+
 ```bash
+cd "$WSUSER"
+
 ls Results/T7/
+```
+
+We can use `find` to list the directories within our results folder:
+
+```bash
 find Results/T7/ -maxdepth 3 -type d
 ```
 
-The second command lists directories up to three levels below `Results/T7/`. If `tree` is available, you can obtain a more visual display:
+For a clearer view, we can use `tree`, which displays files and directories in a hierarchical structure.
+
+**Activate the existing Conda environment containing `tree`:**
+
+```bash
+conda activate /shared/team/users/arezoo/conda/alignment_env
+```
+
+Check that `tree` is available:
+
+```bash
+tree --version
+```
+
+Display the directory structure:
 
 ```bash
 tree -L 3 Results/T7/
 ```
 
-A completed Day 1 workspace may resemble:
+Your Day 1 workspace may resemble:
 
 ```text
 Results/T7/
@@ -40,36 +66,83 @@ Results/T7/
 │   ├── T7_shovill/
 │   ├── T7_flye/
 │   └── T7_unicycler/
+├── SeqFu/
 ├── fastp/
-├── Filtered_Reads/
-└── NanoPlot/
+├── Kraken2/
+├── MultiQC/
+├── NanoPlot/
+├── Filtlong/
+└── PhageTerm/
 ```
-💡 Reminder: 
 
-| Command/option | Meaning |
+💡 **What do the commands and options mean?**
+
+| Command / option | Explanation |
 |---|---|
-| `pwd` | Print working directory |
-| `ls -lh` | List files with human-readable sizes |
-| `find` | Search for files or directories |
-| `-maxdepth 3` | Limit traversal to three levels below the starting directory |
-| `-type d` | Match directories only |
-| `tree -L 3` | Draw a three-level hierarchy, if `tree` is installed |
+| `pwd` | Displays your current working directory |
+| `ls` | Lists files and directories |
+| `find` | Searches for files or directories |
+| `-maxdepth 3` | Limits the search to three directory levels |
+| `-type d` | Displays directories only |
+| `tree` | Displays files and directories as a hierarchy |
+| `-L 3` | Limits the tree display to three levels |
 
-### 1.3. Select the T7 genome
+> **Remember:** The contents of your `Results/T7/` directory depend on which Day 1 exercises you completed. Optional analysis folders may not be present.
+>
 
-For the main exercise we will use the **short-read (Illumina) Shovill assembly**, after identifying the T7 contig. Your Day 1 FASTA name may differ from the tested example.
+### 1.3. Select the T7 genome for annotation
+
+💡 During Day 1, we assembled the T7 Illumina reads using Shovill.
+
+Before annotating the genome, we need to select the T7 contig from the assembly, which may contain more than one sequence.
+
+First, examine the assembled contigs:
 
 ```bash
-ls -lh Results/T7/Assembly/T7_shovill/
+cd "$WSUSER"
+
+grep '^>' Results/T7/Assemblies/T7_shovill/contigs.fa
 ```
 
-Set a variable to the **file you generated**:
+In our tested assembly, `contig00001` is 39,905 bp long, close to the expected T7 genome size (~40 kb).
+
+Create the annotation directory and extract this candidate contig:
 
 ```bash
-export T7_GENOME="$WSUSER/Results/T7/Assembly/T7_shovill/T7_phage_AP.fasta"
+mkdir -p Results/T7/Annotation
+
+awk '
+  /^>/ {keep = ($1 == ">contig00001")}
+  keep {print}
+' Results/T7/Assembly/T7_shovill/contigs.fa \
+  > Results/T7/Annotation/T7_phage_AP.fasta
+```
+
+**What do the commands and options mean?**
+
+| Command / option | Explanation |
+|---|---|
+| `awk` | Processes the FASTA file line by line. |
+| `/^>/` | Identifies FASTA header lines beginning with `>`. |
+| `keep = ($1 == ">contig00001")` | Selects the contig named `contig00001`. |
+| `keep {print}` | Prints the selected contig's header and DNA sequence. |
+| `>` | Saves the extracted sequence to a new FASTA file. |
+
+This creates a separate FASTA file containing the **T7-associated contig**, without modifying the original Shovill assembly.
+
+
+:bulb: The selected contig should be confirmed as T7 using the reference-alignment exercise from Day 1, rather than genome length alone.
+
+Save the genome path as a variable for later commands:
+
+```bash
+export T7_GENOME="$WSUSER/Results/T7/Annotation/T7_phage_AP.fasta"
+
 ls -lh "$T7_GENOME"
 grep '^>' "$T7_GENOME"
 ```
+
+> **Remember:** `$T7_GENOME` stores the location of our selected T7 sequence. We will use it throughout Day 2 for annotation and comparison.
 
 ### 1.4. Activate the shared annotation environment
 
@@ -105,6 +178,9 @@ However, **not every ORF represents a genuine protein-coding gene**. Some ORFs o
 Before using an automated phage genome annotation pipeline, let's explore how potential ORFs are identified using [NCBI ORFfinder](https://www.ncbi.nlm.nih.gov/orffinder/).
 
 We will use the **first 10,000 base pairs (bp)** of the T7 genome assembled from Illumina short reads using Shovill during Day 1.
+
+> 💡 **Note:** The first 10,000 bp refer to the beginning of our assembled T7 sequence, which may not correspond to the biological start of the phage genome. This does not affect our aim of exploring ORFs, although genes crossing the selected region's boundaries may be incomplete.
+
 
 #### Step 1 — Prepare the input sequence
 
@@ -562,7 +638,7 @@ If the genome sequence is reverse-complemented, any existing annotations must al
 💡 **Key concept:** Genome orientation, sequence completeness and physical genome termini are related but distinct considerations. A genome may align in the reverse-complement orientation without being incorrectly assembled.
 
 ---
-## 5. Improving Functional Annotations with Phold — Advanced Optional
+## 5. 🧠 Improving Functional Annotations with Phold — Advanced Optional
 
 After predicting coding sequences (CDSs) and assigning potential protein functions using Pharokka, we can attempt to improve the annotations of proteins whose functions remain unknown.
 
@@ -574,7 +650,7 @@ This can be particularly useful for investigating **hypothetical proteins**, whi
 
 💡 **Note:** Phold can use GPU acceleration to speed up its analyses. In this workshop, we will use the CPU-based approach. Although our T7 test completed in approximately two minutes, larger analyses may take longer. You may wish to start this optional activity towards the end of the workshop.
 
-### 5.1. Introducing tmux: Keeping Analyses Running
+### 5.1. 🧠 Introducing tmux: Keeping Analyses Running
 
 Some bioinformatics analyses take considerable time to complete. If you close your terminal or lose your connection to CLIMB, a process running directly in that terminal may be interrupted.
 
@@ -618,7 +694,7 @@ cd /shared/team/users/your_username
 
 💡 **Remember:** Your normal JupyterLab Terminal and your tmux session can have different active Conda environments. Always check which environment is active before running an analysis.
 
-### 5.2. Running Phold on Our T7 Genome
+### 5.2. 🧠 Running Phold on Our T7 Genome
 
 Phold can use the annotated GenBank file generated by Pharokka as its input.
 
@@ -660,7 +736,7 @@ phold run \
 
 Using `--hyps` allows us to concentrate on proteins for which Pharokka did not assign a confident functional annotation.
 
-### 5.3. Detaching and Returning to Your tmux Session
+### 5.3. 🧠 Detaching and Returning to Your tmux Session
 
 While Phold is running, you can detach from tmux without terminating the analysis.
 
@@ -692,7 +768,7 @@ exit
 
 💡 **Important:** Detaching from tmux does not stop your analysis, but tmux cannot protect a job if the underlying CLIMB server or computational session itself is terminated.
 
-### 5.4. Exploring the Phold Results
+### 5.4. 🧠 Exploring the Phold Results
 
 Once Phold finishes, examine the output directory:
 
@@ -727,7 +803,7 @@ Phold provided additional candidate functional assignments for three previously 
 
 These assignments are computational predictions and should not be interpreted as experimentally confirmed protein functions.
 
-### 5.5. Optional: Visualising the Updated Annotations
+### 5.5. 🧠 Visualising the Updated Annotations
 
 Phold also provides a plotting function for visualising its annotation results.
 
@@ -1096,7 +1172,10 @@ Pharokka predicted **58 CDSs** on T7-like contig `1` and **8 CDSs** on phiX174-l
 
 ### 🧠 14.4. Generate a Reliable Three-Assembly Comparison Table
 
-The following Python script uses Pharokka's actual TSV files and **selects the correct contig for each assembly**, rather than accidentally mixing the first genome statistics row with the last contig's CDS counts. It saves a TSV summary suitable for opening in a spreadsheet.
+The following Python script uses Pharokka's actual TSV files and selects the correct contig for each assembly, rather than accidentally mixing the first genome statistics row with the last contig's CDS counts. It saves a TSV summary suitable for opening in a spreadsheet.
+
+> 💡  This exercise introduces a short Python script to automatically compare genome annotation results from three assembly methods. You do not need to understand every line of Python. Focus on how the script selects the correct T7 contigs, extracts annotation statistics and generates a comparison table.
+
 
 ```bash
 python - <<'PY'
