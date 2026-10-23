@@ -87,17 +87,20 @@ For this workshop, we will use bacteriophage sequencing datasets prepared by our
 
 Dr Teagan Brown (formerly from Evelien's lab) prepared DNA for sequencing from both [phage T4](https://en.wikipedia.org/wiki/Escherichia_virus_T4) and [phage T7](https://en.wikipedia.org/wiki/T7_phage). The raw sequencing data are [**available on Zenodo**](https://doi.org/10.5281/zenodo.5702366).
 
-
-
 ### 2.2 Option A — Use prepared workshop data **(recommended)**
 
-The sequencing datasets are already available in a shared directory on CLIMB. We will access the shared files using their paths, without copying them.
+The sequencing datasets are already available in a shared CLIMB directory. We will access the shared files using their paths, without copying them.
 
 All sequencing datasets and reference files required for this workshop are already available in the shared CLIMB directory:
 
 ```bash
-ls -lh /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/
+cd "$WSUSER"
+
+export INPUT="/shared/team/masterclass/viral_genomics/raw_reads/Input_2026"
+
+ls -lh "$INPUT"
 ```
+
 🛑 Important: These are shared input files. There is no need to download or copy them. Save your analysis outputs in your own workspace to avoid modifying the original datasets.
 
 💡  **What are FASTQ files and accession numbers?**
@@ -322,21 +325,22 @@ You can now continue with the quality-control exercises without installing the t
 Let's run SeqFu stats to get some info on the reads (note that you may need to modify the paths as appropriate for your own data organisation and file names...):
 
 SeqFu produces read statistics, while the --multiqc option saves a report that can be incorporated into MultiQC later.
-
-First, navigate to your workspace and create a directory for the quality-control results:
-
 ```bash
+
+# Return to your workspace
 cd "$WSUSER"
+
+# Create a directory for SeqFu results
 mkdir -p Results/T7/SeqFu
-```
-| `-p` | Creates a directory and any missing parent directories. Does not produce an error if the directory already exists. |
 
-Run SeqFu on the raw Illumina reads:
+# Examine read statistics
+seqfu stats -n --gc \
+  "$INPUT"/phage_T7_short_read_illumina/*.fastq.gz
 
-```bash
+# Save statistics in MultiQC-compatible format
 seqfu stats --multiqc Results/T7/SeqFu/stats_mqc.txt \
-  /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/*.fastq.gz
-```
+  "$INPUT"/phage_T7_short_read_illumina/*.fastq.gz
+``
 **What do the commands and options mean?**
 
 | **Command / Option** | **Explanation** |
@@ -492,7 +496,8 @@ Sometimes sequencing produces more reads than we need for genome assembly. Proce
 
 For example, we might reduce a dataset from 500× to approximately 100× coverage to make an analysis more computationally efficient.
 
-Tools such as [BBNorm](https://github.com/BioInfoTools/BBMap/blob/master/sh/bbnorm.sh) can perform coverage normalisation using **k-mers** (short DNA sequences of length *k*) to preferentially reduce reads from highly covered regions.
+Tools such as [BBNorm](https://github.com/BioInfoTools/BBMap/blob/master/sh/bbnorm.sh) can perform coverage normalisation using k-mers (short DNA sequences of length k) to preferentially reduce reads from highly covered regions.
+
 
 However, downsampling must be applied carefully:
 
@@ -513,24 +518,19 @@ However, downsampling must be applied carefully:
 First, create a directory for the processed reads and reports:
 
 ```bash
-cd "$WSUSER"
+
 mkdir -p Results/T7/fastp
-```
 
-**Run fastp:**
-
-Copy and paste the entire command below:
-
-```bash
 time fastp \
   --detect_adapter_for_pe \
   --json Results/T7/fastp/T7.fastp.json \
   --html Results/T7/fastp/T7.fastp.html \
   -w 4 -q 20 \
-  -i /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/SRR831092_1.fastq.gz \
-  -I /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/SRR831092_2.fastq.gz \
+  -i "$INPUT/phage_T7_short_read_illumina/SRR831092_1.fastq.gz" \
+  -I "$INPUT/phage_T7_short_read_illumina/SRR831092_2.fastq.gz" \
   -o Results/T7/fastp/T7_trimmed_R1.fastq.gz \
   -O Results/T7/fastp/T7_trimmed_R2.fastq.gz
+
 ```
 
 💡 **What do the commands and options mean?**
@@ -881,24 +881,29 @@ The reference is already available in the shared `Input_2026/References/` direct
 ls -lh "$INPUT/References/"
 ```
 
+
 #### Step 2 — Activate minimap2
 
-Use the workshop environment containing minimap2, if available, or create your own:
+Activate the existing Conda environment containing minimap2 on CLIMB. No installation is required.
 
 ```bash
-mamba create -n my_minimap2 -c conda-forge -c bioconda minimap2
-conda activate my_minimap2
+conda activate /shared/team/users/arezoo/conda/alignment_env
 ```
 
-Check the installation:
+Check that minimap2 is available:
 
 ```bash
 minimap2 --version
 ```
 
+**Expected version:** `2.31-r1302`
+
+
 #### Step 3 — Align our assembly to the reference
 
 Run minimap2 using the T7 reference genome and our Shovill contigs:
+
+
 
 ```bash
 minimap2 -x asm5 -c \
@@ -934,9 +939,6 @@ A split alignment may occur because of differences in sequence starting position
 
 
 ## 6. Long-read quality control
-
-Unlike Illumina short reads, Oxford Nanopore reads can vary considerably in length and quality. Since FastP was primarily developed for short-read sequencing, we will use **NanoPlot** and **Filtlong** to assess and prepare our long reads for genome assembly.
-
 
 Unlike Illumina short reads, Oxford Nanopore reads can vary considerably in length and quality. Since FastP was primarily developed for short-read sequencing, we will use **NanoPlot** and **Filtlong** to assess and prepare our long reads for genome assembly.
 
