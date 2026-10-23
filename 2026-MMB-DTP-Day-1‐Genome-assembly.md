@@ -101,11 +101,11 @@ For example, we can use the following T7 datasets:
 
 > **FASTQ vs FASTA:** FASTQ contains sequencing reads and their quality scores, whereas FASTA contains nucleotide or protein sequences without quality scores.
 
-### 2.3 Option A — Use prepared workshop data (recommended)
+**### 2.3 Option A — Use prepared workshop data (recommended)**
 
 The sequencing datasets are already available in a shared directory on CLIMB. Rather than copying the files, we can create a **symbolic link (shortcut)** to access them from our own workspace.
 
-First, navigate to your workspace:
+All sequencing datasets and reference files required for this workshop are already available on CLIMB in the following shared directory:
 
 ```bash
 cd "$WSUSER"
@@ -114,18 +114,9 @@ cd "$WSUSER"
 Create a symbolic link to the shared data:
 
 ```bash
-ln -s /shared/team/masterclass/viral_genomics/raw_reads/ raw_reads
+ls -lh /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/
 ```
-
-This creates a shortcut named `raw_reads` in your workspace without duplicating the sequencing files.
-
-Check the available datasets:
-
-```bash
-ls -lh "$WSUSER/raw_reads/"
-```
-
-> **Note:** You only need to create the symbolic link once. If `raw_reads` already exists, check its contents rather than creating it again.
+**🛑 Important: **These are shared input files. You do not need to download or copy them. However, keep your analysis outputs in your own workspace to avoid modifying the original datasets.
 
 ### 2.4 💡 Option B — Download reads from public databases (optional)
 
