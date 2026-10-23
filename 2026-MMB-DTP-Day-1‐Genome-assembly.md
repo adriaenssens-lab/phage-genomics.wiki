@@ -311,16 +311,45 @@ You can now continue with the quality-control exercises without installing the t
 
 ### 4.1 Examining raw reads using SeqFu
 
-**What is SeqFu?** A set of small programs for working with FASTA and FASTQ files. Its `stats` command tells us **how much sequencing data we have** and how long the reads are, before any filtering. Before quality filtering or genome assembly, we will use SeqFu to summarise our raw sequencing reads. This gives us an overview of the dataset and allows us to compare the reads before and after quality control.
+**What is SeqFu?** A set of small programs for working with FASTA and FASTQ files. Its `stats` command tells us how much sequencing data we have and how long the reads are, before any filtering. Before quality filtering or genome assembly, we will use SeqFu to summarise our raw sequencing reads. This gives us an overview of the dataset and allows us to compare the reads before and after quality control. Seqfu is developed by Andrea.
 
 Let's run SeqFu stats to get some info on the reads (note that you may need to modify the paths as appropriate for your own data organisation and file names...):
 
 SeqFu produces read statistics, while the --multiqc option saves a report that can be incorporated into MultiQC later.
 
+First, navigate to your workspace and create a directory for the quality-control results:
+
 ```bash
-seqfu stats --multiqc data/stats_mqc.txt raw_reads/*/*gz
+cd "$WSUSER"
+mkdir -p Results/Workshop_2026/QC
 ```
-(note that if `data` doesn't exist, you may need to make it with mkdir!)
+| `-p` | Creates a directory and any missing parent directories. Does not produce an error if the directory already exists. |
+
+Run SeqFu on the raw Illumina reads:
+
+```bash
+seqfu stats --multiqc Results/Workshop_2026/QC/stats_mqc.txt \
+  /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/*.fastq.gz
+```
+**What do the commands and options mean?**
+
+| **Command / Option** | **Explanation** |
+|---|---|
+| `seqfu stats` | Calculates basic statistics for sequencing reads, including read counts, lengths and GC content. |
+| `--multiqc` | Generates a report compatible with MultiQC. |
+| `Results/Workshop_2026/QC/stats_mqc.txt` | Specifies the output report file. |
+| `*.fastq.gz` | Selects all compressed FASTQ files in the specified directory. |
+| `\` | Indicates that the command continues on the next line. |
+
+**Check the output:**
+
+```bash
+cat Results/Workshop_2026/QC/stats_mqc.txt
+```
+
+💡 **Why is this important?**
+
+Examining raw sequencing reads helps us understand the amount and characteristics of the sequencing data before quality trimming and genome assembly.
 
 **Tip**: You can explore the available SeqFu commands and examples in the [official SeqFu documentation](https://telatin.github.io/seqfu2/).
 
@@ -385,63 +414,73 @@ In practice, some positions may be covered more than 60 times, others less, and 
 
 > **Remember:** Estimated coverage assumes that all the reads originate from our target genome. If the sample contains contaminating DNA, the actual coverage of the target genome will be lower.
 
+
 #### How can we find the number of reads?
 
-We can use [SeqFu](https://github.com/telatin/seqfu2), which we introduced earlier, to examine the number and length of reads in our FASTQ files:
+We can use [SeqFu](https://github.com/telatin/seqfu2), introduced earlier, to examine the number and length of reads in our FASTQ files.
+
+Run the following command:
 
 ```bash
-seqfu stats -n --gc raw_reads/illumina/T7_R*.fastq.gz
-```
-
-Alternatively, we can count the reads directly from our compressed FASTQ files using the command line.
-
-**Count the number of lines in R1 and R2:**
-
-```bash
-# Forward reads (R1)
-zcat raw_reads/illumina/T7_R1.fastq.gz | grep "@" | wc -l
-
-# Reverse reads (R2)
-zcat raw_reads/illumina/T7_R2.fastq.gz | grep "@" | wc -l
+seqfu stats -n --gc \
+  /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/*.fastq.gz
 ```
 
 **What do the commands and options mean?**
 
 | Command or option | Explanation |
 |---|---|
-| `zcat` | Reads compressed `.gz` files without extracting them |
-| `\|` | Passes the output of one command to the next |
-| `grep "@"` | searches for lines containing the @ character |
-| `wc` | Word count: a command for counting lines, words and characters |
-| `-l` | Tells `wc` to count lines only |
+| `seqfu stats` | Calculates statistics for sequencing reads. |
+| `-n` | Displays the results in a formatted table. |
+| `--gc` | Includes GC content in the results. |
+| `*.fastq.gz` | Selects all compressed FASTQ files in the specified directory. |
+| `\` | Indicates that the command continues on the next line. |
 
 **How do we interpret the results?**
 
-Each FASTQ read consists of **four lines**: a read identifier beginning with `@`, the DNA sequence, a `+` separator and the quality scores.
+The table below shows the results obtained from our T7 Illumina dataset:
 
-Therefore:
+| Measurement | R1 | R2 |
+|---|---:|---:|
+| Number of reads (`#Seq`) | 1,134,150 | 1,134,150 |
+| Total bases (`Total bp`) | 283,537,500 | 283,537,500 |
+| Average read length (`Avg`) | 250 bp | 250 bp |
+| Minimum length (`Min`) | 250 bp | 250 bp |
+| Maximum length (`Max`) | 250 bp | 250 bp |
+| GC content | 0.46 | 0.46 |
 
-**Number of reads = Total number of lines / 4**
+The GC value of `0.46` corresponds to approximately **46% GC content**.
 
-> **Check:** Do R1 and R2 contain the same number of reads? They should match when the files contain properly paired reads. Why is this important before genome assembly?
+Our dataset contains **1,134,150 read pairs**, with each pair consisting of two 250 bp reads.
+
+💡 **Remember:** Each FASTQ read consists of four lines: a read identifier beginning with `@`, a DNA sequence, a `+` separator and quality scores. SeqFu automatically counts the reads for us.
+
+> 🔍 **Check:** Do R1 and R2 contain the same number of reads? Why is this important before genome assembly?
+
 
 #### 💡 Practice — Calculate sequencing coverage for T7
 
+Now that we know how many reads are in our FASTQ files, let's estimate the sequencing coverage of the T7 genome.
 
 The T7 phage genome is approximately **40,000 bp (40 kb)**.
 
-Imagine we generated **20,000 read pairs**, each containing two reads of 150 bp.
+**Your task:**
 
-** Optional: 💡 Further reading — Measuring coverage from aligned reads**
+Using the results from `seqfu stats`, calculate the estimated sequencing coverage of our T7 Illumina dataset.
 
-So far, we have estimated coverage using the number and length of sequencing reads. However, this assumes that all reads originate from our target genome and does not tell us how evenly reads cover individual genome positions.
-
-💡Tools such as **[BamToCov]**(https://telatin.github.io/bamtocov/) can measure nucleotide-level coverage, helping us identify regions with high, low or zero coverage.
-
-💡You can also explore [BamToCounts](https://telatin.github.io/bamtocov/commands/bamtocounts/), which counts reads overlapping selected genomic regions.
+> **Remember:** This is a theoretical estimate based on raw sequencing reads. It assumes that all reads originate from T7 and does not account for contamination, trimming or uneven sequencing coverage.
 
 
-Tip 💡 Additional concept — What is downsampling?
+#### 💡 Optional — Measuring coverage from aligned reads
+
+So far, we have estimated coverage using read counts and lengths. However, this does not tell us how evenly reads cover different positions in the genome.
+
+After aligning reads to a reference genome, tools developed by Andrea, such as [BamToCov](https://telatin.github.io/bamtocov/) can measure coverage across genomic positions, helping identify regions with high, low or zero coverage.You can also explore [BamToCounts](https://telatin.github.io/bamtocov/commands/bamtocounts/), which counts reads overlapping selected genomic regions.
+
+**Note:** These tools require aligned sequencing reads, typically stored in BAM files, rather than raw FASTQ files.
+
+
+**Tip 💡 Additional concept — What is downsampling?**
 
 Sometimes sequencing produces more reads than we need for genome assembly. Processing excessive coverage can increase computational requirements without necessarily improving the results.
 
