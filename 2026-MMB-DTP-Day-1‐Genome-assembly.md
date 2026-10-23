@@ -569,7 +569,8 @@ Open `T7.fastp.html` using the JupyterLab file browser to examine the quality-co
 
 > 🔍 **Check:** Compare the raw and processed reads. Did the number of reads or their average length change? Why might this happen?
 
-
+----------
+----------
 
 ### 4.3 Taxonomic classification using Kraken2
 
@@ -583,46 +584,60 @@ First, create a directory to store the results:
 mkdir -p Results/T7/Kraken2
 ```
 
-**Classify the Illumina paired-end reads:**
+**Classify the processed Illumina paired-end reads:**
 
 ```bash
-kraken2 --db /shared/public/db/kraken2/standard_8gb/2024-01-12 \
-  --threads 4 --paired \
-  --report Results/T7/Kraken2/T7_Illumina.report \
-  --output Results/T7/Kraken2/T7_Illumina.output \
-  Results/T7/fastp/T7_trimmed_R1.fastq.gz \
-  Results/T7/fastp/T7_trimmed_R2.fastq.gz
+time kraken2 \
+  --db /shared/public/db/kraken2/standard_8gb/2024-01-12 \
+  --threads 4 \
+  --paired --gzip-compressed \
+  --report Results/Workshop_2026/Kraken2/T7_Illumina.report \
+  --output Results/Workshop_2026/Kraken2/T7_Illumina.output \
+  Results/Workshop_2026/QC/fastp/T7_trimmed_R1.fastq.gz \
+  Results/Workshop_2026/QC/fastp/T7_trimmed_R2.fastq.gz
 ```
 
-**What do the commands and options mean?**
+💡 **What do the commands and options mean?**
 
 | Command or option | Explanation |
 |---|---|
-| `kraken2` | Runs the taxonomic classification program |
-| `--db` | Specifies the location of the Kraken2 reference database |
-| `--threads 4` | Uses four CPU threads |
-| `--paired` | Indicates paired-end sequencing reads |
-| `--report` | Saves a summary of the taxonomic classifications |
-| `--output` | Saves the classification results for individual reads |
-| `.fastq.gz` | The compressed sequencing files used as input |
+| `time` | Measures how long the analysis takes. |
+| `kraken2` | Runs the taxonomic classification program. |
+| `--db` | Specifies the reference database directory. |
+| `--threads 4` | Uses four CPU threads. |
+| `--paired` | Processes paired-end reads together. |
+| `--gzip-compressed` | Indicates that the FASTQ inputs are gzip-compressed. |
+| `--report` | Saves a summary of taxonomic assignments. |
+| `--output` | Saves classification details for individual read pairs. |
 
 **Examine the Kraken2 report:**
 
 ```bash
-cat Results/T7/Kraken2/T7_Illumina.report
+head -n 20 Results/T7/Kraken2/T7_Illumina.report
 ```
 
 The report summarises how many reads were assigned to each taxonomic group.
 
-**How to interpret the results**
+**How do we interpret the results?**
 
-- **Classified reads:** Reads assigned to a taxonomic group represented in the database.
-- **Unclassified reads:** Reads for which Kraken2 could not identify a sufficiently supported taxonomic match.
-- **Taxonomic assignments:** The organisms or groups that Kraken2 predicts are represented in the sample.
+- **Classified:** Reads assigned to a taxonomic group represented in the database.
+- **Unclassified:** Reads without a sufficiently supported taxonomic assignment.
+- **Taxonomic ranks:** Assignments are organised hierarchically, from broad groups to more specific taxa.
 
-> **Important:** Kraken2 results depend on the reference database. Phage genomes may be missing or poorly represented, so unclassified reads do not necessarily indicate poor sequencing quality. Taxonomic assignments are computational predictions, not experimental confirmation of identity.
+For example, our T7 dataset produced the following results:
 
-**Do not `cat` the `.output` file:** it can contain very long k-mer information. The `.report` is the right file to read first.
+| Classification | Percentage |
+|---|---:|
+| Classified | 97.79% |
+| Unclassified | 2.21% |
+| Assigned to Viruses | 84.73% |
+| Assigned to *Escherichia phage T7* | 55.62% |
+
+> 🛑 **Important:** Taxonomic classification depends on the reference database. Some phage sequences may be absent or poorly represented. Unclassified reads do not necessarily indicate poor sequencing quality, and assignments are computational predictions rather than experimental confirmation.
+
+> 🔍 **Check:** Why might some reads be classified as *Escherichia phage T7*, while others are assigned only to broader viral groups?
+
+**Note:** Avoid using `cat` on the `.output` file, as it can be very large. Start with the `.report` file instead.
 
 
 ### 4.4 Summarising quality-control results using MultiQC
