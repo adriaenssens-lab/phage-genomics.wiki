@@ -92,15 +92,15 @@ All sequencing datasets and reference files required for this workshop are alrea
 ```bash
 ls -lh /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/
 ```
-🛑 Important: These are shared input files. You do not need to download or copy them. However, keep your analysis outputs in your own workspace to avoid modifying the original datasets.
+🛑 Important: These are shared input files. There is no need to download or copy them. Save your analysis outputs in your own workspace to avoid modifying the original datasets.
 
 💡  **What are FASTQ files and accession numbers?**
 
 A **FASTQ** file contains sequencing reads (DNA sequences), their identifiers and quality scores. Files ending in `.fastq.gz` are compressed FASTQ files.
 
-Illumina **paired-end** sequencing reads a DNA fragment from both ends, typically producing two files (**R1** and **R2**). Oxford Nanopore sequencing can produce much longer reads, which are useful for genome assembly.
+Illumina paired-end sequencing reads a DNA fragment from both ends, typically producing two files (R1 and R2). Oxford Nanopore sequencing can produce much longer reads, which are useful for genome assembly.
 
-Public sequencing datasets are identified by unique **accession numbers**, allowing researchers to locate and retrieve them.
+Public sequencing datasets are identified by unique accession numbers, allowing researchers to locate and retrieve them.
 
 ⏹️ **Note**: There is no need to download or copy these files. 
 
