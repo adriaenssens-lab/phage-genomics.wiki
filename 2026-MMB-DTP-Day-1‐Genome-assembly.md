@@ -462,7 +462,7 @@ Our dataset contains **1,134,150 read pairs**, with each pair consisting of two 
 
 Now that we know how many reads are in our FASTQ files, let's estimate the sequencing coverage of the T7 genome.
 
-The T7 phage genome is approximately **40,000 bp (40 kb)**.
+The T7 phage genome is approximately 40,000 bp (40 kb).
 
 **Your task:**
 
@@ -482,9 +482,7 @@ After aligning reads to a reference genome, tools developed by Andrea, such as [
 
 **Tip 💡 Additional concept — What is downsampling?**
 
-Sometimes sequencing produces more reads than we need for genome assembly. Processing excessive coverage can increase computational requirements without necessarily improving the results.
-
-**Downsampling (or subsampling)** reduces the amount of sequencing data by selecting a subset of reads.
+Sometimes sequencing produces more reads than we need for genome assembly. Processing excessive coverage can increase computational requirements without necessarily improving the results. Downsampling (or subsampling) reduces the amount of sequencing data by selecting a subset of reads.
 
 For example, we might reduce a dataset from 500× to approximately 100× coverage to make an analysis more computationally efficient.
 
@@ -495,23 +493,7 @@ However, downsampling must be applied carefully:
 - **Purified phage samples:** Very high coverage may make downsampling useful.
 - **Environmental or virome samples:** Reads originate from many different genomes, often with uneven abundance. Downsampling may remove important low-abundance sequences and is generally not appropriate without a specific reason.
 
-> **For this workshop:** We will not perform an additional short-read downsampling exercise. Our aim is to understand sequencing coverage and how it can influence genome assembly. Shovill already provides coverage-reduction functionality as part of its assembly workflow.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+> **For this workshop:** We will not perform an additional short-read downsampling exercise. Our aim is to understand sequencing coverage and how it can influence genome assembly. Shovill already provides coverage-reduction functionality as part of its assembly w
 
 ### 4.2 Trimming Illumina paired-end reads with FastP
 
