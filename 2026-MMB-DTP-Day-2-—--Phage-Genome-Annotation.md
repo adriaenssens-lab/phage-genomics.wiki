@@ -101,7 +101,7 @@ First, examine the assembled contigs:
 ```bash
 cd "$WSUSER"
 
-grep '^>' Results/T7/Assemblies/T7_shovill/contigs.fa
+grep '^>' Results/T7/Assembly/T7_shovill/contigs.fa
 ```
 
 In our tested assembly, `contig00001` is 39,905 bp long, close to the expected T7 genome size (~40 kb).
