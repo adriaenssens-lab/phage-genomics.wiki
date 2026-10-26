@@ -1963,7 +1963,207 @@ The `rotate` command moves the selected nucleotide to the beginning of the seque
 
 :bulb: Keep the original assembled sequence unchanged for comparison.
 
+--------
+--------
 
+
+# Bioinformatics Tools and Conda Environments — October 2026
+
+The following bioinformatics tools are available in the shared CLIMB Conda environments for the phage genomics workshop.
+
+Each table provides the **tool name, installed version, and Conda environment path**.
+
+## 1. Quality Control (QC)
+
+**Environment:** `qc_env`
+
+**Path:** `/shared/team/conda/evelien.mmb-dtp/qc_env`
+
+| Tool | Version |
+|---|---|
+| SeqFu | 1.22.3 |
+| fastp | 1.0.1 |
+| Kraken2 | 2.1.6 |
+| MultiQC | 1.32 |
+| NanoPlot | 1.46.1 |
+| Filtlong | 0.3.1 |
+| BLAST | 2.17.0 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
+```
+
+## 2. Short-Read Genome Assembly
+
+**Environment:** `shovill`
+
+**Path:** `/shared/team/conda/evelien.mmb-dtp/shovill`
+
+| Tool | Version |
+|---|---|
+| Shovill | 1.1.0 |
+| SPAdes | 4.0.0 |
+| MEGAHIT | 1.2.9 |
+| BWA | 0.7.18 |
+| SAMtools | 1.21 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/conda/evelien.mmb-dtp/shovill
+```
+
+## 3. Hybrid Genome Assembly
+
+**Environment:** `unicycler`
+
+**Path:** `/shared/team/conda/evelien.mmb-dtp/unicycler`
+
+| Tool | Version |
+|---|---|
+| Unicycler | 0.5.1 |
+| SPAdes | 4.0.0 |
+| BLAST | 2.5.0 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/conda/evelien.mmb-dtp/unicycler
+```
+
+## 4. Long-Read Genome Assembly
+
+**Environment:** `flye`
+
+**Path:** `/shared/team/conda/evelien.mmb-dtp/flye`
+
+| Tool | Version |
+|---|---|
+| Flye | 2.9.5 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/conda/evelien.mmb-dtp/flye
+```
+
+## 5. Metagenomic Assembly
+
+**Environment:** `megahit`
+
+**Path:** `/shared/team/conda/evelien.mmb-dtp/megahit`
+
+| Tool | Version |
+|---|---|
+| MEGAHIT | 1.0.3 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/conda/evelien.mmb-dtp/megahit
+```
+
+## 6. Viral Genome Quality Assessment
+
+**Environment:** `checkv`
+
+**Path:** `/shared/team/conda/evelien.mmb-dtp/checkv`
+
+| Tool | Version |
+|---|---|
+| CheckV | 1.0.3 |
+| BLAST | 2.16.0 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/conda/evelien.mmb-dtp/checkv
+```
+
+## 7. Automated Genome Assembly
+
+**Environment:** `hybracterENV`
+
+**Path:** `/shared/team/conda/evelien.mmb-dtp/hybracterENV`
+
+| Tool | Version |
+|---|---|
+| Hybracter | 0.11.2 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/conda/evelien.mmb-dtp/hybracterENV
+```
+
+## 8. Sequence Alignment and File Organisation
+
+**Environment:** `alignment_env`
+
+**Path:** `/shared/team/users/arezoo/conda/alignment_env`
+
+| Tool | Version |
+|---|---|
+| minimap2 | 2.31 |
+| tree | 2.3.2 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/users/arezoo/conda/alignment_env
+```
+
+## 9. Phage Genome Orientation and Termini Analysis
+
+### DNAapler
+
+**Environment:** `annotation_tools`
+
+**Path:** `/shared/team/conda/rlwesya.mmb-dtp/annotation_tools`
+
+| Tool | Version |
+|---|---|
+| DNAapler | 1.4.0 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
+```
+
+### PhageTerm
+
+**Environment:** `phageterm`
+
+**Path:** `/shared/team/conda/evelien.mmb-dtp/phageterm`
+
+| Tool | Version |
+|---|---|
+| PhageTerm | 1.0.11 |
+
+**Activate the environment:**
+
+```bash
+conda activate /shared/team/conda/evelien.mmb-dtp/phageterm
+```
+
+**Additional PhageTerm script:**
+
+A separate PhageTerm 1.0.12 script is located at:
+
+```text
+/shared/team/users/arezoo/Tools/PhageTerm/phageterm-1.0.12/PhageTerm.py
+```
+
+---
+
+## Important Notes
+
+- **Activate the appropriate Conda environment** before running a bioinformatics tool.
+- Different environments may contain different versions of the same tool (e.g., SPAdes, MEGAHIT and BLAST).
+- Shared Conda environments are provided for the workshop. or **October 2026**.
 
 
 ---
