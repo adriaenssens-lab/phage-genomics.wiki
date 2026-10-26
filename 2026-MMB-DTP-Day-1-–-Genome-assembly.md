@@ -491,7 +491,7 @@ FastQC highlights potential quality issues using **pass (green), warning (orange
 
 **Note:** FastQC does not trim, filter, or modify sequencing reads. It only assesses their quality.
 
-### Installing FastQC
+### Installing FastQC- **Sorry seems not a good day for insatlling tools as I also keep getting errors!**
 
 **Option 1: Install using Mamba (recommended for CLIMB)**
 
