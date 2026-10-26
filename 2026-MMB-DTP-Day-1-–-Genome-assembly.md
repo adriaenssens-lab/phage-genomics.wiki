@@ -297,7 +297,7 @@ We will use **Mamba** to create a Conda environment containing the quality-contr
 ```bash
 mamba create -n qc_env seqfu multiqc kraken2 fastp filtlong nanoplot
 
-OR
+#OR
 
 mamba create -n qc_env -c conda-forge -c bioconda \
   seqfu multiqc kraken2 fastp filtlong nanoplot
