@@ -1169,7 +1169,7 @@ In the tested workshop data the hybrid assembly contained **two sequences**:
 
 **Important:** A close Mash match supports identification but does not establish genome completeness or physical topology. Unicycler labelled both as circular; do not accept that as proof that linear T7 has a circular chromosome. The additional phiX174-like sequence must **not** be included in T7-only comparisons. Its origin in the sequencing data is not established by these results.
 
-### 🧠 14.2. Extract the T7-Like Contig (Tested Example)
+### 🧠 14.2. Extract the T7-Like Contig 
 
 Run this Python snippet only if the T7-like sequence in your assembly is contig `1`. Otherwise, change the contig identifier after examining your own assembly.
 
