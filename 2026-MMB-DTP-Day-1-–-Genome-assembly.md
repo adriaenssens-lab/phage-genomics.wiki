@@ -359,32 +359,6 @@ Check again:
 ```bash
 pgrep -a -u "$(whoami)" -x mamba
 ```
-
-If no output appears, the Mamba processes have stopped.
-
-#### Issue 2 — The shared package directory remains locked
-
-If the installation repeatedly fails because of a lock on `/shared/team/conda/pkgs`, you can use your personal workspace for the package cache and environment.
-
-**Step 1 — Create personal directories**
-
-```bash
-mkdir -p /shared/team/users/$USER/conda_pkgs
-mkdir -p /shared/team/users/$USER/conda_envs
-```
-
-**Step 2 — Create the QC environment**
-
-```bash
-CONDA_PKGS_DIRS=/shared/team/users/$USER/conda_pkgs \
-mamba create \
-  -p /shared/team/users/$USER/conda_envs/qc_env \
-  -c conda-forge -c bioconda \
-  seqfu multiqc kraken2 fastp fastqc filtlong nanoplot
-```
-
-This creates a separate environment and uses a personal package cache, avoiding the shared package directory.
-
 **Step 3 — Activate the environment**
 
 ```bash
