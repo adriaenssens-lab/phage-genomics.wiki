@@ -1169,8 +1169,9 @@ mkdir -p Results/T7/NanoPlot
 Run NanoPlot on our T7 Nanopore reads:
 
 ```bash
+
 NanoPlot -t 4 \
-  --fastq "$INPUT/phage_T7_long_read_nanopore/SRR27064712_1.fastq.gz" \
+  --fastq Input/phage_T7_long_read_nanopore/SRR27064712_1.fastq.gz \
   --prefix T7 \
   -o Results/T7/NanoPlot
 ```
@@ -1213,8 +1214,13 @@ Run Filtlong:
 
 ```bash
 filtlong --target_bases 4000000 \
-  "$INPUT/phage_T7_long_read_nanopore/SRR27064712_1.fastq.gz" \
+  Input/phage_T7_long_read_nanopore/SRR27064712_1.fastq.gz \
   | gzip > Results/T7/Filtlong/T7_ONT_filtered.fastq.gz
+```
+ Check the output
+```bash
+ls -lh Results/T7/Filtlong/
+
 ```
 
 | Command or option | Explanation |
