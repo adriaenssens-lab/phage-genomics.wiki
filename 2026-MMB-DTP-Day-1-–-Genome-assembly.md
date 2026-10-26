@@ -2184,5 +2184,7 @@ A separate PhageTerm 1.0.12 script is located at:
 - Different environments may contain different versions of the same tool (e.g., SPAdes, MEGAHIT and BLAST).
 - Shared Conda environments are provided for the workshop. or **October 2026**.
 
+Copying T7_flye outputs:
 
+cp -r shared-team/users/arezoo/Results/T7/Assembly/T7_flye
 ---
