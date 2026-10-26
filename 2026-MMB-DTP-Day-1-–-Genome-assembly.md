@@ -1918,6 +1918,7 @@ After preparing the single-contig reference and original Illumina reads:
 
 ```bash
 cd "$WSUSER/Results/T7/PhageTerm"
+# Find your path!
 
 python2 "$PHAGETERM" \
   -f T7_R1.fastq \
