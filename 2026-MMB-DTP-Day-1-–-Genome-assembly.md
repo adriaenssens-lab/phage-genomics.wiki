@@ -1330,7 +1330,7 @@ mkdir -p Results/T7/Assemblies
 Run Flye on the filtered Nanopore reads:
 
 ```bash
-flye \
+time flye \
   --nano-raw Results/T7/Filtlong/T7_ONT_filtered.fastq.gz \
   --genome-size 40k \
   --threads 4 \
