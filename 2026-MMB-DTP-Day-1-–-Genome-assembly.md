@@ -368,19 +368,6 @@ Check again:
 ```bash
 pgrep -a -u "$(whoami)" -x mamba
 ```
-**Step 3 — Activate the environment**
-
-```bash
-conda activate /shared/team/users/$USER/conda_envs/qc_env
-```
-
-**Step 4 — Verify the installation**
-
-```bash
-fastqc --version
-fastp --version
-multiqc --version
-```
 
 #### Issue 3 — Environment does not exist
 
