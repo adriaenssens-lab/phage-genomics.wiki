@@ -1214,7 +1214,7 @@ Run Filtlong:
 
 ```bash
 filtlong --target_bases 4000000 \
-  Input/phage_T7_long_read_nanopore/SRR27064712_1.fastq.gz \
+  INPUT/phage_T7_long_read_nanopore/SRR27064712_1.fastq.gz \
   | gzip > Results/T7/Filtlong/T7_ONT_filtered.fastq.gz
 ```
  Check the output
