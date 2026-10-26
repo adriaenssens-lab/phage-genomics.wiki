@@ -679,6 +679,10 @@ time kraken2 \
 
 ```bash
 head -n 20 Results/T7/Kraken2/Illumina/T7_Illumina.report
+
+#OR
+
+less Results/T7/Kraken2/Illumina/T7_Illumina.report
 ```
 
 The report summarises how many reads were assigned to each taxonomic group.
