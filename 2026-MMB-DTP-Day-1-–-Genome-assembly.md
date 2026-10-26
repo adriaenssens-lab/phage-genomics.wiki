@@ -773,6 +773,12 @@ mamba create -n shovill -c bioconda shovill
 
 conda activate shovill
 
+
+#Alternative: 
+
+🛑  conda activate  /shared/team/conda/evelien.mmb-dtp/shovill
+
+
 #Run Shovill
 
 shovill \
