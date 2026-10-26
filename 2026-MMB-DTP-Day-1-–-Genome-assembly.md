@@ -367,132 +367,6 @@ Examining raw sequencing reads helps us understand the amount and characteristic
 **Tip**: You can explore the available SeqFu commands and examples in the [official SeqFu documentation](https://telatin.github.io/seqfu2/).
 
 
-
-### 💡 Understanding sequencing coverage
-
-**What is sequencing coverage, and why is it important?**
-
-Sequencing coverage (or **depth of coverage**) describes how many times a particular position in a genome is represented by sequencing reads.
-
-For example:
-
-- **1× coverage** — A genome position is covered by one read.
-- **10× coverage** — A genome position is covered by ten reads.
-- **100× coverage** — A genome position is covered by one hundred reads.
-
-However, coverage is not always uniform across the genome. Some regions may have higher coverage, while others may have lower coverage or no reads at all.
-
-**Average coverage** describes the average sequencing depth across the entire genome.
-
-Higher coverage generally provides more information for genome assembly and can help distinguish genuine sequences from sequencing errors. However, excessive coverage does not necessarily improve assembly quality.
-
-**How do we calculate average sequencing coverage?**
-
-<img src="https://github.com/user-attachments/assets/aefa3041-d287-4d54-8e4c-6c63dc102a5a"
-     alt="Illustration of sequencing read depth, showing 6× and 1× coverage"
-     width="900">
-
-We can estimate coverage using the following formula:
-
-**Coverage (×) = (Number of reads × Average read length) / Expected genome size**
-
-For **paired-end Illumina sequencing**, we must include the bases from both forward (R1) and reverse (R2) reads.
-
-If both reads have the same average length:
-
-**Coverage (×) = (Number of read pairs × 2 × Average read length) / Expected genome size**
-
-#### Example — Calculating coverage for a 100 kb genome
-
-Imagine we have the following sequencing data:
-
-| Parameter | Value |
-|---|---|
-| Expected genome size | 100,000 bp (100 kb) |
-| Number of read pairs | 20,000 |
-| Average read length | 150 bp per read |
-| Sequencing type | Illumina paired-end |
-
-**Step 1 — Calculate the total number of sequenced bases**
-
-`20,000 × 2 × 150 = 6,000,000 bases`
-
-**Step 2 — Calculate the estimated coverage**
-
-`6,000,000 / 100,000 = 60×`
-
-Therefore, our estimated coverage is **60×**. This means we have generated enough sequencing data to represent each position in the genome approximately 60 times **on average**.
-
-In practice, some positions may be covered more than 60 times, others less, and some may not be covered at all.
-
-> **Remember:** Estimated coverage assumes that all the reads originate from our target genome. If the sample contains contaminating DNA, the actual coverage of the target genome will be lower.
-
-
-#### How can we find the number of reads?
-
-We can use [SeqFu](https://github.com/telatin/seqfu2), introduced earlier, to examine the number and length of reads in our FASTQ files.
-
-Run the following command:
-
-```bash
-seqfu stats -n --gc \
-  /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/*.fastq.gz
-```
-
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
-|---|---|
-| `seqfu stats` | Calculates statistics for sequencing reads. |
-| `-n` | Displays the results in a formatted table. |
-| `--gc` | Includes GC content in the results. |
-| `*.fastq.gz` | Selects all compressed FASTQ files in the specified directory. |
-| `\` | Indicates that the command continues on the next line. |
-
-**How do we interpret the results?**
-
-The table below shows the results obtained from our T7 Illumina dataset:
-
-| Measurement | R1 | R2 |
-|---|---:|---:|
-| Number of reads (`#Seq`) | 1,134,150 | 1,134,150 |
-| Total bases (`Total bp`) | 283,537,500 | 283,537,500 |
-| Average read length (`Avg`) | 250 bp | 250 bp |
-| Minimum length (`Min`) | 250 bp | 250 bp |
-| Maximum length (`Max`) | 250 bp | 250 bp |
-| GC content | 0.46 | 0.46 |
-
-The GC value of `0.46` corresponds to approximately **46% GC content**.
-
-Our dataset contains **1,134,150 read pairs**, with each pair consisting of two 250 bp reads.
-
-💡 **Remember:** Each FASTQ read consists of four lines: a read identifier beginning with `@`, a DNA sequence, a `+` separator and quality scores. SeqFu automatically counts the reads for us.
-
-> 🔍 **Check:** Do R1 and R2 contain the same number of reads? Why is this important before genome assembly?
-
-
-#### 💡 Practice — Calculate sequencing coverage for T7
-
-Now that we know how many reads are in our FASTQ files, let's estimate the sequencing coverage of the T7 genome.
-
-The T7 phage genome is approximately 40,000 bp (40 kb).
-
-**Your task:**
-
-Using the results from `seqfu stats`, calculate the estimated sequencing coverage of our T7 Illumina dataset.
-
-> **Remember:** This is a theoretical estimate based on raw sequencing reads. It assumes that all reads originate from T7 and does not account for contamination, trimming or uneven sequencing coverage.
-
-
-#### 💡 Optional — Measuring coverage from aligned reads
-
-So far, we have estimated coverage using read counts and lengths. However, this does not tell us how evenly reads cover different positions in the genome.
-
-After aligning reads to a reference genome, tools developed by Dr Andrea Telatin, such as [BamToCov](https://telatin.github.io/bamtocov/), can measure coverage across genomic positions, helping identify regions with high, low or zero coverage. You can also explore [BamToCounts](https://telatin.github.io/bamtocov/commands/bamtocounts/), which counts reads overlapping selected genomic regions.
-
-**Note:** These tools require aligned sequencing reads, typically stored in BAM files, rather than raw FASTQ files.
-
-
 **Tip 💡 Additional concept — What is downsampling?**
 
 Sometimes sequencing produces more reads than we need for genome assembly. Processing excessive coverage can increase computational requirements without necessarily improving the results. Downsampling (or subsampling) reduces the amount of sequencing data by selecting a subset of reads.
@@ -706,7 +580,7 @@ mkdir -p Results/T7/Assemblies
 
 #Create a Conda environment for Shovill
 
-mamba create -n shovill -c conda-forge -c bioconda shovill
+mamba create -n shovill -c bioconda shovill
 
 #Activate the environment
 
@@ -939,6 +813,134 @@ A split alignment may occur because of differences in sequence starting position
 
 > **Remember:** Reference-based alignment helps us assess the similarity of our assembly to a known genome, but does not independently confirm genome completeness or the absence of assembly errors.
 >
+
+
+
+### 💡 Understanding sequencing coverage
+
+**What is sequencing coverage, and why is it important?**
+
+Sequencing coverage (or **depth of coverage**) describes how many times a particular position in a genome is represented by sequencing reads.
+
+For example:
+
+- **1× coverage** — A genome position is covered by one read.
+- **10× coverage** — A genome position is covered by ten reads.
+- **100× coverage** — A genome position is covered by one hundred reads.
+
+However, coverage is not always uniform across the genome. Some regions may have higher coverage, while others may have lower coverage or no reads at all.
+
+**Average coverage** describes the average sequencing depth across the entire genome.
+
+Higher coverage generally provides more information for genome assembly and can help distinguish genuine sequences from sequencing errors. However, excessive coverage does not necessarily improve assembly quality.
+
+**How do we calculate average sequencing coverage?**
+
+<img src="https://github.com/user-attachments/assets/aefa3041-d287-4d54-8e4c-6c63dc102a5a"
+     alt="Illustration of sequencing read depth, showing 6× and 1× coverage"
+     width="900">
+
+We can estimate coverage using the following formula:
+
+**Coverage (×) = (Number of reads × Average read length) / Expected genome size**
+
+For **paired-end Illumina sequencing**, we must include the bases from both forward (R1) and reverse (R2) reads.
+
+If both reads have the same average length:
+
+**Coverage (×) = (Number of read pairs × 2 × Average read length) / Expected genome size**
+
+#### Example — Calculating coverage for a 100 kb genome
+
+Imagine we have the following sequencing data:
+
+| Parameter | Value |
+|---|---|
+| Expected genome size | 100,000 bp (100 kb) |
+| Number of read pairs | 20,000 |
+| Average read length | 150 bp per read |
+| Sequencing type | Illumina paired-end |
+
+**Step 1 — Calculate the total number of sequenced bases**
+
+`20,000 × 2 × 150 = 6,000,000 bases`
+
+**Step 2 — Calculate the estimated coverage**
+
+`6,000,000 / 100,000 = 60×`
+
+Therefore, our estimated coverage is **60×**. This means we have generated enough sequencing data to represent each position in the genome approximately 60 times **on average**.
+
+In practice, some positions may be covered more than 60 times, others less, and some may not be covered at all.
+
+> **Remember:** Estimated coverage assumes that all the reads originate from our target genome. If the sample contains contaminating DNA, the actual coverage of the target genome will be lower.
+
+
+#### How can we find the number of reads?
+
+We can use [SeqFu](https://github.com/telatin/seqfu2), introduced earlier, to examine the number and length of reads in our FASTQ files.
+
+Run the following command:
+
+```bash
+seqfu stats -n --gc \
+  /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/*.fastq.gz
+```
+
+**What do the commands and options mean?**
+
+| Command or option | Explanation |
+|---|---|
+| `seqfu stats` | Calculates statistics for sequencing reads. |
+| `-n` | Displays the results in a formatted table. |
+| `--gc` | Includes GC content in the results. |
+| `*.fastq.gz` | Selects all compressed FASTQ files in the specified directory. |
+| `\` | Indicates that the command continues on the next line. |
+
+**How do we interpret the results?**
+
+The table below shows the results obtained from our T7 Illumina dataset:
+
+| Measurement | R1 | R2 |
+|---|---:|---:|
+| Number of reads (`#Seq`) | 1,134,150 | 1,134,150 |
+| Total bases (`Total bp`) | 283,537,500 | 283,537,500 |
+| Average read length (`Avg`) | 250 bp | 250 bp |
+| Minimum length (`Min`) | 250 bp | 250 bp |
+| Maximum length (`Max`) | 250 bp | 250 bp |
+| GC content | 0.46 | 0.46 |
+
+The GC value of `0.46` corresponds to approximately **46% GC content**.
+
+Our dataset contains **1,134,150 read pairs**, with each pair consisting of two 250 bp reads.
+
+💡 **Remember:** Each FASTQ read consists of four lines: a read identifier beginning with `@`, a DNA sequence, a `+` separator and quality scores. SeqFu automatically counts the reads for us.
+
+> 🔍 **Check:** Do R1 and R2 contain the same number of reads? Why is this important before genome assembly?
+
+
+#### 💡 Practice — Calculate sequencing coverage for T7
+
+Now that we know how many reads are in our FASTQ files, let's estimate the sequencing coverage of the T7 genome.
+
+The T7 phage genome is approximately 40,000 bp (40 kb).
+
+**Your task:**
+
+Using the results from `seqfu stats`, calculate the estimated sequencing coverage of our T7 Illumina dataset.
+
+> **Remember:** This is a theoretical estimate based on raw sequencing reads. It assumes that all reads originate from T7 and does not account for contamination, trimming or uneven sequencing coverage.
+
+
+#### 💡 Optional — Measuring coverage from aligned reads
+
+So far, we have estimated coverage using read counts and lengths. However, this does not tell us how evenly reads cover different positions in the genome.
+
+
+After aligning reads to a reference genome, tools developed by Dr Andrea Telatin, such as [BamToCov](https://telatin.github.io/bamtocov/), can measure coverage across genomic positions, helping identify regions with high, low or zero coverage. You can also explore [BamToCounts](https://telatin.github.io/bamtocov/commands/bamtocounts/), which counts reads overlapping selected genomic regions.
+
+**Note:** These tools require aligned sequencing reads, typically stored in BAM files, rather than raw FASTQ files.
+
 
 
 ## 6. Long-read quality control
