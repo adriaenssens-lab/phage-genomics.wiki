@@ -478,7 +478,7 @@ FastQC highlights potential quality issues using **pass (green), warning (orange
 
 **Note:** FastQC does not trim, filter, or modify sequencing reads. It only assesses their quality.
 
-### Installing FastQC- **Sorry seems not a good day for insatlling tools as I also keep getting errors!**
+### Installing FastQC- 🛑 **Issue** – sorry seems not a good day for insatlling tools as I also keep getting errors!
 
 **Option 1: Install using Mamba (recommended for CLIMB)**
 
@@ -1288,7 +1288,7 @@ cd "$WSUSER"
 Create a new Conda environment containing Flye:
 
 ```bash
-mamba create -n flye -c conda-forge -c bioconda flye
+conda create -n flye -c conda-forge -c bioconda flye
 ```
 
 Activate the environment:
@@ -1479,7 +1479,7 @@ cd "$WSUSER"
 Create a new environment containing Unicycler:
 
 ```bash 
-mamba create -n unicycler -c conda-forge -c bioconda unicycler
+conda create -n unicycler -c conda-forge -c bioconda unicycler
 ```
 
 Activate the environment:
@@ -1584,7 +1584,7 @@ Automated pipelines help simplify complex analyses, improve reproducibility and 
 Create a new Conda environment:
 
 ```bash
-mamba create -n hybracterENV -c conda-forge -c bioconda hybracter
+conda create -n hybracterENV -c conda-forge -c bioconda hybracter
 ```
 
 Activate the environment:
