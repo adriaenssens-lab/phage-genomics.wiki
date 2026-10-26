@@ -1447,11 +1447,14 @@ Align the Flye assembly to the T7 reference:
 
 ```bash
 minimap2 -x asm5 -c \
-  "$INPUT/References/T7_NC_001604.1.fasta" \
+  INPUT/References/T7_NC_001604.1.fasta \
   Results/T7/Assemblies/T7_flye/assembly.fasta \
   > Results/T7/Assemblies/T7_flye_vs_reference.paf
 ```
-
+Check the alignment output
+```bash
+ls -lh Results/T7/Assemblies/T7_flye_vs_reference.paf
+```
 Examine the alignment:
 
 ```bash
