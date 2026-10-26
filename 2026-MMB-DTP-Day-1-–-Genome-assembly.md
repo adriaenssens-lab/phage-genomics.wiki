@@ -976,8 +976,8 @@ Run minimap2 using the T7 reference genome and our Shovill contigs:
 
 
 ```bash
-minimap2 -x asm5 -c \
-  "$INPUT/References/T7_NC_001604.1.fasta" \
+time minimap2 -x asm5 -c \
+  INPUT/References/T7_NC_001604.1.fasta \
   Results/T7/Assemblies/T7_shovill/contigs.fa \
   > Results/T7/Assemblies/T7_shovill_vs_reference.paf
 ```
