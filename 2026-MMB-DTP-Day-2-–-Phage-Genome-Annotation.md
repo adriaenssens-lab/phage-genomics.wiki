@@ -1110,7 +1110,6 @@ clinker \
 
 The tested output was a portable HTML file, `T7_annotation_comparison.html`, which can be downloaded from JupyterLab and opened in a local browser. Look for differences in CDS coverage and apparent gene boundaries. Clinker similarity links do not by themselves establish which prediction is correct.
 
-The original workshop also mentions [LoVis4u](https://github.com/ArtInScience/LoVis4u) for comparative genomic visualisation. We have **not tested** LoVis4u in the current CLIMB environment; leave it as an additional reading/exploration option.
 ---
 ---
 
