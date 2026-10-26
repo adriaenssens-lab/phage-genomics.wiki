@@ -79,8 +79,10 @@ export INPUT="/shared/team/masterclass/viral_genomics/raw_reads/Input_2026"
 
 💡 We can create a symbolic link to these reads in my own directory as such:
 
+```bash
 ln -s /shared/team/masterclass/viral_genomics/raw_reads/Input_2026
 
+```
 ## 2. Obtaining raw sequencing data
 
 For this workshop, we will use bacteriophage sequencing datasets prepared by our laboratory. Alternatively, sequencing reads can be downloaded from public repositories.
