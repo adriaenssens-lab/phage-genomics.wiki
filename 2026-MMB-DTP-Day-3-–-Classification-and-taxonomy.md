@@ -639,8 +639,11 @@ Try displaying your tree in different layouts and examining how closely related 
 **Questions to consider:**
 
 ❓ Which phages form closely related groups?
+
 ❓ Which branches have strong statistical support?
+
 ❓ Does changing the tree layout affect the evolutionary relationships?
+
 ❓ Can you identify an appropriate outgroup to root your tree?
 
 💡 **Remember:** Changing the visual layout of a tree does not change the inferred evolutionary relationships. However, rooting the tree affects how we interpret the direction of evolutionary relationships, so an appropriate outgroup or other rooting evidence is needed.
