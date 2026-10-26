@@ -2187,6 +2187,6 @@ A separate PhageTerm 1.0.12 script is located at:
 Copying T7_flye outputs:
 
 ```bash
-cp -r /shared/team/users/arezoo/Results/T7/Assembly/T7_unicycler_AP
+cp -r /shared/team/users/arezoo/Results/T7/Assembly/T7_unicycler_AP  ./
 ```
 ---
