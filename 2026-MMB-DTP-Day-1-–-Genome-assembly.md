@@ -77,7 +77,9 @@ The sequencing files are shared. Save their location in a variable for shorter c
 export INPUT="/shared/team/masterclass/viral_genomics/raw_reads/Input_2026"
 ```
 
+💡 We can create a symbolic link to these reads in my own directory as such:
 
+ln -s /shared/team/masterclass/viral_genomics/raw_reads/Input_2026
 
 ## 2. Obtaining raw sequencing data
 
