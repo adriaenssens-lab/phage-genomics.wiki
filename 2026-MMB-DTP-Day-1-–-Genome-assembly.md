@@ -309,6 +309,128 @@ seqfu --version
 fastp --version
 ```
 
+### Troubleshooting: Mamba installation issues on CLIMB
+
+When installing software on CLIMB, you may encounter errors because multiple users share the same Conda package directory.
+
+#### 🛑 Issue 1 — Mamba is waiting for another process
+
+You may see:
+
+```text
+error libmamba Could not set lock (Resource temporarily unavailable)
+warning libmamba Cannot lock '/shared/team/conda/pkgs'
+Waiting for other mamba process to finish
+```
+
+**What does this mean?**
+
+Another Mamba or Conda process may be accessing the shared package directory. Mamba cannot proceed until the lock is released.
+
+**Solution:**
+
+1. Give Mamba an opportunity to finish waiting.
+2. If it remains blocked, press `Ctrl + C` to stop the installation.
+3. If `Ctrl + C` does not work, open a new JupyterLab terminal (**File → New → Terminal**).
+
+Check for Mamba processes running under your account:
+
+```bash
+pgrep -a -u "$(whoami)" -x mamba
+```
+
+Example output:
+
+```text
+1254 mamba create -n qc_env ...
+1406 mamba create -n qc_env ...
+```
+
+Stop the stuck processes using their process IDs (PIDs):
+
+```bash
+kill 1254 1406
+```
+
+**Important:** Replace `1254` and `1406` with the actual PIDs shown in your terminal. Only stop your own processes that you recognise as stuck.
+
+Check again:
+
+```bash
+pgrep -a -u "$(whoami)" -x mamba
+```
+
+If no output appears, the Mamba processes have stopped.
+
+#### Issue 2 — The shared package directory remains locked
+
+If the installation repeatedly fails because of a lock on `/shared/team/conda/pkgs`, you can use your personal workspace for the package cache and environment.
+
+**Step 1 — Create personal directories**
+
+```bash
+mkdir -p /shared/team/users/$USER/conda_pkgs
+mkdir -p /shared/team/users/$USER/conda_envs
+```
+
+**Step 2 — Create the QC environment**
+
+```bash
+CONDA_PKGS_DIRS=/shared/team/users/$USER/conda_pkgs \
+mamba create \
+  -p /shared/team/users/$USER/conda_envs/qc_env \
+  -c conda-forge -c bioconda \
+  seqfu multiqc kraken2 fastp fastqc filtlong nanoplot
+```
+
+This creates a separate environment and uses a personal package cache, avoiding the shared package directory.
+
+**Step 3 — Activate the environment**
+
+```bash
+conda activate /shared/team/users/$USER/conda_envs/qc_env
+```
+
+**Step 4 — Verify the installation**
+
+```bash
+fastqc --version
+fastp --version
+multiqc --version
+```
+
+#### Issue 3 — Environment does not exist
+
+If you see:
+
+```text
+Environment must first be created with "mamba create -n {env_name} ..."
+```
+
+This means you are trying to install packages into an environment that has not yet been created.
+
+Use `mamba create` to create a new environment:
+
+```bash
+mamba create -n qc_env -c conda-forge -c bioconda \
+  seqfu multiqc kraken2 fastp fastqc filtlong nanoplot
+```
+
+If the environment already exists and you only need to add a package, use `mamba install` instead:
+
+```bash
+mamba install -n qc_env -c conda-forge -c bioconda fastqc
+```
+
+**Remember:**
+
+- `mamba create` creates a new environment.
+- `mamba install` installs packages into an existing environment.
+- Do not launch multiple installation commands simultaneously.
+- Do not manually delete lock files from shared CLIMB directories.
+- If installation problems persist, contact the workshop instructors or CLIMB support.
+
+
 > 💡 **Alternative — Use the prepared CLIMB environment**
 >
 > If installation fails or takes too long, an environment containing all the required QC tools is already available:
@@ -366,6 +488,94 @@ Examining raw sequencing reads helps us understand the amount and characteristic
 
 **Tip**: You can explore the available SeqFu commands and examples in the [official SeqFu documentation](https://telatin.github.io/seqfu2/).
 
+
+
+## FastQC – Quality assessment of sequencing reads
+
+[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a quality-control tool used to assess raw sequencing data, particularly Illumina reads, before downstream analysis.
+
+FastQC generates reports that help identify potential sequencing problems, including:
+
+- **Per-base sequence quality:** Shows how sequencing quality (Phred scores) changes across reads.
+- **Per-sequence quality scores:** Identifies reads with consistently low quality.
+- **Per-base sequence content:** Shows the proportions of A, T, G, and C at each position.
+- **Per-sequence GC content:** Examines GC content distribution and identifies unusual patterns.
+- **Sequence length distribution:** Shows the lengths of sequencing reads.
+- **Sequence duplication levels:** Identifies repeated sequences.
+- **Adapter content:** Detects potential adapter contamination.
+
+FastQC highlights potential quality issues using **pass (green), warning (orange), and fail (red)** indicators. These results should be interpreted in the context of the sequencing data.
+
+**Note:** FastQC does not trim, filter, or modify sequencing reads. It only assesses their quality.
+
+### Installing FastQC
+
+**Option 1: Install using Mamba (recommended for CLIMB)**
+
+Install FastQC into your existing `qc_env` environment:
+
+```bash
+mamba install -n fastqc_env -c conda-forge -c bioconda fastqc
+
+```
+
+Activate the environment:
+
+```bash
+mamba activate fastqc
+```
+
+Check the installation:
+
+```bash
+fastqc --version
+```
+
+**Option 2: Download from the official website**
+
+FastQC can also be downloaded directly from the Babraham Bioinformatics website:
+
+- [FastQC – Official website and download](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+- [FastQC – Documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/)
+
+The official website provides downloadable versions and installation information. Manual installation may require a suitable Java Runtime Environment.
+
+### Running FastQC on Illumina reads
+
+First, create a directory for the results:
+
+```bash
+mkdir -p /shared/team/users/arezoo/Results/T7/FastQC
+```
+
+Run FastQC on the paired-end Illumina reads:
+
+```bash
+fastqc \
+  /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/SRR831092_1.fastq.gz \
+  /shared/team/masterclass/viral_genomics/raw_reads/Input_2026/phage_T7_short_read_illumina/SRR831092_2.fastq.gz \
+  --outdir /shared/team/users/arezoo/Results/T7/FastQC \
+  --threads 4
+```
+
+**What do the commands and options mean?**
+
+| Command / Option | Explanation |
+|---|---|
+| `fastqc` | Runs FastQC to assess sequencing quality. |
+| `.fastq.gz` | Compressed FASTQ file containing sequencing reads and quality scores. |
+| `--outdir` | Specifies the directory where results are saved. |
+| `--threads 4` | Uses four CPU threads for processing. |
+| `\` | Indicates that the command continues on the next line. |
+
+### Expected outputs
+
+For each FASTQ file, FastQC generates:
+
+- `*_fastqc.html` – An HTML report containing graphs and quality summaries.
+- `*_fastqc.zip` – A compressed archive containing detailed quality-control results.
+
+You can open the HTML reports in JupyterLab to examine the sequencing quality.
 
 **Tip 💡 Additional concept — What is downsampling?**
 
@@ -451,6 +661,9 @@ seqfu stats -n --gc \
 Open `T7.fastp.html` using the JupyterLab file browser to examine the quality-control graphs. Alternatively, right-click the file, select **Download**, and open it in a web browser on your computer.
 
 > 🔍 **Check:** Compare the raw and processed reads. Did the number of reads or their average length change? Why might this happen?
+
+
+
 
 ---
 
