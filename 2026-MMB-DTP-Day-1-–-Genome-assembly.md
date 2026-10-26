@@ -1962,8 +1962,8 @@ conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 
 ```bash
 seqfu rc \
-  Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta \
-  > Results/T7/Assemblies/T7_shovill/T7_phage_RC.fasta
+  Results/T7/PhageTerm/T7_sequence.fasta \
+  > Results/T7/Assemblies/T7_shovill/T7_final.fasta
 ```
 
 This reverses the DNA sequence and replaces each nucleotide with its complementary base (A ↔ T, C ↔ G).
@@ -1973,7 +1973,7 @@ This reverses the DNA sequence and replaces each nucleotide with its complementa
 ```bash
 # Replace POSITION with the chosen 1-based coordinate
 seqfu rotate -i POSITION \
-  Results/T7/Assemblies/T7_shovill/T7_phage_candidate.fasta \
+  Results/T7/PhageTerm/T7_sequence.fasta \
   > Results/T7/Assemblies/T7_shovill/T7_phage_rotated_EXPERIMENTAL.fasta
 ```
 
