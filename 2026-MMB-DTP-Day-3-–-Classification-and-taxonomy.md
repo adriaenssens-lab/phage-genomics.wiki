@@ -16,9 +16,12 @@ taxMyPhage compares double-stranded DNA bacteriophage genomes with reference gen
 
 **Questions to consider:**
 
-- Which species and genus are suggested for the T7 genome?
-- Which classified reference phages are closest?
-- What genomic-similarity evidence supports the assignment?
+❓ Which species and genus are suggested for the T7 genome?
+
+❓ Which classified reference phages are closest?
+
+❓ What genomic-similarity evidence supports the assignment?
+
 
 💡 **Remember:** taxMyPhage compares against ICTV-classified references, not necessarily every phage sequence deposited in NCBI.
 
@@ -46,8 +49,11 @@ Search for the genus `Teseptimavirus`, which includes bacteriophage T7. Filter n
 **Questions to consider:**
 
 ❓ How many sequences are available for this genus?
+
 ❓ How many are complete genomes or RefSeq records?
+
 ❓ Why is the count of deposited sequences different from the count of recognised species?
+
 
 💡 **Remember:** An NCBI sequence record is not the same as an officially recognised ICTV taxon. Multiple isolates can belong to one species.
 
@@ -64,8 +70,11 @@ If nucleotide searches reveal few close matches, submit your assembled genome to
 **Questions to consider:**
 
 ❓ Which phages lie closest to your T7 genome?
+
 ❓ Are these relationships consistent with BLAST and taxMyPhage?
+
 ❓ What broader taxonomic group includes T7?
+
 
 💡 **Remember:** A proteomic tree informs evolutionary relationships; topology alone does not establish an official taxonomic assignment.
 
@@ -148,9 +157,13 @@ Higher similarity generally indicates more closely related genomes. If the serve
 **Questions to consider:**
 
 ❓ Which reference genome is most similar to your T7 assembly?
+
 ❓ Where do approximate species and genus boundaries appear?
+
 ❓ Are the VIRIDIC results consistent with taxMyPhage and NCBI Virus?
+
 ❓ Why does the choice of references matter?
+
 
 💡 **Remember:** Genomic similarity supports classification, but interpretation also depends on current ICTV taxonomy and additional biological/genomic evidence.
 
@@ -435,7 +448,7 @@ For a quick exploratory tree, try [Phylogeny.fr One Click Mode](https://www.phyl
 3. Run **Fast** or **Accurate** mode.
 4. Compare the topology with your MAFFT → TrimAl → IQ-TREE analysis.
 
-**Question:** Are the inferred relationships consistent between methods?
+**Question:** ❓Are the inferred relationships consistent between methods?
 
 💡 **Remember:** One-click tools are useful for exploration, but alignment quality, model choice, and support should still be evaluated.
 
@@ -457,9 +470,13 @@ The [Interactive Tree of Life (iTOL)](https://itol.embl.de/) can be used to visu
 **Questions to consider:**
 
 ❓ Which phages form closely related groups?
+
 ❓ Which inferred branches are well supported?
+
 ❓ Does changing the *layout* change the inferred relationships?
+
 ❓ Is there a suitable outgroup for rooting?
+
 
 💡 **Remember:** Adjacent leaf labels are not necessarily nearest relatives. Interpret shared ancestry from branch connections; for scaled trees, branch lengths reflect estimated change. Layout changes do not alter topology, but rooting affects evolutionary interpretation.
 
