@@ -1186,6 +1186,7 @@ pharokka run \
   -d /shared/team/db/pharokka \
   -t 4 \
   -p T7_Flye
+  -g prodigal
 ```
 
 ### 13.3. Inspect and discuss
