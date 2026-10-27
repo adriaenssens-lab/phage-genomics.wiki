@@ -150,14 +150,6 @@ All subsequent commands use this same relative path directly, so no additional s
 
 > **Important:** `T7_final.fasta` is the genome prepared during Day 1. There is **no need to extract `contig00001`, rename the FASTA using your initials, or create another copy** for Day 2. Check that the file contains the intended T7 sequence before annotation. If you open a new terminal or `tmux` session, return to your workspace before running the relative-path commands.
 
-### 1.5. Activate the shared annotation environment
-
-```bash
-conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
-pharokka --version
-```
-
-The tested installation reports `pharokka v1.10.1`. The environment includes PHANOTATE, MMseqs2, PyHMMER-related functionality, and Pharokka Plotter. Conda activation **does not** install new tools. If you are in a different terminal or `tmux` session, return to your workspace and reactivate the environment when needed.
 
 ---
 ---
