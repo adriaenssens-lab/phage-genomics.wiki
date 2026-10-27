@@ -361,13 +361,18 @@ cd /shared/team/users/your_username
 
 Run Pharokka:
 
+Pharokka uses **PHANOTATE** by default, but we can choose **Prodigal** by adding `-g prodigal`.
+
+
 ```bash
+
 pharokka run \
   -i Results/T7/Annotation/T7_final.fasta \
   -o Results/T7/Annotation/T7_Pharokka \
   -d /shared/team/db/pharokka \
   -t 4 \
-  -p T7
+  -p T7 \
+  -g prodigal
 ```
 
 **What do the commands and options mean?**
@@ -380,7 +385,7 @@ pharokka run \
 | `-d` | Specifies the directory containing the Pharokka databases |
 | `-t 4` | Uses four CPU threads |
 | `-p T7` | Sets the prefix used to name output files |
-| `-g` | Selects the gene predictor; the default is PHANOTATE for this analysis |
+| `-g prodigal` | Selects the gene predictor |
 
 By default, Pharokka uses **PHANOTATE** to predict protein-coding genes in our T7 genome.
 
@@ -543,6 +548,7 @@ conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
 **Generate the T7 genome map:**
 
 ```bash
+
 pharokka plot \
   -i Results/T7/Annotation/T7_final.fasta \
   -o Results/T7/Annotation/T7_Pharokka \
