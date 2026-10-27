@@ -472,6 +472,51 @@ Your results may differ if you use a different assembly or gene-prediction metho
 
 💡 **Key concept:** Automated genome annotation produces predictions based on computational evidence. A predicted CDS or assigned protein function is not necessarily experimentally validated.
 
+
+### :bulb: Alternative: Phage Annotation Using a Web Server
+
+If you encounter problems running **Phold on CLIMB**, you can use the [Phage Annotation Server](https://phage-annotation.org/) instead.
+
+This free, browser-based platform allows us to annotate bacteriophage genomes without installing additional software.
+
+The server combines three complementary tools:
+
+| Tool | Purpose |
+| --- | --- |
+| **Pharokka** | Predicts genes and assigns functions using phage-specific databases, including PHROGs. |
+| **Phold** | Uses protein structure comparisons to identify possible functions that sequence-based methods may have missed. |
+| **Phynteny** | Uses gene neighbourhood information to predict functions for genes that remain uncharacterised. |
+
+The tools run sequentially: **Pharokka → Phold → Phynteny**.
+
+#### Try it Yourself!
+
+1. In CLIMB JupyterLab, navigate to your final assembled T7 genome:
+
+   ```text
+   Results/T7/Assemblies/T7_shovill/T7_final.fasta
+   ```
+
+2. Right-click `T7_final.fasta` and select **Download** to save it to your computer.
+
+3. Open the [Phage Annotation Server](https://phage-annotation.org/) in your browser.
+
+4. Upload your `T7_final.fasta` file, keep the default settings and submit the analysis.
+
+5. Once completed, explore the annotation results and download the annotated **GenBank (.gbk)** file.
+
+#### Questions to Consider
+
+❓  How many coding sequences (CDSs) were identified?
+
+❓  Which genes have known functions?
+
+❓  Did Phold or Phynteny assign possible functions to previously uncharacterised proteins?
+
+❓  Can you identify genes involved in DNA replication, genome packaging or phage assembly?
+
+
+
 ---
 ---
 ## 4. Understanding and Visualising Genome Annotation Results
