@@ -1,223 +1,178 @@
-# 2026 MMB DTP — Day 3: Phage Classification and Taxonomy
 
 ## 1. Finding the Closest Relatives for Your Phage
 
 ### 1.1 Using taxMyPhage
 
-As a first step, we can investigate whether our phage belongs to an existing species or genus using [taxMyPhage](https://phagecompass.ku.dk/). A command-line version is also available on [GitHub](https://github.com/amillard/tax_myPHAGE).
+As a first step, investigate whether your phage belongs to an existing species or genus using [taxMyPhage](https://phagecompass.ku.dk/). A command-line version is available on [GitHub](https://github.com/amillard/tax_myPHAGE).
 
-taxMyPhage compares double-stranded DNA bacteriophage genomes against reference genomes classified by the International Committee on Taxonomy of Viruses (ICTV).
+taxMyPhage compares double-stranded DNA bacteriophage genomes with reference genomes classified by the International Committee on Taxonomy of Viruses (ICTV). The web server provides genomic-similarity evidence to help investigate the relationship between your phage and classified relatives.
 
-The web server also provides genomic similarity results that can help us investigate the relationship between our phage and its closest classified relatives.
-
-#### Try it Yourself!
+#### Try it yourself!
 
 1. Open the [taxMyPhage website](https://globeapp.ku.dk/sws/taxmyphage/).
-2. Locate your assembled T7 genome in CLIMB: Example:`Results/T7/Assembly/T7_shovill/T7_phage_AP.fasta`.
-3. Submit the genome FASTA sequence using the website's input options.
-4. Run the analysis and examine the suggested classification.
+2. Locate the assembly in your CLIMB workspace: `Results/T7/Assemblies/T7_shovill/T7_final.fasta`.
+3. Upload the FASTA file and run the analysis.
+4. Examine the proposed classification and supporting results.
 
-**❓Questions to consider:**
+**Questions to consider:**
 
-- Which species and genus are suggested for our T7 genome?
-- Which classified reference phages are most closely related?
-- What genomic similarity evidence supports the assignment?
+- Which species and genus are suggested for the T7 genome?
+- Which classified reference phages are closest?
+- What genomic-similarity evidence supports the assignment?
 
-💡 **Remember:** taxMyPhage compares against ICTV-classified reference genomes, not every phage sequence deposited in NCBI. 
+💡 **Remember:** taxMyPhage compares against ICTV-classified references, not necessarily every phage sequence deposited in NCBI.
 
 ### 1.2 Using NCBI Virus Sequence Searches
 
-When working with only a few phage genomes, particularly if you prefer web-based searches, we recommend [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/).
+For a small number of genomes, [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/) is a useful web-based starting point.
 
-You can search for related phages using the `Search by sequence` function with either the whole genome (nucleotide search) or an individual protein sequence. The underlying algorithm is BLAST, which you may have encountered previously.
+Use **Search by sequence** with either the entire assembled T7 genome (nucleotide search) or an individual protein sequence. The underlying comparison uses BLAST (**B**asic **L**ocal **A**lignment **S**earch **T**ool), which finds similar sequences in a database.
 
-💡 **Tip:** What is Blast? Basic Local Alignment Search Tool) compares a DNA or protein sequence against sequences in a database to identify similar sequences, helping us find potential homologues and closely related phages.
+💡 **Tip:** Begin with `Results/T7/Assemblies/T7_shovill/T7_final.fasta`. High **query coverage** together with high **percentage identity** suggests close relatives. For more distant relatives, conserved proteins can be more informative.
 
-💡 **Tip:** Start by searching with your assembled T7 genome. If the results show both high `% coverage` and `% identity`, you have likely identified close relatives. If few significant matches are found, searching with conserved protein sequences may help identify more distant relatives.
-
-Once your search is complete, sort the results by `% coverage` (click on the column heading). This allows you to identify database sequences that align across the largest proportion of your query genome.
-
-You should find that several of the closest matches are closely related to T7, potentially including isolates belonging to the same species.
-
-From these results, select a representative set of closely related genomes for further investigation or download. We recommend selecting **no more than 15 genomes** for the next exercise.
-
-⚠️ Selecting too many genomes may exceed the limits of the web-based analysis tools.
-
+Once the search finishes, sort by `% coverage` and select a representative set of closely related genomes for download. We suggest **no more than 15 genomes** for the next exercise, to stay within typical web-server limits.
 
 #### Tips
 
-- Use Refine Search to narrow down the results.
-- Filter by Sequence type → RefSeq to focus on curated reference records, rather than every available isolate.
-- Use Select Columns to customise the information displayed in the results table.
+- Use **Refine Search** to narrow the results.
+- Filter **Sequence type → RefSeq** for curated reference records.
+- Use **Select Columns** to choose displayed information.
+- Try **Align** or **Build phylogenetic tree** for selected NCBI sequences. Those analyses **do not automatically include your own assembled genome**.
 
-#### Further Investigations within NCBI Virus
+#### Using NCBI Virus taxonomy information
 
-Once you have selected a subset of sequences, you can explore the `Align` and `Build phylogenetic tree` functions to investigate their relationships.
-
-Remember that these analyses include the selected database sequences, **not automatically your own assembled T7 genome**.
-
-
-### Using NCBI Virus Taxonomy Information
-
-NCBI Virus can also be used to investigate the taxonomy of particular phage groups.
-
-For example, search for the genus `Teseptimavirus`, which includes bacteriophage T7, and explore the available nucleotide sequences and reference genomes.
-
-Try filtering the results to display **complete genomes** or **RefSeq records**.
+Search for the genus `Teseptimavirus`, which includes bacteriophage T7. Filter nucleotide results for **complete genomes** or **RefSeq records**.
 
 **Questions to consider:**
 
 - How many sequences are available for this genus?
 - How many are complete genomes or RefSeq records?
-- Why might the number of deposited sequences differ from the number of recognised species?
+- Why is the count of deposited sequences different from the count of recognised species?
 
-💡 **Remember:** NCBI sequence records and officially recognised ICTV taxa are not equivalent. Multiple isolates may belong to the same species.
+💡 **Remember:** An NCBI sequence record is not the same as an officially recognised ICTV taxon. Multiple isolates can belong to one species.
 
 ### 1.3 Using ViPTree to Find Closest Relatives
 
-If your BLAST searches identify few closely related genomes, you can alternatively submit your phage genome to the [ViPTree server](https://www.genome.jp/viptree/upload).
+If nucleotide searches reveal few close matches, submit your assembled genome to [ViPTree](https://www.genome.jp/viptree/upload). ViPTree compares predicted viral proteins and places genomes into a reference-based proteomic tree. This can reveal relationships that are less obvious from nucleotide comparisons alone.
 
-ViPTree compares the predicted proteins encoded by viral genomes using genome-wide amino acid similarity and places your phage within a reference-based viral proteomic tree. This can help identify evolutionary relationships that may not be apparent from nucleotide sequence comparisons alone.
-
-#### Try It Yourself!
+#### Try it yourself!
 
 1. Open the [ViPTree web server](https://www.genome.jp/viptree/upload).
-2. Upload your assembled T7 genome (`T7_phage_AP.fasta`).
-3. Run the analysis and explore where your phage is placed relative to reference phages.
+2. Upload `Results/T7/Assemblies/T7_shovill/T7_final.fasta`.
+3. Run the analysis and inspect the position of your phage.
 
 **Questions to consider:**
 
-- Which phages cluster most closely with your T7 genome?
-- Are these relationships consistent with your BLAST and taxMyPhage results?
-- Can you identify the broader taxonomic group containing T7?
+- Which phages lie closest to your T7 genome?
+- Are these relationships consistent with BLAST and taxMyPhage?
+- What broader taxonomic group includes T7?
 
-💡 **Tip:** ViPTree has several interactive features for exploring and downloading proteomic trees. Feel free to investigate these in your own time.
-
-💡 **Remember:** A proteomic tree provides evidence of evolutionary relationships, but its topology alone does not establish an official taxonomic classification.
+💡 **Remember:** A proteomic tree informs evolutionary relationships; topology alone does not establish an official taxonomic assignment.
 
 ---
 
 ## 2. Assessment of Intergenomic Similarity
 
-As discussed in the theory session, **intergenomic nucleotide similarity** is an important criterion for distinguishing bacteriophage species and genera.
+Intergenomic nucleotide similarity is one criterion used to delineate bacteriophage species and genera. In this exercise we use [VIRIDIC](https://rhea.icbm.uni-oldenburg.de/VIRIDIC/) (*Virus Intergenomic Distance Calculator*), developed by Cristina Moraru and colleagues.
 
-For this exercise, we will use [VIRIDIC](https://rhea.icbm.uni-oldenburg.de/VIRIDIC/) (*Virus Intergenomic Distance Calculator*), developed by Cristina Moraru and colleagues.
+VIRIDIC uses BLASTn-based comparisons to estimate pairwise genomic similarities. For many tailed phages, **95% similarity** is used as a species-level guideline and **70%** as a genus-level guideline; however, these are **not universal thresholds** and the relevant ICTV criteria take precedence.
 
-VIRIDIC uses BLASTn-based comparisons to calculate pairwise genomic similarities between viruses. This allows us to investigate whether our phage is sufficiently similar to reference genomes to be considered part of an existing species or genus.
+### 2.1 Preparing the Genomes for VIRIDIC
 
-For many tailed bacteriophages, **95% intergenomic similarity** is commonly used as a species-level guideline, while **70%** is often used at the genus level. However, these thresholds are not universal, and taxonomic assignments should follow the criteria established for the relevant viral group.
-
-### 2.1. Preparing the Genomes for VIRIDIC
-
-To investigate our T7 genome, we first need a selection of closely related reference genomes from NCBI Virus, as explored in the previous section.
-
-First, return to your CLIMB workspace, define the working-directory variable if needed, and create a directory for classification results:
+Ensure you are in your own workspace and create the classification folder:
 
 ```bash
-export WSUSER=/shared/team/users/your_username
-cd "$WSUSER"
+cd /shared/team/users/your_username
 mkdir -p Results/T7/Classification
 ```
 
-Set the T7 genome path (adjust the filename if yours differs), then check that the file exists:
+Check your Day 1/2 assembly:
 
 ```bash
-export T7_GENOME="$WSUSER/Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta"  # Hint: XX is your initial!
-ls -lh "$T7_GENOME"
+ls -lh Results/T7/Assemblies/T7_shovill/T7_final.fasta
 ```
 
-If `$T7_GENOME` is not defined in your current terminal, set it again using the Shovill assembly:
+Download your chosen T7-related reference genomes from **NCBI Virus** as a multi-FASTA file (preferably **no more than 20 representative genomes**). Upload it through the JupyterLab file browser to:
+
+`Results/T7/Classification/`
+
+NCBI may call the downloaded file `sequences.fasta`. If so, rename it from your workspace:
 
 ```bash
-export T7_GENOME="$WSUSER/Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta"  # Hint: XX is your initial!
+mv Results/T7/Classification/sequences.fasta \
+  Results/T7/Classification/T7_relatives.fasta
 ```
 
-Download your selected T7-related reference genomes from **NCBI Virus** in FASTA format. We recommend selecting no more than 20 representative genomes for this exercise.
-
-Save the downloaded multi-FASTA file in your classification directory as:
-
-`Results/T7/Classification/T7_relatives.fasta`
-
-❗ **Important:** Do not forget to include your **own assembled T7 genome** in the VIRIDIC analysis!
-
-We can combine our genome with the downloaded reference sequences using the `cat` command:
+If you have already renamed your upload, skip the `mv` command. Confirm the expected file exists:
 
 ```bash
-cat "$T7_GENOME" \
+ls -lh Results/T7/Classification/T7_relatives.fasta
+```
+
+❗ **Important:** Include your **own assembled T7 genome** in the VIRIDIC submission. Combine it with the downloaded references:
+
+```bash
+cat Results/T7/Assemblies/T7_shovill/T7_final.fasta \
   Results/T7/Classification/T7_relatives.fasta \
   > Results/T7/Classification/T7_viridic.fasta
 ```
 
-The `cat` command joins the contents of the two FASTA files into a single multi-FASTA file without modifying the originals.
-
-Check how many sequences are included:
+The `cat` command joins files without changing the originals. Inspect the sequence count and identifiers:
 
 ```bash
 grep -c '^>' Results/T7/Classification/T7_viridic.fasta
-```
-
-The number should equal your selected reference genomes **plus one**, representing our assembled T7 genome.
-
-You can also examine the sequence identifiers:
-
-```bash
 grep '^>' Results/T7/Classification/T7_viridic.fasta
 ```
 
-Make sure every sequence has a **unique FASTA identifier**, so that the genomes can be distinguished in the VIRIDIC results. For example, avoid including the same accession twice.
+The count should equal the reference sequences **plus one** (your assembly). Check for duplicate FASTA identifiers:
 
 ```bash
-grep '^>' Results/T7/Classification/T7_viridic.fasta | cut -d ' ' -f 1 | sort | uniq -d
+grep '^>' Results/T7/Classification/T7_viridic.fasta \
+  | cut -d ' ' -f 1 | sort | uniq -d
 ```
 
-If this prints any identifiers, review your downloaded sequences before submitting.
+If identifiers are printed, resolve duplicates before submission.
 
-### 2.2. Running VIRIDIC
+### 2.2 Running VIRIDIC
 
 1. Open the [VIRIDIC web server](https://rhea.icbm.uni-oldenburg.de/VIRIDIC/).
-2. Create a new project.
-3. Upload the combined FASTA file (`T7_viridic.fasta`).
-4. Check that all sequences have been accepted.
-5. Run the analysis and explore the results.
+2. Create a project.
+3. Upload `Results/T7/Classification/T7_viridic.fasta`.
+4. Confirm that all sequences are accepted.
+5. Run the comparison and explore the matrix and visualisations.
 
-### 2.3. Interpreting the VIRIDIC Results
+### 2.3 Interpreting the VIRIDIC Results
 
-VIRIDIC generates a pairwise genomic similarity matrix and visualisations that allow us to examine relationships between the selected phage genomes.
-
-A high similarity value suggests closely related genomes, whereas lower similarity values indicate greater genomic divergence.
-
-You can also look for a precomputed T7 example in the [original Day 3 workshop repository](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/tree/main/day_3), which you can explore if the web server is busy or you do not have enough time to complete the analysis.
+Higher similarity generally indicates more closely related genomes. If the server is busy, consult the precomputed T7 example in the [original Day 3 workshop repository](https://github.com/quadram-institute-bioscience/phage-annotation-workshop/tree/main/day_3).
 
 **Questions to consider:**
 
-- ❓ Which reference genome is most similar to our assembled T7 genome?
-- ❓ Can you identify the approximate species and genus boundaries?
-- ❓ Do the VIRIDIC results agree with those from taxMyPhage and NCBI Virus?
-- ❓ Why is it important to include appropriate reference genomes when investigating taxonomic relationships?
+- Which reference genome is most similar to your T7 assembly?
+- Where do approximate species and genus boundaries appear?
+- Are the VIRIDIC results consistent with taxMyPhage and NCBI Virus?
+- Why does the choice of references matter?
 
-💡 **Remember:** VIRIDIC provides evidence of genomic similarity, but assigning a phage to a species or genus also requires consideration of current ICTV taxonomy and other relevant biological and genomic evidence.
+💡 **Remember:** Genomic similarity supports classification, but interpretation also depends on current ICTV taxonomy and additional biological/genomic evidence.
 
 ---
 
 ## 3. Preparing the Phylogenetic Analysis Environment
 
-For the next part of the workshop, we will use three bioinformatics tools to construct phylogenetic trees:
+The next exercise uses these three tools:
 
 | Tool | Purpose |
 |---|---|
-| [MAFFT](https://mafft.cbrc.jp/alignment/software/) | Performs multiple sequence alignment |
-| [TrimAl](https://trimal.readthedocs.io/) | Removes poorly aligned regions from multiple sequence alignments |
-| [IQ-TREE](https://iqtree.github.io/) | Constructs maximum-likelihood phylogenetic trees and assesses branch support |
+| [MAFFT](https://mafft.cbrc.jp/alignment/software/) | Multiple sequence alignment |
+| [TrimAl](https://trimal.readthedocs.io/) | Trimming potentially unreliable alignment regions |
+| [IQ-TREE](https://iqtree.github.io/) | Maximum-likelihood phylogenetic analysis and branch-support assessment |
 
-💡 **Note:** To save installation time and disk space during the workshop, these tools have already been installed together in a Conda environment on CLIMB. You do not need to install them individually. 
-
-Activate the environment:
+These programs are preinstalled in a CLIMB Conda environment. Activate it:
 
 ```bash
 conda activate /shared/team/users/arezoo/conda/taxon
 ```
 
-Check the installed tools:
+Check the tools:
 
 ```bash
 mafft --version
@@ -225,81 +180,66 @@ trimal -h
 iqtree --version
 ```
 
-The tested environment contains **MAFFT v7.526**, **TrimAl v1.5.rev1** and **IQ-TREE v3.1.4**.
+The tested environment contains **MAFFT v7.526**, **TrimAl v1.5.rev1**, and **IQ-TREE v3.1.4**.
 
-💡 **Remember:** If you open a new terminal or tmux session, you may need to reactivate the Conda environment before running these programs.
+💡 **Note:** Conda environment paths are software locations, **not input/output data paths**, so the `taxon` environment retains its absolute installation path. If you open another terminal or `tmux` session, reactivate the environment there.
 
 ---
 
 ## 4. Building a Marker Gene Tree
 
-In this practical, we will find DNA polymerase homologues in NCBI Virus, extract the DNA polymerase predicted from our assembled T7 genome, align the proteins with MAFFT, trim the alignment with TrimAl and infer a maximum-likelihood tree using IQ-TREE. We will explore the resulting tree in iTOL in Section 6.
+Here we will collect T7-related DNA polymerase proteins, extract the polymerase predicted from our own T7 assembly, align homologues with MAFFT, trim the alignment with TrimAl, and infer a maximum-likelihood tree with IQ-TREE. We will view the tree in iTOL in Section 6.
 
-### 4.1. Collecting Conserved Genes with NCBI Virus
+### 4.1 Collecting Conserved Genes with NCBI Virus
 
-In the same way that we looked for genomic relatives, we can search for particular sets of conserved proteins and download them quite easily.
-
-#### Search by Name
-
-Using the example of T7, we've seen that it belongs to the genus *Teseptimavirus*. Now we can search for `Teseptimavirus` in [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/) and refine the protein results to find **DNA polymerase I** sequences.
-
-For our practical, follow these steps:
+#### Search by name
 
 1. Open [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/).
-2. Under **Taxonomy Search**, enter `Teseptimavirus` and select the genus from the dropdown menu (`taxid:110456`).
-3. On the results page, select the **Protein** tab.
-4. In the left-hand **Refine Results** panel, expand **Genome Organization → Has Proteins**.
-5. Enter `DNA polymerase` and select **DNA polymerase I** from the suggested protein names.
-6. Select approximately **10–15 DNA polymerase sequences** from representative phages.
-7. Download the selected proteins in **FASTA format**.
+2. Search **Taxonomy** for `Teseptimavirus` (taxid: `110456`).
+3. Select the **Protein** tab.
+4. Under **Refine Results → Genome Organization → Has Proteins**, search for **DNA polymerase I**.
+5. Select **10–15 representative protein sequences**.
+6. Download the protein sequences as FASTA.
 
-In our tested example, we selected 15 reference DNA polymerase sequences from different phages, including *Escherichia*, *Yersinia* and *Salmonella* phages.
+The tested exercise used 15 reference polymerase proteins, including proteins from *Escherichia*, *Yersinia*, and *Salmonella* phages.
 
-💡 **Tip:** Avoid selecting many sequences from the same phage or numerous nearly identical isolates. A representative dataset is generally more informative than a very large collection of redundant sequences.
+💡 **Tip:** Prefer a representative set over many nearly identical isolates.
 
-#### Search by Sequence
+#### Search by sequence
 
-Alternatively, use the annotated genome to copy a suitable marker protein sequence and search for its homologues.
+Alternatively, search NCBI Virus using an annotated marker protein. Marker choice depends on the phage group: consult [ICTV Taxonomy](https://ictv.global/taxonomy), [ICTV Reports](https://ictv.global/report), and relevant publications. Examples include **TerL**, **major capsid protein**, and **DNA polymerase**, when appropriate homologues exist.
 
-The choice of marker gene will depend on your phage. Use the [ICTV Taxonomy](https://ictv.global/taxonomy) resources, [ICTV Reports](https://ictv.global/report) or published manuscripts to determine which markers are most appropriate for the taxonomic group being investigated.
+Keep the dataset manageable (preferably **fewer than 50 sequences**), and include a suitable outgroup where possible. **All marker sequences must be homologous and alignable.**
 
-When in doubt, commonly investigated markers include **terminase large subunit (TerL)**, **major capsid protein** or **DNA polymerase**, provided that suitable homologues are available.
+### 4.2 Practical Exercise — Preparing Our T7 DNA Polymerase Dataset
 
-Use the protein sequence search function, refine your results to a manageable number of sequences (**fewer than 50**) with suitable outgroups where available, and download them in FASTA format.
+#### Step 1 — Identify the T7 DNA polymerase
 
-💡 **Remember:** All sequences used for a marker-gene phylogeny should represent homologous proteins suitable for alignment.
-
-### 4.2. Practical Exercise — Preparing Our T7 DNA Polymerase Dataset
-
-Before building our phylogenetic tree, we need to combine the DNA polymerase sequences downloaded from NCBI Virus with the DNA polymerase predicted from our own assembled T7 genome.
-
-#### Step 1 — Identify the T7 DNA Polymerase
-
-First, return to your workspace and prepare the classification directory:
+Return to your workspace:
 
 ```bash
-cd "$WSUSER"
+cd /shared/team/users/your_username
 mkdir -p Results/T7/Classification
 ```
 
-Search the Pharokka annotation table for DNA polymerase:
+Search the Pharokka annotation table:
 
 ```bash
 grep -i 'DNA polymerase' \
   Results/T7/Annotation/T7_Pharokka/T7_cds_final_merged_output.tsv
 ```
 
-In our tested T7 assembly, the DNA polymerase was identified as:
+In the tested T7 annotation, the polymerase was:
 
 `BLWEMVFB_CDS_0015 — DNA polymerase I`
 
-The amino acid sequences predicted by Pharokka are available in:
+Protein sequences are stored in:
 
 `Results/T7/Annotation/T7_Pharokka/phanotate.faa`
 
-#### Step 2 — Extract Our DNA Polymerase Sequence
+#### Step 2 — Extract your DNA polymerase sequence
 
-We can use `awk` to extract the selected protein from the FASTA file:
+First, **confirm the identifier in your own Pharokka result**. If it differs, replace `BLWEMVFB_CDS_0015` below with your actual CDS identifier.
 
 ```bash
 awk '
@@ -311,261 +251,170 @@ awk '
   > Results/T7/Classification/T7_DNA_polymerase_query.faa
 ```
 
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
+| Command/option | Explanation |
 |---|---|
-| `awk` | Processes text files by identifying patterns and performing actions |
-| `/^>/` | Recognises FASTA header lines beginning with `>` |
-| `$1` | Refers to the first whitespace-separated field |
-| `keep` | A variable used to retain the selected protein header and its sequence |
-| `>` | Redirects output to a new file |
+| `awk` | Processes text using patterns and actions |
+| `/^>/` | Matches FASTA header lines |
+| `$1` | First whitespace-separated field |
+| `keep` | Retains the chosen FASTA header and sequence |
+| `>` (outside `awk`) | Redirects output into a file |
 
-Check the extracted protein:
+Check the result:
 
 ```bash
 grep '^>' Results/T7/Classification/T7_DNA_polymerase_query.faa
 ```
 
-Our tested T7 DNA polymerase contained **704 amino acids**.
+The polymerase in the tested assembly contained **704 amino acids**. **Identifiers can vary between annotation runs.**
 
-💡 **Note:** CDS identifiers can differ between annotation runs, so make sure you extract the correct DNA polymerase from your own results.
+#### Step 3 — Upload reference proteins to CLIMB
 
-#### Step 3 — Upload the Reference Proteins to CLIMB
-
-Download the selected DNA polymerase protein sequences from NCBI Virus to your computer.
-
-In CLIMB JupyterLab, navigate to:
-
-`Results/T7/Classification/`
-
-Upload the downloaded FASTA file using the JupyterLab file browser.
-
-NCBI Virus may save the downloaded file as `sequences.fasta`.
-
-Return to your CLIMB Terminal:
+Use the JupyterLab file browser to upload the protein FASTA downloaded from NCBI Virus into `Results/T7/Classification/`. If its filename is `sequences.fasta`, rename it:
 
 ```bash
-cd "$WSUSER/Results/T7/Classification"
+mv Results/T7/Classification/sequences.fasta \
+  Results/T7/Classification/T7_DNA_polymerase_relatives.faa
 ```
 
-Rename the downloaded file:
+If it already has the correct name, do not run `mv`. Check it:
 
 ```bash
-mv sequences.fasta T7_DNA_polymerase_relatives.faa
+grep -c '^>' Results/T7/Classification/T7_DNA_polymerase_relatives.faa
+grep '^>' Results/T7/Classification/T7_DNA_polymerase_relatives.faa
 ```
 
-**What do the commands and options mean?**
+Our tested download had **15 DNA polymerase reference proteins**, including `NP_041982.1` from T7.
 
-| Command or option | Explanation |
-|---|---|
-| `mv` | Moves or renames a file |
-| `grep -c '^>'` | Counts FASTA sequence headers |
-| `grep '^>'` | Displays FASTA sequence identifiers |
-
-Check the downloaded sequences:
+#### Step 4 — Combine your protein with the references
 
 ```bash
-grep -c '^>' T7_DNA_polymerase_relatives.faa
-grep '^>' T7_DNA_polymerase_relatives.faa
+cat Results/T7/Classification/T7_DNA_polymerase_query.faa \
+  Results/T7/Classification/T7_DNA_polymerase_relatives.faa \
+  > Results/T7/Classification/T7_DNA_polymerase.fasta
 ```
 
-In our test, the downloaded file contained **15 reference DNA polymerase proteins**, including the T7 reference protein `NP_041982.1`.
-
-#### Step 4 — Combine the Protein Sequences
-
-❗ **Don't forget to include the protein from your own assembled T7 genome!**
-
-Combine the downloaded reference proteins with our T7 DNA polymerase:
+Check the count and unique identifiers:
 
 ```bash
-cat T7_DNA_polymerase_query.faa \
-    T7_DNA_polymerase_relatives.faa \
-    > T7_DNA_polymerase.fasta
+grep -c '^>' Results/T7/Classification/T7_DNA_polymerase.fasta
+
+grep '^>' Results/T7/Classification/T7_DNA_polymerase.fasta \
+  | cut -d ' ' -f 1 | sort | uniq -d
 ```
 
-Check the combined FASTA file:
+The tested dataset had **16 sequences** and no duplicated identifiers. Including T7's RefSeq polymerase is intentional, to compare it with the query predicted from our assembly; in the test they were identical across the alignment.
 
-```bash
-# Count the sequences
-grep -c '^>' T7_DNA_polymerase.fasta
-# Check for duplicate sequence identifiers
-grep '^>' T7_DNA_polymerase.fasta | cut -d ' ' -f 1 | sort | uniq -d
-```
+### 4.3 Multiple Sequence Alignment
 
-Our tested dataset contained **16 protein sequences**, with no duplicate identifiers. The reference T7 protein is included deliberately for comparison; it was identical to our query across the alignment.
+Multiple sequence alignment (MSA) compares homologous amino acid positions. We will use [MAFFT 7](https://doi.org/10.1093/molbev/mst010).
 
-💡 **Tip:** The `cat` command combines the contents of files. The `sort | uniq -d` pipeline helps identify sequence identifiers that appear more than once.
-
-### 4.3. Multiple Sequence Alignment
-
-The first step in building a phylogenetic tree is performing a **multiple sequence alignment (MSA)**. This allows us to compare homologous amino acid positions across different proteins.
-
-There are many great alignment tools available. Today we will use [MAFFT version 7](https://doi.org/10.1093/molbev/mst010), already installed in our `taxon` Conda environment.
-
-Activate the environment:
+Activate the tree-analysis environment if necessary:
 
 ```bash
 conda activate /shared/team/users/arezoo/conda/taxon
 ```
 
-Make sure you are working in the correct directory:
+**Stay in your workspace** (`/shared/team/users/your_username`) and use full relative file paths throughout:
 
 ```bash
-cd "$WSUSER/Results/T7/Classification"
+mafft --auto Results/T7/Classification/T7_DNA_polymerase.fasta \
+  > Results/T7/Classification/mafft_T7_DNA_polymerase.fasta
 ```
 
-To access the help menu:
-
-```bash
-mafft --help
-```
-
-If you are unsure which alignment settings to use, MAFFT provides an automatic option:
-
-```bash
-mafft --auto T7_DNA_polymerase.fasta \
-  > mafft_T7_DNA_polymerase.fasta
-```
-
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
+| Command/option | Explanation |
 |---|---|
-| `mafft` | Runs the multiple sequence alignment program |
-| `--auto` | Automatically selects an alignment strategy |
-| `T7_DNA_polymerase.fasta` | Input protein sequences |
-| `>` | Saves the alignment to a new FASTA file |
+| `mafft` | Runs multiple sequence alignment |
+| `--auto` | Automatically chooses an alignment method |
+| `Results/T7/Classification/T7_DNA_polymerase.fasta` | Input proteins |
+| `>` | Writes the alignment to the indicated file |
 
-💡 **Tip:** It is good practice to name your output files so that you remember what you did. For example, if the input is `T7_DNA_polymerase.fasta`, we can name the output `mafft_T7_DNA_polymerase.fasta`.
+In the tested analysis, **16 proteins** aligned over **728 amino acid positions**, using L-INS-i.
 
-In our tested analysis, MAFFT aligned **16 proteins** and produced an alignment of **728 amino acid positions**, using the L-INS-i strategy.
-
-### 4.4. Checking the MSA
-
-There are several ways to visualise multiple sequence alignments.
-
-We can take a quick look on the command line using:
+### 4.4 Checking the MSA
 
 ```bash
-less mafft_T7_DNA_polymerase.fasta
+less Results/T7/Classification/mafft_T7_DNA_polymerase.fasta
 ```
 
-Press `Q` to exit `less`.
+Press `Q` to exit. Alternatively, download and inspect the alignment in [UGENE](https://ugene.net/) or [SeaView](https://doua.prabi.fr/software/seaview). Look for unusual insertions, missing regions, or excessive gaps; if needed, curate the input proteins and realign.
 
-Alternatively, download the alignment and open it in [UGENE](https://ugene.net/) or [SeaView](https://doua.prabi.fr/software/seaview) to inspect the sequences more closely.
+### 4.5 Trimming the Alignment
 
-Look for sequences with unusually long insertions, missing regions or excessive gaps. If necessary, remove unsuitable sequences from the original FASTA file and repeat the alignment.
-
-### 4.5. Trimming the Alignment
-
-We will use [TrimAl](https://trimal.readthedocs.io/) to perform a quick automatic trimming of our MSA using the `gappyout` setting.
-
-Trimming removes selected alignment columns that contain gaps or may be less reliable for phylogenetic analysis.
-
-To access the help menu:
-
-```bash
-trimal -h
-```
-
-Run TrimAl:
+TrimAl can remove selected gappy or less reliable columns:
 
 ```bash
 trimal \
-  -in mafft_T7_DNA_polymerase.fasta \
-  -out mafft_gappyout_T7_DNA_polymerase.fasta \
+  -in Results/T7/Classification/mafft_T7_DNA_polymerase.fasta \
+  -out Results/T7/Classification/mafft_gappyout_T7_DNA_polymerase.fasta \
   -gappyout
 ```
 
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
+| Command/option | Explanation |
 |---|---|
-| `trimal` | Runs the alignment-trimming program |
-| `-in` | Specifies the input multiple sequence alignment |
-| `-out` | Specifies the trimmed alignment output file |
-| `-gappyout` | Automatically selects columns to retain based on gap patterns |
+| `trimal` | Runs the alignment trimming tool |
+| `-in` | Input alignment |
+| `-out` | Trimmed alignment output |
+| `-gappyout` | Automatic gap-based column selection |
 
-### 4.6. Checking the Trimmed MSA
+### 4.6 Checking the Trimmed MSA
 
-Check that the trimmed alignment contains all 16 proteins:
-
-```bash
-grep -c '^>' mafft_gappyout_T7_DNA_polymerase.fasta
-```
-
-You can also use TrimAl to investigate sequence identity:
+Confirm the sequence count:
 
 ```bash
-# Before trimming
-trimal -in mafft_T7_DNA_polymerase.fasta -sident
-# After trimming
-trimal -in mafft_gappyout_T7_DNA_polymerase.fasta -sident
+grep -c '^>' Results/T7/Classification/mafft_gappyout_T7_DNA_polymerase.fasta
 ```
 
-In our test, the average pairwise sequence identity increased from **97.02% before trimming** to **97.58% after trimming**. This does not, by itself, establish that the trimmed alignment is better.
+Compare sequence identity before and after trimming:
 
-Our trimmed alignment contained **704 amino acid positions**.
+```bash
+trimal -in Results/T7/Classification/mafft_T7_DNA_polymerase.fasta -sident
+trimal -in Results/T7/Classification/mafft_gappyout_T7_DNA_polymerase.fasta -sident
+```
 
-Interestingly, our assembled T7 DNA polymerase (`BLWEMVFB_CDS_0015`) was **100% identical** to the NCBI T7 reference protein (`NP_041982.1`) across the aligned positions.
+In our example, average pairwise identity changed from **97.02%** to **97.58%**, and the trimmed alignment contained **704 amino acid positions**. The query polymerase and the T7 reference `NP_041982.1` were identical across aligned positions.
 
-❓ **Check the MSA again in UGENE or SeaView.** What has changed? Is the alignment of sufficient quality to proceed with phylogenetic analysis?
+💡 **Remember:** Increased percentage identity does not by itself demonstrate a better alignment. Excessive trimming may remove informative sites.
 
-💡 **Remember:** Trimming does not automatically improve an alignment. Removing too many positions may also remove useful phylogenetic information.
+### 4.7 Tree Building
 
-### 4.7. Tree Building
-
-We will use the [IQ-TREE](https://iqtree.github.io/) suite to construct a **maximum-likelihood phylogenetic tree**.
-
-IQ-TREE includes methods for selecting evolutionary models and evaluating the statistical support of inferred relationships.
-
-Depending on which parameters you use, different methodological references may need to be cited when publishing a tree built with IQ-TREE.
-
-In our `taxon` environment, we have **IQ-TREE v3.1.4**.
-
-Run:
+We will use [IQ-TREE](https://iqtree.github.io/) to infer a maximum-likelihood phylogenetic tree, select a substitution model, and estimate branch support.
 
 ```bash
 iqtree \
-  -s mafft_gappyout_T7_DNA_polymerase.fasta \
+  -s Results/T7/Classification/mafft_gappyout_T7_DNA_polymerase.fasta \
   -m MFP \
   -B 1000 \
   -alrt 1000 \
   -T 4
 ```
 
-**What do the commands and options mean?**
-
-| Command or option | Explanation |
+| Command/option | Explanation |
 |---|---|
-| `iqtree` | Runs the IQ-TREE phylogenetic analysis program |
-| `-s` | Specifies the input multiple sequence alignment |
-| `-m MFP` | Uses ModelFinder Plus to select an appropriate substitution model |
-| `-B 1000` | Performs 1,000 ultrafast bootstrap replicates to estimate branch support |
-| `-alrt 1000` | Performs 1,000 SH-aLRT replicates to assess branch support |
+| `iqtree` | Runs IQ-TREE |
+| `-s` | Input alignment |
+| `-m MFP` | ModelFinder Plus substitution-model selection |
+| `-B 1000` | 1,000 ultrafast bootstrap replicates |
+| `-alrt 1000` | 1,000 SH-aLRT replicates |
 | `-T 4` | Uses four CPU threads |
 
-If everything runs successfully, IQ-TREE generates several output files:
+Important output files are created **next to the input alignment** in `Results/T7/Classification/`:
 
-| File extension | Description |
+| Extension | Meaning |
 |---|---|
-| `.iqtree` | Detailed analysis report, including model selection and tree statistics |
-| `.log` | Record of the analysis |
-| `.treefile` | Maximum-likelihood phylogenetic tree |
-| `.contree` | Consensus tree containing support information |
-| `.mldist` | Estimated evolutionary distances between sequences |
+| `.iqtree` | Detailed analysis and model report |
+| `.log` | Run log |
+| `.treefile` | Inferred maximum-likelihood tree |
+| `.contree` | Consensus tree with support information |
+| `.mldist` | Estimated evolutionary distances |
 
-We suggest checking the `.iqtree` report first, because it provides details about the methods used and the inferred phylogeny.
-
-For example:
+Review the report:
 
 ```bash
 grep -E 'Input data|Best-fit model|Model of substitution' \
-  mafft_gappyout_T7_DNA_polymerase.fasta.iqtree
+  Results/T7/Classification/mafft_gappyout_T7_DNA_polymerase.fasta.iqtree
 ```
 
-In our tested analysis, IQ-TREE reported:
+In our example, the output was:
 
 ```text
 Input data: 16 sequences with 704 amino-acid sites
@@ -573,80 +422,50 @@ Best-fit model according to BIC: JTTDCMUT+G4
 Model of substitution: JTTDCMUT+G4
 ```
 
-The `JTTDCMUT+G4` model describes amino acid substitution patterns and allows evolutionary rates to vary among alignment sites.
-
-The analysis also calculated **SH-aLRT and ultrafast bootstrap support values**, which we can examine when interpreting our phylogenetic tree.
-
-💡 **Remember:** Statistical support values help us evaluate the reliability of particular branches, but they do not guarantee that the inferred evolutionary relationships are correct.
-
-Once the analysis is complete, you can open the `.treefile` or `.contree` file in a phylogenetic tree viewer.
-
-In Section 6, we will use **iTOL** to visualise our tree and investigate the relationships between our T7 DNA polymerase and its closest homologues.
+`JTTDCMUT+G4` models amino acid substitutions and variation in substitution rates among sites. SH-aLRT and ultrafast bootstrap values help assess support for inferred branches, but do not guarantee correctness.
 
 ---
 
-##  Optional — 5. One-Click Trees with Phylogeny.fr 
+## Optional — 5. One-Click Trees with Phylogeny.fr
 
-If you don't have many sequences and want a quick look at what their phylogenetic tree might look like, we recommend [Phylogeny.fr One Click Mode](https://www.phylogeny.fr/analysis/one-click).
-
-In One Click Mode, the software makes most of the decisions about multiple sequence alignment, alignment curation and tree-building methods for you. Simply upload a `.fasta` file containing your nucleotide or amino acid sequences, select an analysis mode and let the web server generate a phylogenetic tree.
-
-The current workflow includes:
-
-- Alignment: MAFFT
-- Alignment curation: ClipKit (optional)
-- Tree building: FastTree (Fast mode) or IQ-TREE (Accurate mode)
-- Tree visualisation: Interactive tree viewer
-
-### Try It Yourself!
+For a quick exploratory tree, try [Phylogeny.fr One Click Mode](https://www.phylogeny.fr/analysis/one-click). It automatically runs alignment, optional curation, tree inference, and visualisation steps. Depending on the selected mode, the workflow uses MAFFT, optional ClipKIT, and FastTree (Fast) or IQ-TREE (Accurate).
 
 1. Open [Phylogeny.fr One Click Mode](https://www.phylogeny.fr/analysis/one-click).
-2. Upload the `T7_DNA_polymerase.fasta` file used in our previous exercise.
-3. Select **Fast** or **Accurate** mode and run the analysis.
-4. Compare the resulting tree with the one generated using MAFFT, TrimAl and IQ-TREE on CLIMB.
+2. Upload `Results/T7/Classification/T7_DNA_polymerase.fasta` from your CLIMB workspace.
+3. Run **Fast** or **Accurate** mode.
+4. Compare the topology with your MAFFT → TrimAl → IQ-TREE analysis.
 
-❓ Are the relationships between the phages consistent across the two trees?
+**Question:** Are the inferred relationships consistent between methods?
 
-💡 **Remember:** One-click tools are convenient for exploratory analyses, but it is still important to understand the methods used and assess the quality of the resulting tree.
+💡 **Remember:** One-click tools are useful for exploration, but alignment quality, model choice, and support should still be evaluated.
 
 ---
 
 ## 6. Investigating Your Tree with iTOL
 
-The [Interactive Tree of Life (iTOL)](https://itol.embl.de/) is a web-based tool commonly used to **visualise, explore and annotate phylogenetic trees**.
+The [Interactive Tree of Life (iTOL)](https://itol.embl.de/) can be used to visualise and annotate phylogenetic trees.
 
+**New to phylogenetics?** Read the [EMBL-EBI guide to interpreting relatedness](https://www.ebi.ac.uk/training/online/courses/introduction-to-phylogenetics/what-is-a-phylogeny/interpreting-patterns-of-relatedness/) or the [Khan Academy phylogenetic trees guide](https://www.khanacademy.org/science/biology/her/tree-of-life/a/phylogenetic-trees).
 
-💡 **New to phylogenetic trees?**
-
-Before exploring your tree in iTOL, take a few minutes to learn how to interpret evolutionary relationships:
-
-- [Reading phylogenetic trees — EMBL-EBI](https://www.ebi.ac.uk/training/online/courses/introduction-to-phylogenetics/what-is-a-phylogeny/interpreting-patterns-of-relatedness/)
-- [Phylogenetic trees — Khan Academy](https://www.khanacademy.org/science/biology/her/tree-of-life/a/phylogenetic-trees)
-
-**Remember:** Two sequences appearing next to each other on a tree are not necessarily the closest relatives. Look at how their branches connect and, for a rooted tree, identify their most recent common ancestor. Branch lengths can also indicate the amount of evolutionary change when the tree is drawn to scale.
-
-You can use the free version to explore your trees, although some features and storage options may require a subscription.
-
-### Try It Yourself!
-
-1. Open the [iTOL website](https://itol.embl.de/).
-2. Download the `.contree` or `.treefile` generated by IQ-TREE from your CLIMB JupyterLab workspace.
-3. Upload your tree file to iTOL.
-4. Explore the available visualisation options, including tree layout, branch labels, node support values and rooting.
-
-Try displaying your tree in different layouts and examining how closely related phages cluster together.
+1. Open [iTOL](https://itol.embl.de/).
+2. In JupyterLab, find one of the tree files:
+   - `Results/T7/Classification/mafft_gappyout_T7_DNA_polymerase.fasta.treefile`
+   - `Results/T7/Classification/mafft_gappyout_T7_DNA_polymerase.fasta.contree`
+3. Download the tree file from CLIMB and upload it to iTOL.
+4. Explore layouts, leaf labels, branch support, and rooting.
 
 **Questions to consider:**
 
-❓ Which phages form closely related groups?
+- Which phages form closely related groups?
+- Which inferred branches are well supported?
+- Does changing the *layout* change the inferred relationships?
+- Is there a suitable outgroup for rooting?
 
-❓ Which branches have strong statistical support?
+💡 **Remember:** Adjacent leaf labels are not necessarily nearest relatives. Interpret shared ancestry from branch connections; for scaled trees, branch lengths reflect estimated change. Layout changes do not alter topology, but rooting affects evolutionary interpretation.
 
-❓ Does changing the tree layout affect the evolutionary relationships?
+### Optional advanced challenge — Add an outgroup
 
-❓ Can you identify an appropriate outgroup to root your tree?
+The reference dataset uses closely related *Teseptimavirus* DNA polymerases without a designated outgroup. Find an alignable polymerase from a more distant, related phage genus, rerun MAFFT → TrimAl → IQ-TREE, and compare rooted and unrooted views in iTOL.
 
-💡 **Remember:** Changing the visual layout of a tree does not change the inferred evolutionary relationships. However, rooting the tree affects how we interpret the direction of evolutionary relationships, so an appropriate outgroup or other rooting evidence is needed.
-
-**🧠 Optional advanced challenge** — Explore outgroups: Our T7 DNA polymerase dataset contains closely related proteins from *Teseptimavirus* but no designated outgroup. Can you find a suitable homologous DNA polymerase from a related, more distant genus, repeat the MAFFT → TrimAl → IQ-TREE workflow, and compare the rooted and unrooted representations in iTOL? Select an outgroup that can still be aligned reliably with the ingroup.
+---
 
