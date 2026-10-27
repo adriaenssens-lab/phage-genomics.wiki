@@ -292,8 +292,6 @@ It is also important to distinguish between two related processes:
 - **Structural annotation** identifies genomic features, including the locations, boundaries and orientations of predicted coding sequences.
 - **Functional annotation** attempts to assign biological roles to predicted proteins, often through comparisons with characterised sequences or protein families.
 
-In the next section, we will use **Pharokka**, a phage-specific genome annotation pipeline that combines gene prediction with functional annotation, to investigate the coding sequences and potential protein functions in our assembled T7 genome.
-
 ---
 ---
 ## 3. Automated Phage Genome Annotation with Pharokka
