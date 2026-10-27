@@ -16,29 +16,7 @@ ls
 ```
 
 
-### 1.2. Create a symbolic link to the shared INPUT reads
-
-The original sequencing reads are stored in a shared directory on CLIMB. Rather than copying these large files into your own workspace, create a **symbolic link** (shortcut) to them.
-
-From your own workspace, run:
-
-```bash
-cd /shared/team/users/your_username
-ln -s /shared/team/masterclass/viral_genomics/raw_reads/INPUT_2026 INPUT_2026
-```
-
-This creates an entry named `INPUT_2026` in your workspace, pointing to the shared INPUT directory. **Run this command only once**; if the link already exists from Day 1, use the existing link. The link gives you a local-looking path (`INPUT_2026/...`) to shared reads; it does not redirect your own `Results/T7/...` output files.
-
-Check the link and inspect the available files:
-
-```bash
-ls -ld INPUT_2026
-ls INPUT_2026/
-```
-
-> **Remember:** You can access the shared INPUT reads through `INPUT_2026/` without duplicating the data. Analyses and results should still be saved in your own `Results/T7/` directory.
-
-### 1.3. Explore the results hierarchy
+### 1.2. Explore the results hierarchy
 
 Before starting Day 2, let's explore the files and directories created during Day 1.
 
@@ -120,7 +98,7 @@ Results/T7/
 > **Remember:** The contents of your `Results/T7/` directory depend on which Day 1 exercises you completed. Optional analysis folders may not be present.
 >
 
-### 1.4. Select the T7 genome for annotation
+### 1.3. Select the T7 genome for annotation
 
 During Day 1, we assembled the T7 Illumina reads using Shovill and prepared a final FASTA for subsequent analysis. **Everyone will use the same file name for Day 2:**
 
