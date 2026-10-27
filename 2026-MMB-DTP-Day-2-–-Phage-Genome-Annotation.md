@@ -1,6 +1,3 @@
-# 2026 MMB DTP – Day 2: Phage Genome Annotation
-
-
 ## 1. Preparing Your CLIMB Workspace for Genome Annotation
 
 We will continue working with the T7 genome assembled during Day 1. Run all relative-path commands from your personal workspace (`/shared/team/users/your_username`). The `INPUT_2026/` symbolic link provides access to the shared reads, while `Results/T7/` holds your own files.
