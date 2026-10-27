@@ -1105,21 +1105,19 @@ abricate --version
 abricate --list
 ```
 
-The tested installation was **ABRicate v1.0.1**, with CARD and VFDB database snapshots dated **14 January 2025**. Database versions may change.
-
 ### 11.2. Run CARD and VFDB screens
 
 ```bash
 mkdir -p Results/T7/Annotation/T7_ABRicate
 
-abricate --db card --threads 4 Results/T7/Assemblies/T7_shovill/T7_final.fasta \
+abricate --db card --threads 4 Results/T7/Annotation/T7_final.fasta \
   > Results/T7/Annotation/T7_ABRicate/T7_CARD.tsv
 
-abricate --db vfdb --threads 4 Results/T7/Assemblies/T7_shovill/T7_final.fasta \
+abricate --db vfdb --threads 4 Results/T7/Annotation/T7_final.fasta \
   > Results/T7/Annotation/T7_ABRicate/T7_VFDB.tsv
 ```
 
-By default this installation uses minimum **80% nucleotide identity** and **80% coverage**. Inspect each report:
+By default this installation uses minimum 80% nucleotide identity and 80% coverage. Inspect each report:
 
 ```bash
 cat Results/T7/Annotation/T7_ABRicate/T7_CARD.tsv
