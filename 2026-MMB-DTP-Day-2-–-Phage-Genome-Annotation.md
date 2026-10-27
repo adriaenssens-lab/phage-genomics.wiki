@@ -1003,6 +1003,9 @@ head -n 10 Results/T7/Annotation/T7_100bp_upstream.fasta
 Then we can use the output file to search for patterns using [MEME](https://meme-suite.org/meme/). 
 If all goes well, you will be able to find conserved ribosome binding site motifs and at least one putative promoter sequence. As with the terminators, you will now need to verify whether these promoters are logically situated given the location of the CDSs.  
 
+
+
+
 ---
 ---
 ## 8. Tidying Up Your GenBank File
