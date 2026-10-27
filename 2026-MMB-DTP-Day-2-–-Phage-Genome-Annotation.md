@@ -472,6 +472,8 @@ After annotating our T7 genome with Pharokka, we can explore the predicted codin
 
 Genome visualisation is particularly useful for identifying gene orientation, overlapping CDSs, regions containing hypothetical proteins and potential areas requiring further investigation.
 
+
+
 ### 4.1. Visualising the Genome with Pharokka Plotter
 
 Pharokka includes a plotting function that generates a graphical representation of the annotated genome. The genome map displays predicted genes, their positions and orientations, and their assigned functional categories. The plotting function is included in our existing `annotation_tools` environment, so no additional installation is required.
@@ -537,7 +539,17 @@ Use `pharokka plot --help` to examine further options. If the required annotatio
 
 💡 **Key concept:** Genome maps provide a useful overview of gene organisation, but they do not establish the accuracy of every predicted gene or functional assignment.
 
-### 4.2. Exploring Annotated Genomes with UGENE — Optional
+### 4.2. Visualising the Genome Annotations with GenBankViz
+
+We can explore the predicted genes and their functions using GenBankViz, a free, browser-based genome visualisation tool.
+
+GenBankViz does not require software installation, making it particularly useful for exploring genome annotations directly from your own computer.
+
+**Website:** [GenBankViz](https://linsalrob.github.io/GenBankViz/)
+
+#### Try it Yourself!
+
+### 4.3. Exploring Annotated Genomes with UGENE — Optional
 
 [Unipro UGENE](https://ugene.net/) is a free, open-source bioinformatics application used to visualise and explore biological sequences and their annotations.
 
@@ -571,7 +583,7 @@ UGENE allows you to examine several types of information, including:
 
 The arrangement of these views may vary depending on the version of UGENE and the selected display settings.
 
-### 4.3. Checking the Orientation of the T7 Genome — Optional
+### 4.4. Checking the Orientation of the T7 Genome — Optional
 
 Genome orientation is an important consideration when comparing newly assembled phage genomes with reference sequences.
 
