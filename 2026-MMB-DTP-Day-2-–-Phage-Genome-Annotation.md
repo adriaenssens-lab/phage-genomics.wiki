@@ -36,13 +36,6 @@ ls -ld INPUT_2026
 ls INPUT_2026/
 ```
 
-| Command / option | Explanation |
-|---|---|
-| `ln -s` | Creates a symbolic link instead of copying the original files |
-| `/shared/team/masterclass/viral_genomics/raw_reads/INPUT_2026` | Shared directory containing the workshop INPUT reads |
-| `INPUT_2026` | Name of the shortcut created in your current working directory |
-| `ls -ld` | Shows the link itself and its target |
-
 > **Remember:** You can access the shared INPUT reads through `INPUT_2026/` without duplicating the data. Analyses and results should still be saved in your own `Results/T7/` directory.
 
 ### 1.3. Explore the results hierarchy
@@ -68,6 +61,8 @@ For a clearer view, we can use `tree`, which displays files and directories in a
 **If `tree` is available in your active environment**, check its version (the preceding `find` command works without `tree`):
 
 ```bash
+conda activate /shared/team/users/arezoo/conda/alignment_env
+
 tree --version
 ```
 
@@ -75,6 +70,10 @@ Display the directory structure:
 
 ```bash
 tree -L 3 Results/T7/
+
+#OR
+
+tree -L 4 Results/T7/
 ```
 
 
@@ -1415,7 +1414,7 @@ conda activate /shared/team/conda/evelien.mmb-dtp/hybracterENV
 
 **Environment:** `alignment_env`
 
-**Path:** An individual workshop setup; this personal environment is not guaranteed to be available to other students.
+**Path:** conda activate /shared/team/users/arezoo/conda/alignment_env
 
 | Tool | Version |
 |---|---|
