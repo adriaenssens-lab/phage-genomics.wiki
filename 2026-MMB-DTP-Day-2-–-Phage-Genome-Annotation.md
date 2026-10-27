@@ -547,7 +547,7 @@ GenBankViz does not require software installation, making it particularly useful
 
 **Website:** [GenBankViz](https://linsalrob.github.io/GenBankViz/)
 
-#### Try it Yourself!
+💡  Try it Yourself!
 
 ### 4.3. Exploring Annotated Genomes with UGENE — Optional
 
