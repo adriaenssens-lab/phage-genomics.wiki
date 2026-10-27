@@ -257,9 +257,12 @@ Repeat the analysis after changing one parameter at a time, such as the minimum 
 
 **Questions to consider:**
 
-- ❓ What happens when you change the parameters?
-- ❓ Do all the predicted ORFs meet our definition of an ORF?
-- ❓ Can you identify overlapping ORFs or ORFs located on opposite DNA strands?
+❓ What happens when you change the parameters?
+
+❓ Do all the predicted ORFs meet our definition of an ORF?
+
+❓ Can you identify overlapping ORFs or ORFs located on opposite DNA strands?
+
 
 💡 **Key concept:** Identifying an ORF does not establish that it is a genuine gene. Some ORFs occur by chance, and additional evidence is needed to identify likely protein-coding regions.
 
@@ -456,11 +459,16 @@ Your results may differ if you use a different assembly or gene-prediction metho
 
 **Optional: Questions to consider:**
 
-- ❓ How many coding sequences were predicted?
-- ❓ How many proteins were assigned a putative function?
-- ❓ How many remain classified as having unknown functions?
-- ❓ What proportion of the genome is predicted to encode proteins?
-- ❓ Why might some predicted proteins remain uncharacterised?
+❓ How many coding sequences were predicted?
+
+❓ How many proteins were assigned a putative function?
+
+❓ How many remain classified as having unknown functions?
+
+❓ What proportion of the genome is predicted to encode proteins?
+
+❓ Why might some predicted proteins remain uncharacterised?
+
 
 💡 **Key concept:** Automated genome annotation produces predictions based on computational evidence. A predicted CDS or assigned protein function is not necessarily experimentally validated.
 
@@ -894,9 +902,12 @@ We analysed our 39,905 bp T7 genome using TerminatorNet, which identified nine c
 
 **Questions to consider:**
 
-- Which candidate has the most negative folding energy?
-- Does a more stable stem-loop always have a higher prediction score?
-- Are the predicted terminators located within coding sequences or in intergenic regions?
+❓ Which candidate has the most negative folding energy?
+
+❓Does a more stable stem-loop always have a higher prediction score?
+
+❓Are the predicted terminators located within coding sequences or in intergenic regions?
+
 
 **Optional – Try it out for yourself** You can use [UGENE](https://ugene.net/) to locate the predicted terminators in the annotated genome and use the `Add annotation` feature to include candidate terminators.
 
@@ -1278,9 +1289,9 @@ Using what you have learned:
 
 **Questions to consider:**
 
-- How does genome size influence the number of predicted CDSs?
-- Are the proportions of hypothetical proteins similar?
-- What additional challenges arise when annotating a larger phage genome?
+❓ How does genome size influence the number of predicted CDSs?
+❓ Are the proportions of hypothetical proteins similar?
+❓ What additional challenges arise when annotating a larger phage genome?
 
 💡 **Note:** This exercise is entirely optional and can be completed after the workshop.
 
