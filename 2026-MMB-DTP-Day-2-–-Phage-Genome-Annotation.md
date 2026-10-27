@@ -974,20 +974,28 @@ Promoters can be difficult to predict because phages may use different promoter 
 First, we will extract sequences upstream of predicted CDSs using Ryan's script from the original workshop, which is available on CLIMB and requires Biopython.
 
 ```bash
+
 conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
+
 cd /shared/team/users/your_username
+
 python /shared/team/masterclass/viral_genomics/scripts/getUpstreamFromGbk.py \
   -i Results/T7/Annotation/T7_Pharokka/T7.gbk \
   -o Results/T7/Annotation/T7_100bp_upstream.fasta \
   -l 100
+
 ```
 
 Check the extracted FASTA before uploading it:
 
 ```bash
+
 ls -lh Results/T7/Annotation/T7_100bp_upstream.fasta
+
 grep -c '^>' Results/T7/Annotation/T7_100bp_upstream.fasta
+
 head -n 10 Results/T7/Annotation/T7_100bp_upstream.fasta
+
 ```
 
 💡 **Note:** The script and its help menu have been confirmed on CLIMB, but the T7 extraction output still needs checking. The 100 bp upstream of an individual CDS may not contain its transcriptional promoter, especially if multiple CDSs share a transcript.
