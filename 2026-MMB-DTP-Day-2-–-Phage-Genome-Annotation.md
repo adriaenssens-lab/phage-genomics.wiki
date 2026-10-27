@@ -402,19 +402,38 @@ You can also check whether a log file was generated:
 find Results/T7/Annotation/T7_Pharokka -maxdepth 1 -type f -name "*.log"
 ```
 
-💡 Pharokka generates several output files containing different types of annotation information.
+💡 Pharokka generates several output files containing different types of annotation information. **Some important files include:**
 
-Some important files include:
 
-| File | Description |
-|---|---|
-| `T7.gbk` | Annotated genome in GenBank format, containing genomic features and functional annotations |
-| `T7.gff` | Predicted genomic features and their coordinates |
-| `T7_cds_final_merged_output.tsv` | Detailed annotation information for predicted CDSs |
-| `T7_cds_functions.tsv` | Summary of CDS functional categories |
-| `T7_length_gc_cds_density.tsv` | Genome length, GC content and coding density |
-| Protein FASTA (`.faa`) | Amino acid sequences of predicted proteins; inspect the output directory for the exact filename |
-| Mash hit tables (where generated) | Closest database matches identified using Mash |
+| File or extension | What does it contain? | What can we use it for? |
+|---|---|---|
+| `.gbk` | GenBank file containing the genome sequence, predicted genes and their annotations. | Visualising the annotated genome using **GenBankViz** or other genome browsers. |
+| `.gff` | GFF3 file containing gene coordinates, orientations and annotations. | Genome visualisation and downstream genomic analysis. |
+| `.faa` | FASTA file containing the **amino acid sequences** of predicted protein-coding genes (CDSs). | Protein similarity searches (BLASTp), functional analysis and protein phylogenetics. |
+| `.ffn` | FASTA file containing the **nucleotide sequences** of predicted CDSs. | DNA sequence comparisons and nucleotide-based analyses. |
+| `_cds_final_merged_output.tsv` | Combined functional annotation results, including PHROGs and other database matches. | Investigating predicted gene functions and identifying hypothetical proteins. |
+| `_cds_functions.tsv` | Summary of predicted CDSs and their functional categories. | Understanding the overall functional composition of the phage genome. |
+| `_length_gc_cds_density.tsv` | Genome length, GC content and coding density. | Examining basic genome characteristics. |
+| `.tbl` | Feature table containing annotations formatted for NCBI submission. | Preparing genome submissions to GenBank. |
+| `terL.faa` / `terL.ffn` | Amino acid or nucleotide sequences of predicted terminase large subunits, if identified. | Investigating phage evolutionary relationships using terminase sequences. |
+| `.log` | Record of the annotation process and program messages. | Troubleshooting and checking whether the analysis completed successfully. |
+
+**Remember:**
+
+- **`.faa` = amino acid sequences (proteins).**
+- **`.ffn` = nucleotide sequences of predicted genes (DNA).**
+- **`.gbk` = genome sequence together with its annotations.**
+- **`.tsv` = tab-separated table that can be opened in Excel or a text editor.**
+
+> **Note:** Not every output will contain results. For example, `terL.faa` may be empty if no terminase large subunit was identified. Additional files may be generated depending on the Pharokka version and options used.
+
+#### Try it Yourself!
+
+1. Open your Pharokka output directory in CLIMB JupyterLab.
+2. Identify the `.gbk`, `.faa`, `.ffn` and `.gff` files.
+3. Open the `.faa` and `.ffn` files using the text editor. What differences can you see?
+4. Open `_cds_final_merged_output.tsv` and examine the predicted gene functions.
+5. Locate the `.gbk` file. We will use this file in the next exercise to visualise the annotated T7 genome using [GenBankViz](https://linsalrob.github.io/GenBankViz/).
 
 Let's take some time to examine the output files!
 
