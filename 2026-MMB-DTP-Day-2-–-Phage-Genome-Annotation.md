@@ -1261,11 +1261,12 @@ PY
 
 
 
-### 🧠 Advanced Optional Challenge — Annotating Bacteriophage T4
+### 🧠 Advanced Optional Challenge — Annotating Bacteriophage T7 long-read (nanopore)
 
-Finished the T7 exercises and looking for an additional challenge?
 
-Try applying the annotation workflow to **bacteriophage T4**, which has a considerably larger and more complex genome than T7.
+### 🧠 Advanced Optional Challenge — Annotating Bacteriophage T4 
+
+Finished the T7 exercises and looking for an additional challenge? Try applying the annotation workflow to bacteriophage T4, which has a considerably larger and more complex genome than T7.
 
 You can retrieve the reference genome from [NCBI (NC_000866.4)](https://www.ncbi.nlm.nih.gov/nuccore/NC_000866.4).
 
