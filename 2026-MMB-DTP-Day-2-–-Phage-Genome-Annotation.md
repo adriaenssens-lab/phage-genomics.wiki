@@ -109,9 +109,17 @@ First, return to your workspace, create the annotation output folder, and check 
 ```bash
 cd /shared/team/users/your_username
 mkdir -p Results/T7/Annotation
-ls -lh Results/T7/Assemblies/T7_shovill/T7_final.fasta
-grep '^>' Results/T7/Assemblies/T7_shovill/T7_final.fasta
+
+#copy your T7_final.fasta to Results/T7/Annotation
+cp /your/path/T7_final.fasta  Results/T7/Annotation
+
+ls -lh Results/T7/Annotation
+
+#Output
+
+Results/T7/Annotation/T7_final.fasta
 ```
+
 
 All subsequent commands use this same relative path directly, so no additional shell variable is needed.
 
@@ -153,7 +161,7 @@ We will use the **first 10,000 base pairs (bp)** of the T7 genome assembled from
 
 Our INPUT genome is the final T7 sequence prepared from the Shovill assembly during Day 1:
 
-`Results/T7/Assemblies/T7_shovill/T7_final.fasta`
+`Results/T7/Annotation/T7_final.fasta`
 
 **Note:** All students use `T7_final.fasta` from their own workspace. It was prepared during Day 1 and should not be renamed for this exercise.
 
@@ -171,7 +179,7 @@ Run:
 ```bash
 {
   echo ">T7_first_10000bp"
-  grep -v '^>' Results/T7/Assemblies/T7_shovill/T7_final.fasta | tr -d '\n\r' | head -c 10000
+  grep -v '^>' Results/T7/Annotation/T7_final.fasta | tr -d '\n\r' | head -c 10000
   echo
 } > Results/T7/Annotation/T7_first_10000bp.fasta
 ```
@@ -345,7 +353,7 @@ We will annotate the **T7 genome assembled from Illumina short reads using Shovi
 
 Our INPUT FASTA file is:
 
-`Results/T7/Assemblies/T7_shovill/T7_final.fasta`
+`Results/T7/Annotation/T7_final.fasta`
 
 First, return to your workspace:
 
@@ -357,7 +365,7 @@ Run Pharokka:
 
 ```bash
 pharokka run \
-  -i Results/T7/Assemblies/T7_shovill/T7_final.fasta \
+  -i Results/T7/Annotation/T7_final.fasta \
   -o Results/T7/Annotation/T7_Pharokka \
   -d /shared/team/db/pharokka \
   -t 4 \
@@ -472,7 +480,7 @@ The tools run sequentially: **Pharokka → Phold → Phynteny**.
 1. In CLIMB JupyterLab, navigate to your final assembled T7 genome:
 
    ```text
-   Results/T7/Assemblies/T7_shovill/T7_final.fasta
+   Results/T7/Annotation/T7_final.fasta
    ```
 
 2. Right-click `T7_final.fasta` and select **Download** to save it to your computer.
@@ -519,7 +527,7 @@ conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
 
 ```bash
 pharokka plot \
-  -i Results/T7/Assemblies/T7_shovill/T7_final.fasta \
+  -i Results/T7/Annotation/T7_final.fasta \
   -o Results/T7/Annotation/T7_Pharokka \
   -p T7 \
   -n T7_genome_map \
@@ -553,7 +561,7 @@ For example, you can try a more informative title:
 
 ```bash
 pharokka plot \
-  -i Results/T7/Assemblies/T7_shovill/T7_final.fasta \
+  -i Results/T7/Annotation/T7_final.fasta \
   -o Results/T7/Annotation/T7_Pharokka \
   -p T7 \
   -n T7_genome_map_custom \
@@ -657,7 +665,7 @@ conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 For example:
 
 ```bash
-seqfu rc Results/T7/Assemblies/T7_shovill/T7_final.fasta > Results/T7/Assemblies/T7_shovill/T7_reverse_complement.fasta
+seqfu rc Results/T7/Annotation/T7_final.fasta > Results/T7/Assemblies/T7_shovill/T7_reverse_complement.fasta
 ```
 
 This creates a new FASTA file without modifying the original assembly.
