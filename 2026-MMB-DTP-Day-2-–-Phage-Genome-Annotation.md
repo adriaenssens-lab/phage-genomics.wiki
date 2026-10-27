@@ -1152,9 +1152,9 @@ clinker --version
 mkdir -p Results/T7/Annotation/T7_Clinker
 
 clinker \
-  Results/T7/Annotation/T7_Pharokka/T7.gbk \
-  Results/T7/Annotation/T7_Prokka_gcode11/T7.gbk \
-  -p Results/T7/Annotation/T7_Clinker/T7_annotation_comparison.html \
+  <path-to-genbank-file1> \
+  <path-to-genbank-file2> \
+  -p <path-to-output-directory>/T7_annotation_comparison.html \
   -j 4
 ```
 
