@@ -1,9 +1,9 @@
-# 2026 MMB DTP — Day 2: Phage Genome Annotation
+# 2026 MMB DTP – Day 2: Phage Genome Annotation
 
 
 ## 1. Preparing Your CLIMB Workspace for Genome Annotation
 
-We will continue working with the T7 genome assembled during Day 1. First, confirm your workspace and locate the assembly you want to annotate.
+We will continue working with the T7 genome assembled during Day 1. Run all relative-path commands from your personal workspace (`/shared/team/users/your_username`). The `INPUT_2026/` symbolic link provides access to the shared reads, while `Results/T7/` holds your own files.
 
 
 💡 **Note:** To save time and computational resources during this workshop, we will use bioinformatics tools and Conda environments that have already been installed on CLIMB, rather than installing them individually. This allows us to focus on running the analyses and interpreting the results.
@@ -13,21 +13,49 @@ We will continue working with the T7 genome assembled during Day 1. First, confi
 Open a Terminal in CLIMB JupyterLab. Replace `your_username` with your actual workspace name:
 
 ```bash
-export WSUSER=/shared/team/users/your_username
-cd "$WSUSER"
+cd /shared/team/users/your_username
 pwd
 ls
 ```
 
 
-### 1.2. Explore the results hierarchy
+### 1.2. Create a symbolic link to the shared INPUT reads
+
+The original sequencing reads are stored in a shared directory on CLIMB. Rather than copying these large files into your own workspace, create a **symbolic link** (shortcut) to them.
+
+From your own workspace, run:
+
+```bash
+cd /shared/team/users/your_username
+ln -s /shared/team/masterclass/viral_genomics/raw_reads/INPUT_2026 INPUT_2026
+```
+
+This creates an entry named `INPUT_2026` in your workspace, pointing to the shared INPUT directory. **Run this command only once**; if the link already exists from Day 1, use the existing link. The link gives you a local-looking path (`INPUT_2026/...`) to shared reads; it does not redirect your own `Results/T7/...` output files.
+
+Check the link and inspect the available files:
+
+```bash
+ls -ld INPUT_2026
+ls INPUT_2026/
+```
+
+| Command / option | Explanation |
+|---|---|
+| `ln -s` | Creates a symbolic link instead of copying the original files |
+| `/shared/team/masterclass/viral_genomics/raw_reads/INPUT_2026` | Shared directory containing the workshop INPUT reads |
+| `INPUT_2026` | Name of the shortcut created in your current working directory |
+| `ls -ld` | Shows the link itself and its target |
+
+> **Remember:** You can access the shared INPUT reads through `INPUT_2026/` without duplicating the data. Analyses and results should still be saved in your own `Results/T7/` directory.
+
+### 1.3. Explore the results hierarchy
 
 Before starting Day 2, let's explore the files and directories created during Day 1.
 
 First, return to your workspace and list the results:
 
 ```bash
-cd "$WSUSER"
+cd /shared/team/users/your_username
 
 ls Results/T7/
 ```
@@ -40,13 +68,7 @@ find Results/T7/ -maxdepth 3 -type d
 
 For a clearer view, we can use `tree`, which displays files and directories in a hierarchical structure.
 
-**Activate the existing Conda environment containing `tree`:**
-
-```bash
-conda activate /shared/team/users/arezoo/conda/alignment_env
-```
-
-Check that `tree` is available:
+**If `tree` is available in your active environment**, check its version (the preceding `find` command works without `tree`):
 
 ```bash
 tree --version
@@ -63,9 +85,10 @@ Your Day 1 workspace may resemble:
 
 ```text
 Results/T7/
-├── Assembly/
+├── Assemblies/
 │   ├── T7_shovill/
-│   │   └── contigs.fa
+│   │   ├── contigs.fa
+│   │   └── T7_final.fasta
 │   ├── T7_flye/
 │   │   └── assembly.fasta
 │   └── T7_unicycler/
@@ -101,83 +124,40 @@ Results/T7/
 > **Remember:** The contents of your `Results/T7/` directory depend on which Day 1 exercises you completed. Optional analysis folders may not be present.
 >
 
-### 1.3. Select the T7 genome for annotation
+### 1.4. Select the T7 genome for annotation
 
-💡 During Day 1, we assembled the T7 Illumina reads using Shovill.
+During Day 1, we assembled the T7 Illumina reads using Shovill and prepared a final FASTA for subsequent analysis. **Everyone will use the same file name for Day 2:**
 
-Before annotating the genome, we need to select the T7 contig from the assembly, which may contain more than one sequence.
+`Results/T7/Assemblies/T7_shovill/T7_final.fasta`
 
-First, examine the assembled contigs:
-
-```bash
-cd "$WSUSER"
-
-grep '^>' Results/T7/Assembly/T7_shovill/contigs.fa
-```
-
-
-In our tested assembly, `contig00001` is 39,905 bp long, close to the expected T7 genome size (~40 kb).
-
-Create the annotation directory and extract this candidate contig:
-
-💡 **Note:** Replace `XX` with your own initials (e.g., `T7_phage_AP.fasta`). Use the same filename throughout the workshop.
+First, return to your workspace, create the annotation output folder, and check that the selected genome exists:
 
 ```bash
-# Create the annotation directory
+cd /shared/team/users/your_username
 mkdir -p Results/T7/Annotation
-```
-```bash
-# Replace XX with your own initials
-awk '
-  /^>/ {keep = ($1 == ">contig00001")}
-  keep {print}
-' Results/T7/Assembly/T7_shovill/contigs.fa \
-  > Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta ## Replace XX with your own initials
+ls -lh Results/T7/Assemblies/T7_shovill/T7_final.fasta
+grep '^>' Results/T7/Assemblies/T7_shovill/T7_final.fasta
 ```
 
-```bash
-# Replace XX with your own initials
-export T7_GENOME="$WSUSER/Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta"
-
-ls -lh "$T7_GENOME"
-grep '^>' "$T7_GENOME"
-
-```
-**What do the commands and options mean?**
+All subsequent commands use this same relative path directly, so no additional shell variable is needed.
 
 | Command / option | Explanation |
 |---|---|
-| `awk` | Processes the FASTA file line by line. |
-| `/^>/` | Identifies FASTA header lines beginning with `>`. |
-| `keep = ($1 == ">contig00001")` | Selects the contig named `contig00001`. |
-| `keep {print}` | Prints the selected contig's header and DNA sequence. |
-| `>` | Saves the extracted sequence to a new FASTA file. |
+| `mkdir -p` | Creates the annotation directory if it does not already exist |
+| `ls -lh` | Confirms that the file is present and displays its size |
+| `grep '^>'` | Displays FASTA sequence headers so you can check how many sequences are present |
+| `Results/T7/Assemblies/T7_shovill/T7_final.fasta` | Relative path to the Day 1 T7 genome in your workspace |
 
-This creates a separate FASTA file containing the **T7-associated contig**, without modifying the original Shovill assembly.
+> **Important:** `T7_final.fasta` is the genome prepared during Day 1. There is **no need to extract `contig00001`, rename the FASTA using your initials, or create another copy** for Day 2. Check that the file contains the intended T7 sequence before annotation. If you open a new terminal or `tmux` session, return to your workspace before running the relative-path commands.
 
-💡 The selected contig should be confirmed as T7 using the reference-alignment exercise from Day 1, rather than genome length alone.
-
-Save the genome path as a variable for later commands:
-
-```bash
-# Replace XX with your own initials
-export T7_GENOME="$WSUSER/Results/T7/Annotation/T7_phage_XX.fasta"
-
-ls -lh "$T7_GENOME"
-grep '^>' "$T7_GENOME"
-```
-
-> **Remember:** `$T7_GENOME` stores the location of our selected T7 sequence. We will use it throughout Day 2 for annotation and comparison.
-
-
-### 1.4. Activate the shared annotation environment
+### 1.5. Activate the shared annotation environment
 
 ```bash
 conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
 pharokka --version
 ```
 
-The tested installation reports `pharokka v1.10.1`. The environment includes PHANOTATE, MMseqs2, PyHMMER-related functionality, and Pharokka Plotter. Conda activation **does not** install new tools. If you are in a different terminal or `tmux` session, reactivate the environment when needed.
+The tested installation reports `pharokka v1.10.1`. The environment includes PHANOTATE, MMseqs2, PyHMMER-related functionality, and Pharokka Plotter. Conda activation **does not** install new tools. If you are in a different terminal or `tmux` session, return to your workspace and reactivate the environment when needed.
 
 ---
 ---
@@ -203,19 +183,19 @@ We will use the **first 10,000 base pairs (bp)** of the T7 genome assembled from
 > 💡 **Note:** The first 10,000 bp refer to the beginning of our assembled T7 sequence, which may not correspond to the biological start of the phage genome. This does not affect our aim of exploring ORFs, although genes crossing the selected region's boundaries may be incomplete.
 
 
-#### Step 1 — Prepare the input sequence
+#### Step 1 — Prepare the INPUT sequence
 
-Our input genome is the extracted T7 sequence from the Shovill assembly:
+Our INPUT genome is the final T7 sequence prepared from the Shovill assembly during Day 1:
 
-`Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta`
+`Results/T7/Assemblies/T7_shovill/T7_final.fasta`
 
-**Note:** Replace `XX` with your own initials when naming your T7 genome FASTA file (e.g., `T7_phage_XX.fasta`). This helps identify your files and distinguish them from those of other students.
+**Note:** All students use `T7_final.fasta` from their own workspace. It was prepared during Day 1 and should not be renamed for this exercise.
 
 
 First, return to your workspace:
 
 ```bash
-cd "$WSUSER"
+cd /shared/team/users/your_username
 ```
 
 We will create a smaller FASTA file containing the first 10,000 bp of this genome.
@@ -225,12 +205,12 @@ Run:
 ```bash
 {
   echo ">T7_first_10000bp"
-  grep -v '^>' "$T7_GENOME" | tr -d '\n\r' | head -c 10000
+  grep -v '^>' Results/T7/Assemblies/T7_shovill/T7_final.fasta | tr -d '\n\r' | head -c 10000
   echo
 } > Results/T7/Annotation/T7_first_10000bp.fasta
 ```
 
-This creates a new FASTA file without modifying the original T7 assembly. It assumes `$T7_GENOME` refers to the single-sequence FASTA file selected in Section 1.
+This creates a new FASTA file without modifying the original T7 assembly. It assumes `Results/T7/Assemblies/T7_shovill/T7_final.fasta` contains the single selected T7 sequence from Day 1.
 
 **What do the commands and options mean?**
 
@@ -394,21 +374,21 @@ Therefore, **you do not need to download the databases separately**.
 
 We will annotate the **T7 genome assembled from Illumina short reads using Shovill** during Day 1.
 
-Our input FASTA file is:
+Our INPUT FASTA file is:
 
-`Results/T7/Assembly/T7_shovill/T7_phage_XX.fasta`
+`Results/T7/Assemblies/T7_shovill/T7_final.fasta`
 
 First, return to your workspace:
 
 ```bash
-cd "$WSUSER"
+cd /shared/team/users/your_username
 ```
 
 Run Pharokka:
 
 ```bash
 pharokka run \
-  -i "$T7_GENOME" \
+  -i Results/T7/Assemblies/T7_shovill/T7_final.fasta \
   -o Results/T7/Annotation/T7_Pharokka \
   -d /shared/team/db/pharokka \
   -t 4 \
@@ -420,7 +400,7 @@ pharokka run \
 | Command or option | Explanation |
 |---|---|
 | `pharokka run` | Runs the Pharokka genome annotation pipeline |
-| `-i "$T7_GENOME"` | Specifies the input T7 genome in FASTA format |
+| `-i Results/T7/Assemblies/T7_shovill/T7_final.fasta` | Specifies the INPUT T7 genome in FASTA format |
 | `-o` | Specifies the output directory |
 | `-d` | Specifies the directory containing the Pharokka databases |
 | `-t 4` | Uses four CPU threads |
@@ -518,7 +498,7 @@ conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
 
 ```bash
 pharokka plot \
-  -i "$T7_GENOME" \
+  -i Results/T7/Assemblies/T7_shovill/T7_final.fasta \
   -o Results/T7/Annotation/T7_Pharokka \
   -p T7 \
   -n T7_genome_map \
@@ -530,7 +510,7 @@ pharokka plot \
 | Command or option | Explanation |
 |---|---|
 | `pharokka plot` | Generates a genome map from Pharokka annotation results |
-| `-i "$T7_GENOME"` | Specifies the original T7 genome FASTA file |
+| `-i Results/T7/Assemblies/T7_shovill/T7_final.fasta` | Specifies the original T7 genome FASTA file |
 | `-o` | Specifies the directory containing the Pharokka annotation results |
 | `-p T7` | Uses the same filename prefix as the Pharokka annotation |
 | `-n T7_genome_map` | Specifies the name of the resulting plot |
@@ -552,7 +532,7 @@ For example, you can try a more informative title:
 
 ```bash
 pharokka plot \
-  -i "$T7_GENOME" \
+  -i Results/T7/Assemblies/T7_shovill/T7_final.fasta \
   -o Results/T7/Annotation/T7_Pharokka \
   -p T7 \
   -n T7_genome_map_custom \
@@ -646,7 +626,7 @@ conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
 For example:
 
 ```bash
-seqfu rc "$T7_GENOME" > Results/T7/Assembly/T7_shovill/T7_reverse_complement.fasta
+seqfu rc Results/T7/Assemblies/T7_shovill/T7_final.fasta > Results/T7/Assemblies/T7_shovill/T7_reverse_complement.fasta
 ```
 
 This creates a new FASTA file without modifying the original assembly.
@@ -710,22 +690,18 @@ conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
 Return to your workspace:
 
 ```bash
-cd "$WSUSER"
-```
-
-If `$WSUSER` is not defined inside tmux, replace it with your own workspace path:
-
-```bash
 cd /shared/team/users/your_username
 ```
+
+The same workspace command is used inside and outside `tmux` (replace `your_username` with your own username).
 
 💡 **Remember:** Your normal JupyterLab Terminal and your tmux session can have different active Conda environments. Always check which environment is active before running an analysis.
 
 ### 5.2. 🧠 Running Phold on Our T7 Genome
 
-Phold can use the annotated GenBank file generated by Pharokka as its input.
+Phold can use the annotated GenBank file generated by Pharokka as its INPUT.
 
-Our input file is:
+Our INPUT file is:
 
 `Results/T7/Annotation/T7_Pharokka/T7.gbk`
 
@@ -753,7 +729,7 @@ phold run \
 | Command or option | Explanation |
 |---|---|
 | `phold run` | Runs the Phold functional annotation workflow |
-| `-i` | Specifies the annotated GenBank input file |
+| `-i` | Specifies the annotated GenBank INPUT file |
 | `-o` | Specifies the output directory |
 | `-d` | Specifies the shared Phold database directory |
 | `-t 4` | Uses four CPU threads |
@@ -815,7 +791,7 @@ Of particular interest are:
 
 #### Comparing Pharokka and Phold
 
-In our tested T7 analysis:
+In our tested T7 analysis using the Day 1 genome:
 
 | Annotation result | Pharokka | After Phold |
 |---|---:|---:|
@@ -934,7 +910,7 @@ First, we will extract sequences upstream of predicted CDSs using Ryan's script 
 
 ```bash
 conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
-cd "$WSUSER"
+cd /shared/team/users/your_username
 python /shared/team/masterclass/viral_genomics/scripts/getUpstreamFromGbk.py \
   -i Results/T7/Annotation/T7_Pharokka/T7.gbk \
   -o Results/T7/Annotation/T7_100bp_upstream.fasta \
@@ -1017,7 +993,7 @@ Review the [NCBI GenBank submission information](https://www.ncbi.nlm.nih.gov/ge
 
 Pharokka is tailored to phages. The original workshop also introduces **Prokka** and **Bakta**; these tools are primarily developed for prokaryotic genomes. Prokka does offer a viral mode, while Bakta is better introduced here as a bacterial/archaeal annotation tool rather than part of the core T7 analysis.
 
-### 10.1. Prokka comparison on the same T7 input
+### 10.1. Prokka comparison on the same T7 INPUT
 
 ```bash
 conda activate /shared/team/conda/rlwesya.mmb-dtp/prokka
@@ -1028,11 +1004,11 @@ prokka \
   --outdir Results/T7/Annotation/T7_Prokka_gcode11 \
   --prefix T7 \
   --cpus 4 \
-  "$T7_GENOME"
+  Results/T7/Assemblies/T7_shovill/T7_final.fasta
 cat Results/T7/Annotation/T7_Prokka_gcode11/T7.txt
 ```
 
-On the tested 39,905-bp short-read T7 input, **Prokka (Prodigal) predicted 52 CDSs**, compared with **59** using Pharokka (PHANOTATE). Prokka's CDS count remained 52 when translation table 11 was specified. Different predictions are an opportunity to inspect evidence, not proof that more genes means a better annotation.
+On the tested 39,905-bp short-read T7 INPUT, **Prokka (Prodigal) predicted 52 CDSs**, compared with **59** using Pharokka (PHANOTATE). Prokka's CDS count remained 52 when translation table 11 was specified. Different predictions are an opportunity to inspect evidence, not proof that more genes means a better annotation.
 
 ### 10.2. Where does Bakta fit?
 
@@ -1060,10 +1036,10 @@ The tested installation was **ABRicate v1.0.1**, with CARD and VFDB database sna
 ```bash
 mkdir -p Results/T7/Annotation/T7_ABRicate
 
-abricate --db card --threads 4 "$T7_GENOME" \
+abricate --db card --threads 4 Results/T7/Assemblies/T7_shovill/T7_final.fasta \
   > Results/T7/Annotation/T7_ABRicate/T7_CARD.tsv
 
-abricate --db vfdb --threads 4 "$T7_GENOME" \
+abricate --db vfdb --threads 4 Results/T7/Assemblies/T7_shovill/T7_final.fasta \
   > Results/T7/Annotation/T7_ABRicate/T7_VFDB.tsv
 ```
 
@@ -1120,8 +1096,8 @@ The tested output was a portable HTML file, `T7_annotation_comparison.html`, whi
 ### 13.1. Inspect the Flye FASTA
 
 ```bash
-ls -lh Results/T7/Assembly/T7_flye/assembly.fasta
-grep '^>' Results/T7/Assembly/T7_flye/assembly.fasta
+ls -lh Results/T7/Assemblies/T7_flye/assembly.fasta
+grep '^>' Results/T7/Assemblies/T7_flye/assembly.fasta
 ```
 
 The tested Flye file contained one sequence, `contig_1`, measuring **39,983 bp**. Confirm your own file before proceeding.
@@ -1131,7 +1107,7 @@ The tested Flye file contained one sequence, `contig_1`, measuring **39,983 bp**
 ```bash
 conda activate /shared/team/conda/rlwesya.mmb-dtp/annotation_tools
 pharokka run \
-  -i Results/T7/Assembly/T7_flye/assembly.fasta \
+  -i Results/T7/Assemblies/T7_flye/assembly.fasta \
   -o Results/T7/Annotation/T7_Flye_Pharokka \
   -d /shared/team/db/pharokka \
   -t 4 \
@@ -1157,7 +1133,7 @@ cat Results/T7/Annotation/T7_Flye_Pharokka/T7_Flye_cds_functions.tsv
 ### 🧠 14.1. Check the Unicycler Assembly Before Comparing Gene Counts
 
 ```bash
-grep '^>' Results/T7/Assembly/T7_unicycler/assembly.fasta
+grep '^>' Results/T7/Assemblies/T7_unicycler/assembly.fasta
 ```
 
 In the tested workshop data the hybrid assembly contained **two sequences**:
@@ -1176,8 +1152,8 @@ Run this Python snippet only if the T7-like sequence in your assembly is contig 
 ```bash
 python - <<'PY'
 from pathlib import Path
-source = Path('Results/T7/Assembly/T7_unicycler/assembly.fasta')
-target = Path('Results/T7/Assembly/T7_unicycler/T7_hybrid.fasta')
+source = Path('Results/T7/Assemblies/T7_unicycler/assembly.fasta')
+target = Path('Results/T7/Assemblies/T7_unicycler/T7_hybrid.fasta')
 selected = False
 found = False
 with source.open() as fin, target.open('w') as fout:
@@ -1200,7 +1176,7 @@ With SeqFu available (for example in the shared `qc_env`), verify the extracted 
 
 ```bash
 conda activate /shared/team/conda/evelien.mmb-dtp/qc_env
-seqfu stats Results/T7/Assembly/T7_unicycler/T7_hybrid.fasta
+seqfu stats Results/T7/Assemblies/T7_unicycler/T7_hybrid.fasta
 ```
 
 Our extracted file was **one sequence of 39,778 bp**.
@@ -1219,7 +1195,7 @@ Pharokka predicted **58 CDSs** on T7-like contig `1` and **8 CDSs** on phiX174-l
 
 ### 🧠 14.4. Generate a Reliable Three-Assembly Comparison Table
 
-The following Python script uses Pharokka's actual TSV files and selects the correct contig for each assembly, rather than accidentally mixing the first genome statistics row with the last contig's CDS counts. It saves a TSV summary suitable for opening in a spreadsheet.
+Check the FASTA header in `T7_final.fasta` and, if needed, update the Shovill contig identifier (`contig00001`) in the script below. The following Python script uses Pharokka's actual TSV files and selects the correct contig for each assembly, rather than accidentally mixing the first genome statistics row with the last contig's CDS counts. It saves a TSV summary suitable for opening in a spreadsheet.
 
 > 💡  This exercise introduces a short Python script to automatically compare genome annotation results from three assembly methods. You do not need to understand every line of Python. Focus on how the script selects the correct T7 contigs, extracts annotation statistics and generates a comparison table.
 
@@ -1230,14 +1206,14 @@ import csv
 from pathlib import Path
 
 root = Path('Results/T7/Annotation')
-inputs = [
-    ('Shovill (short reads)', 'T7_Pharokka', 'T7', 'contig00001'),
+INPUTs = [
+    ('Shovill (short reads)', 'T7_Pharokka', 'T7', 'contig00001'),  # Change if T7_final.fasta has another header
     ('Flye (long reads)', 'T7_Flye_Pharokka', 'T7_Flye', 'contig_1'),
     ('Unicycler (hybrid, T7 only)', 'T7_Unicycler_Pharokka', 'T7_Unicycler', '1'),
 ]
 
 rows = []
-for label, folder, prefix, contig in inputs:
+for label, folder, prefix, contig in INPUTs:
     base = root / folder
     with (base / f'{prefix}_length_gc_cds_density.tsv').open() as fh:
         stats_rows = list(csv.DictReader(fh, delimiter='\t'))
@@ -1442,17 +1418,18 @@ conda activate /shared/team/conda/evelien.mmb-dtp/hybracterENV
 
 **Environment:** `alignment_env`
 
-**Path:** `/shared/team/users/arezoo/conda/alignment_env`
+**Path:** An individual workshop setup; this personal environment is not guaranteed to be available to other students.
 
 | Tool | Version |
 |---|---|
 | minimap2 | 2.31 |
 | tree | 2.3.2 |
 
-**Activate the environment:**
+**Check tool availability in your active environment:**
 
 ```bash
-conda activate /shared/team/users/arezoo/conda/alignment_env
+command -v minimap2
+command -v tree
 ```
 
 ## 9. Phage Genome Orientation and Termini Analysis
