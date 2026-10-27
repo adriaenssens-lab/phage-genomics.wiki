@@ -407,7 +407,7 @@ find Results/T7/Annotation/T7_Pharokka -maxdepth 1 -type f -name "*.log"
 
 | File or extension | What does it contain? | What can we use it for? |
 |---|---|---|
-| `.gbk` | GenBank file containing the genome sequence, predicted genes and their annotations. | Visualising the annotated genome using **GenBankViz** or other genome browsers. |
+| `.gbk` | GenBank file containing the genome sequence, predicted genes and their annotations. | Visualising the annotated genome using GenBankViz or other genome browsers. |
 | `.gff` | GFF3 file containing gene coordinates, orientations and annotations. | Genome visualisation and downstream genomic analysis. |
 | `.faa` | FASTA file containing the **amino acid sequences** of predicted protein-coding genes (CDSs). | Protein similarity searches (BLASTp), functional analysis and protein phylogenetics. |
 | `.ffn` | FASTA file containing the **nucleotide sequences** of predicted CDSs. | DNA sequence comparisons and nucleotide-based analyses. |
@@ -420,10 +420,10 @@ find Results/T7/Annotation/T7_Pharokka -maxdepth 1 -type f -name "*.log"
 
 **Remember:**
 
-- **`.faa` = amino acid sequences (proteins).**
-- **`.ffn` = nucleotide sequences of predicted genes (DNA).**
-- **`.gbk` = genome sequence together with its annotations.**
-- **`.tsv` = tab-separated table that can be opened in Excel or a text editor.**
+- `.faa` = amino acid sequences (proteins).
+- `.ffn` = nucleotide sequences of predicted genes (DNA).
+- `.gbk` = genome sequence together with its annotations.
+- `.tsv` = tab-separated table that can be opened in Excel or a text editor.
 
 > **Note:** Not every output will contain results. For example, `terL.faa` may be empty if no terminase large subunit was identified. Additional files may be generated depending on the Pharokka version and options used.
 
