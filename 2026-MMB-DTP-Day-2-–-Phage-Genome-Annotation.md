@@ -1281,6 +1281,14 @@ The following bioinformatics tools are available in the shared CLIMB Conda envir
 
 Each table provides the **tool name, installed version, and Conda environment path**.
 
+**:bulb:Updated SeqFu**
+
+| Environment | Path | Main tools | Version |
+|---|---|---|---|
+| Sequence manipulation (`seqfu_env`) | `/shared/team/users/arezoo/conda/seqfu_env` | SeqFu | 1.30.3 |
+
+
+
 ## 1. Quality Control (QC)
 
 **Environment:** `qc_env`
