@@ -549,7 +549,7 @@ GenBankViz does not require software installation, making it particularly useful
 
 💡  Try it Yourself!
 
-### 4.3. Exploring Annotated Genomes with UGENE — Optional
+### 4.3. Exploring Annotated Genomes with UGENE — **Optional**
 
 [Unipro UGENE](https://ugene.net/) is a free, open-source bioinformatics application used to visualise and explore biological sequences and their annotations.
 
