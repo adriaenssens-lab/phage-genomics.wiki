@@ -98,7 +98,10 @@ Search for the genus `Teseptimavirus`, which includes bacteriophage T7. Filter n
 
 ### 1.3 Using ViPTree to Find Closest Relatives
 
-[ViPTree](https://www.genome.jp/viptree/upload) (Viral Proteomic Tree) compares viral genomes using **genome-wide sequence similarities** calculated from tBLASTx comparisons. Unlike nucleotide BLAST, tBLASTx compares translated nucleotide sequences, which can reveal similarities between more divergent viruses. ViPTree places query genomes alongside reference viruses in a **proteomic tree**.
+[ViPTree](https://www.genome.jp/viptree/upload) (Viral Proteomic Tree) compares viral genomes using **genome-wide sequence similarities** calculated from tBLASTx comparisons. Unlike nucleotide BLAST, tBLASTx compares translated nucleotide sequences, which can reveal similarities between more divergent viruses. ViPTree places query genomes alongside reference viruses in a proteomic tree.
+
+💡 **New to phylogenetics?** Read the [EMBL-EBI guide to interpreting relatedness](https://www.ebi.ac.uk/training/online/courses/introduction-to-phylogenetics/what-is-a-phylogeny/interpreting-patterns-of-relatedness/) or the [Khan Academy phylogenetic trees guide](https://www.khanacademy.org/science/biology/her/tree-of-life/a/phylogenetic-trees).
+
 
 #### Try it yourself!
 
