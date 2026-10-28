@@ -1,18 +1,63 @@
-
 ## 1. Finding the Closest Relatives for Your Phage
 
 ### 1.1 Using taxMyPhage
 
-As a first step, investigate whether your phage belongs to an existing species or genus using [taxMyPhage](https://phagecompass.ku.dk/). A command-line version is available on [GitHub](https://github.com/amillard/tax_myPHAGE).
+As a first step, investigate whether the assembled phage belongs to a recognised species or genus using [taxMyPhage](https://github.com/amillard/tax_myPHAGE). It compares double-stranded DNA phage genomes with ICTV-classified reference genomes. 
 
-taxMyPhage compares double-stranded DNA bacteriophage genomes with reference genomes classified by the International Committee on Taxonomy of Viruses (ICTV). The web server provides genomic-similarity evidence to help investigate the relationship between your phage and classified relatives.
 
-#### Try it yourself!
+#### Option A — Web server (if available)
 
-1. Open the [taxMyPhage website](https://globeapp.ku.dk/sws/taxmyphage/).
-2. Locate the assembly in your CLIMB workspace: `Results/T7/Assemblies/T7_shovill/T7_final.fasta`.
-3. Upload the FASTA file and run the analysis.
-4. Examine the proposed classification and supporting results.
+1. Try the [taxMyPhage web server](https://ptax.ku.dk/).
+2. Download `Results/T7/Annotation/T7_final.fasta` from your CLIMB workspace.
+3. Upload the FASTA and inspect the proposed taxonomic assignment and closest references.
+
+:bulb: If the server cannot be reached, continue with Option B. **You do not need the website to proceed.**
+
+#### Option B — Run taxMyPhage on CLIMB (command line)
+
+Return to your personal workspace. The input is the **same T7 FASTA used for annotation on Day 2**:
+
+```bash
+cd /shared/team/users/your_username
+mkdir -p Results/T7/Classification/T7_taxmyphage
+ls -lh Results/T7/Annotation/T7_final.fasta
+```
+
+Activate the trainer-tested environment and check the software:
+
+```bash
+conda activate /shared/team/users/arezoo/conda/taxmyphage
+taxmyphage --help
+taxmyphage run --help
+```
+
+Run the classification:
+
+```bash
+taxmyphage run \
+  -i Results/T7/Annotation/T7_final.fasta \
+  -o Results/T7/Classification/T7_taxmyphage \
+  -p T7 \
+  -t 4 \
+  2>&1 | tee Results/T7/Classification/T7_taxmyphage_run.log
+```
+
+| Command/option | Explanation |
+|---|---|
+| `taxmyphage run` | Compares the query with classified reference phages |
+| `-i` | Input genome in FASTA format |
+| `-o` | Directory to save classification results |
+| `-p T7` | Prefix for output and summary files |
+| `-t 4` | Use four threads for the comparison |
+| `2>&1` and `tee` | Display and save messages in a log (the pipe is Bash syntax) |
+
+Check the generated files:
+
+```bash
+ls -lh Results/T7/Classification/T7_taxmyphage/
+tail -n 30 Results/T7/Classification/T7_taxmyphage_run.log
+```
+
 
 **Questions to consider:**
 
@@ -20,10 +65,9 @@ taxMyPhage compares double-stranded DNA bacteriophage genomes with reference gen
 
 ❓ Which classified reference phages are closest?
 
-❓ What genomic-similarity evidence supports the assignment?
+❓ What genomic-similarity evidence supports the proposed classification?
 
-
-💡 **Remember:** taxMyPhage compares against ICTV-classified references, not necessarily every phage sequence deposited in NCBI.
+💡 **Remember:** taxMyPhage compares against ICTV-classified references, not every sequence deposited in NCBI. A suggested classification must still be assessed critically.
 
 ### 1.2 Using NCBI Virus Sequence Searches
 
@@ -31,7 +75,7 @@ For a small number of genomes, [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/vi
 
 Use **Search by sequence** with either the entire assembled T7 genome (nucleotide search) or an individual protein sequence. The underlying comparison uses BLAST (**B**asic **L**ocal **A**lignment **S**earch **T**ool), which finds similar sequences in a database.
 
-💡 **Tip:** Begin with `Results/T7/Assemblies/T7_shovill/T7_final.fasta`. High **query coverage** together with high **percentage identity** suggests close relatives. For more distant relatives, conserved proteins can be more informative.
+💡 **Tip:** Begin with `Results/T7/Annotation/T7_final.fasta`. High **query coverage** together with high **percentage identity** suggests close relatives. For more distant relatives, conserved proteins can be more informative.
 
 Once the search finishes, sort by `% coverage` and select a representative set of closely related genomes for download. We suggest **no more than 15 genomes** for the next exercise, to stay within typical web-server limits.
 
@@ -59,24 +103,50 @@ Search for the genus `Teseptimavirus`, which includes bacteriophage T7. Filter n
 
 ### 1.3 Using ViPTree to Find Closest Relatives
 
-If nucleotide searches reveal few close matches, submit your assembled genome to [ViPTree](https://www.genome.jp/viptree/upload). ViPTree compares predicted viral proteins and places genomes into a reference-based proteomic tree. This can reveal relationships that are less obvious from nucleotide comparisons alone.
+[ViPTree](https://www.genome.jp/viptree/upload) (Viral Proteomic Tree) compares viral genomes using **genome-wide sequence similarities** calculated from tBLASTx comparisons. Unlike nucleotide BLAST, tBLASTx compares translated nucleotide sequences, which can reveal similarities between more divergent viruses. ViPTree places query genomes alongside reference viruses in a **proteomic tree**.
 
 #### Try it yourself!
 
 1. Open the [ViPTree web server](https://www.genome.jp/viptree/upload).
-2. Upload `Results/T7/Assemblies/T7_shovill/T7_final.fasta`.
-3. Run the analysis and inspect the position of your phage.
+2. Upload your T7 genome: `Results/T7/Annotation/T7_final.fasta`.
+3. Choose **With references**, using the appropriate **prokaryotic dsDNA virus** reference dataset.
+4. Submit the analysis and locate your T7 genome in the resulting tree.
+5. Compare its position with your findings from NCBI Virus and taxMyPhage (if available).
+
+#### Guided example — How to interpret ViPTree
+
+Before interpreting your own results, explore the [official ViPTree example session containing T7](https://www.genome.jp/viptree/u/SessionExampleViPTree). This completed session contains **T7 (`NC_001604`) and two other phage genomes**, so you can practise without waiting for a new analysis. Consult the [ViPTree documentation](https://www.genome.jp/viptree/document) if you need help navigating the viewer.
+
+**1. Examine the proteomic tree**
+
+1. On the example session page, open **Browse proteomic tree → related genomes → Rectangular tree**.
+2. Locate T7 (`NC_001604`) and identify the reference viruses connected by nearby branching nodes.
+3. Follow the **branching pattern**, not just which names appear next to one another: closely positioned labels are not necessarily the closest relatives.
+4. Explore the circular layout and the branch-length display options, if available. Changing the layout or scale changes the appearance, **not the inferred tree topology**.
+
+**2. Inspect the genomic alignment**
+
+1. From the tree, select an internal node linking a small set of related genomes to open their genomic alignment, or use the genome selection controls described in the ViPTree documentation.
+2. Identify coloured regions connecting genomes: these indicate sequence similarity detected by tBLASTx.
+3. Compare the order and orientation of aligned regions. Are the genomes broadly collinear, or do they contain rearrangements or distinct regions?
+
+**3. Compare genomic similarity scores**
+
+1. Return to the session page and select **Browse table → table of viruses with similarity scores**.
+2. Examine the **genomic similarity score (`S_G`)** for T7 and its relatives.
+3. Higher similarity scores support closer overall genomic resemblance, but **`S_G` is not the same as percentage nucleotide identity** and should not be compared directly with VIRIDIC percentages.
 
 **Questions to consider:**
 
-❓ Which phages lie closest to your T7 genome?
+❓ Which viruses group most closely with T7 in the proteomic tree?
 
-❓ Are these relationships consistent with BLAST and taxMyPhage?
+❓ Do the genomic similarity scores agree with the tree?
 
-❓ What broader taxonomic group includes T7?
+❓ Which regions appear conserved in the genomic alignment?
 
+❓ Are these findings consistent with nucleotide BLAST and taxMyPhage?
 
-💡 **Remember:** A proteomic tree informs evolutionary relationships; topology alone does not establish an official taxonomic assignment.
+💡 **Remember:** ViPTree helps investigate genome-wide relationships. A proteomic tree or similarity score alone **does not establish an official ICTV taxonomic assignment**.
 
 ---
 
@@ -95,10 +165,10 @@ cd /shared/team/users/your_username
 mkdir -p Results/T7/Classification
 ```
 
-Check your Day 1/2 assembly:
+Check the T7 genome copied into the annotation directory on Day 2:
 
 ```bash
-ls -lh Results/T7/Assemblies/T7_shovill/T7_final.fasta
+ls -lh Results/T7/Annotation/T7_final.fasta
 ```
 
 Download your chosen T7-related reference genomes from **NCBI Virus** as a multi-FASTA file (preferably **no more than 20 representative genomes**). Upload it through the JupyterLab file browser to:
@@ -121,7 +191,7 @@ ls -lh Results/T7/Classification/T7_relatives.fasta
 ❗ **Important:** Include your **own assembled T7 genome** in the VIRIDIC submission. Combine it with the downloaded references:
 
 ```bash
-cat Results/T7/Assemblies/T7_shovill/T7_final.fasta \
+cat Results/T7/Annotation/T7_final.fasta \
   Results/T7/Classification/T7_relatives.fasta \
   > Results/T7/Classification/T7_viridic.fasta
 ```
@@ -171,6 +241,8 @@ Higher similarity generally indicates more closely related genomes. If the serve
 
 ## 3. Preparing the Phylogenetic Analysis Environment
 
+**New to phylogenetics?** Before constructing your tree, review the [EMBL-EBI guide to interpreting relatedness](https://www.ebi.ac.uk/training/online/courses/introduction-to-phylogenetics/what-is-a-phylogeny/interpreting-patterns-of-relatedness/). The [Khan Academy guide to phylogenetic trees](https://www.khanacademy.org/science/biology/her/tree-of-life/a/phylogenetic-trees) provides an additional introduction. Focus on **nodes, branches, common ancestry and rooting**. These concepts will help you interpret both the ViPTree example and your own marker-gene tree.
+
 The next exercise uses these three tools:
 
 | Tool | Purpose |
@@ -193,9 +265,9 @@ trimal -h
 iqtree --version
 ```
 
-The tested environment contains **MAFFT v7.526**, **TrimAl v1.5.rev1**, and **IQ-TREE v3.1.4**.
+The trainer-tested environment contained **MAFFT v7.526**, **TrimAl v1.5.rev1**, and **IQ-TREE v3.1.4**. Confirm that this environment is accessible to students; if not, the workshop organiser needs to provide a shared, readable environment path.
 
-💡 **Note:** Conda environment paths are software locations, **not input/output data paths**, so the `taxon` environment retains its absolute installation path. If you open another terminal or `tmux` session, reactivate the environment there.
+💡 **Note:** Conda environment paths are software locations, **not input/output data paths**. The `taxon` environment shown is currently in the trainer’s workspace; it needs to be shared or replaced with a workshop-wide path before students can rely on it. If you open another terminal or `tmux` session, reactivate the environment there.
 
 ---
 
@@ -235,7 +307,7 @@ cd /shared/team/users/your_username
 mkdir -p Results/T7/Classification
 ```
 
-Search the Pharokka annotation table:
+Search the **Day 2 Prodigal-based** Pharokka annotation table:
 
 ```bash
 grep -i 'DNA polymerase' \
@@ -244,23 +316,32 @@ grep -i 'DNA polymerase' \
 
 In the tested T7 annotation, the polymerase was:
 
-`BLWEMVFB_CDS_0015 — DNA polymerase I`
+`DNA polymerase I` (record the CDS identifier shown in your own results; this is not necessarily the same for every student)
 
-Protein sequences are stored in:
+Protein sequences from the **Prodigal** annotation used on Day 2 are stored in:
 
-`Results/T7/Annotation/T7_Pharokka/phanotate.faa`
+`Results/T7/Annotation/T7_Pharokka/prodigal.faa`
+
+Confirm the file and inspect its FASTA identifiers:
+
+```bash
+ls -lh Results/T7/Annotation/T7_Pharokka/prodigal.faa
+grep '^>' Results/T7/Annotation/T7_Pharokka/prodigal.faa | head
+```
+
+> **Important:** If you annotated with PHANOTATE instead of Prodigal, its file is `phanotate.faa`; do not mix identifiers or protein files from different prediction runs.
 
 #### Step 2 — Extract your DNA polymerase sequence
 
-First, **confirm the identifier in your own Pharokka result**. If it differs, replace `BLWEMVFB_CDS_0015` below with your actual CDS identifier.
+First, **find the identifier in your own Pharokka output**. The CDS identifier depends on the annotation run. In the command below, replace `YOUR_CDS_ID` with the identifier corresponding to DNA polymerase I (without the leading `>`).
 
 ```bash
 awk '
   /^>/ {
-    keep = ($1 == ">BLWEMVFB_CDS_0015")
+    keep = ($1 == ">YOUR_CDS_ID")
   }
   keep {print}
-' Results/T7/Annotation/T7_Pharokka/phanotate.faa \
+' Results/T7/Annotation/T7_Pharokka/prodigal.faa \
   > Results/T7/Classification/T7_DNA_polymerase_query.faa
 ```
 
@@ -278,7 +359,13 @@ Check the result:
 grep '^>' Results/T7/Classification/T7_DNA_polymerase_query.faa
 ```
 
-The polymerase in the tested assembly contained **704 amino acids**. **Identifiers can vary between annotation runs.**
+Confirm that exactly **one** protein was extracted before proceeding. The previously tested polymerase was **704 amino acids**, but the gene identifier and sequence length may differ between annotations.
+
+```bash
+grep -c '^>' Results/T7/Classification/T7_DNA_polymerase_query.faa
+```
+
+If the count is `0`, inspect the IDs in `prodigal.faa` and revise `YOUR_CDS_ID`.
 
 #### Step 3 — Upload reference proteins to CLIMB
 
@@ -315,7 +402,7 @@ grep '^>' Results/T7/Classification/T7_DNA_polymerase.fasta \
   | cut -d ' ' -f 1 | sort | uniq -d
 ```
 
-The tested dataset had **16 sequences** and no duplicated identifiers. Including T7's RefSeq polymerase is intentional, to compare it with the query predicted from our assembly; in the test they were identical across the alignment.
+The earlier tested dataset had **16 sequences** and no duplicated identifiers. Including T7's RefSeq polymerase is intentional, to compare it with the query predicted from our assembly; in the test they were identical across the alignment.
 
 ### 4.3 Multiple Sequence Alignment
 
@@ -439,26 +526,9 @@ Model of substitution: JTTDCMUT+G4
 
 ---
 
-## Optional — 5. One-Click Trees with Phylogeny.fr
-
-For a quick exploratory tree, try [Phylogeny.fr One Click Mode](https://www.phylogeny.fr/analysis/one-click). It automatically runs alignment, optional curation, tree inference, and visualisation steps. Depending on the selected mode, the workflow uses MAFFT, optional ClipKIT, and FastTree (Fast) or IQ-TREE (Accurate).
-
-1. Open [Phylogeny.fr One Click Mode](https://www.phylogeny.fr/analysis/one-click).
-2. Upload `Results/T7/Classification/T7_DNA_polymerase.fasta` from your CLIMB workspace.
-3. Run **Fast** or **Accurate** mode.
-4. Compare the topology with your MAFFT → TrimAl → IQ-TREE analysis.
-
-**Question:** ❓Are the inferred relationships consistent between methods?
-
-💡 **Remember:** One-click tools are useful for exploration, but alignment quality, model choice, and support should still be evaluated.
-
----
-
-## 6. Investigating Your Tree with iTOL
+## 5. Investigating Your Tree with iTOL
 
 The [Interactive Tree of Life (iTOL)](https://itol.embl.de/) can be used to visualise and annotate phylogenetic trees.
-
-**New to phylogenetics?** Read the [EMBL-EBI guide to interpreting relatedness](https://www.ebi.ac.uk/training/online/courses/introduction-to-phylogenetics/what-is-a-phylogeny/interpreting-patterns-of-relatedness/) or the [Khan Academy phylogenetic trees guide](https://www.khanacademy.org/science/biology/her/tree-of-life/a/phylogenetic-trees).
 
 1. Open [iTOL](https://itol.embl.de/).
 2. In JupyterLab, find one of the tree files:
