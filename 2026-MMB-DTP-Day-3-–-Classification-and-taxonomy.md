@@ -143,7 +143,7 @@ If your downloaded NCBI FASTA file is named `sequences.fasta`, rename it:
 
 ```bash
 mv Results/T7/Classification/sequences.fasta \
-   Results/T7/Classification/T7_15_representative_sequences.fasta
+   Results/T7/Classification/T7_relatives.fasta
 ```
 
 💡 **Tip:** If your downloaded file has a different name, replace `sequences.fasta` with the actual filename.
@@ -152,7 +152,7 @@ mv Results/T7/Classification/sequences.fasta \
 
 ```bash
 cat Results/T7/Annotation/T7_final.fasta \
-    Results/T7/Classification/T7_15_representative_sequences.fasta \
+    Results/T7/Classification/T7_relatives.fasta \
     > Results/T7/Classification/T7_ViPTree.fasta
 ```
 
