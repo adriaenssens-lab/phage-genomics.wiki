@@ -65,37 +65,31 @@ tail -n 30 Results/T7/Classification/T7_taxmyphage_run.log
 
 💡 **Remember:** taxMyPhage compares against ICTV-classified references.
 
-### 1.2 Using NCBI Virus Sequence Searches
+## 1.2 Using NCBI Virus Sequence Searches
 
 For a small number of genomes, [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/) is a useful web-based starting point.
 
-Use Search by sequence with either the entire assembled T7 genome (nucleotide search) or an individual protein sequence. The underlying comparison uses BLAST (Basic Local Alignment Search Tool), which finds similar sequences in a database.
+Use Search by Sequence with either the entire assembled T7 genome (nucleotide search). The underlying comparison uses BLAST, which identifies similar sequences in a database.
 
-💡 **Tip:** You can use either T7_final.fasta or the FASTA file (.fa) used for annotation, provided both contain the same final genome sequence. Both formats are suitable for sequence comparison with genomes downloaded from NCBI Virus.
+💡 **Tip:** You can use either `T7_final.fasta` or the nucleotide FASTA file (`.fa`) used for annotation, provided both contain the same final genome sequence. Both formats are suitable for NCBI Virus searches.
 
-Once the search finishes, sort by `% coverage` and select a representative set of closely related genomes for download. We suggest **no more than 15 genomes** for the next exercise!
+#### Try it yourself!
+
+1. Open [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/).
+2. Select **Search by Sequence BLAST**.
+3. Upload `Results/T7/Annotation/T7_final.fasta`.
+4. Select **Nucleotide** and click **Start Search**.
+5. Once the search finishes, sort the results by **Coverage** (highest first).
+6. Compare **Coverage** and **Identity** to identify closely related phages.
 
 #### Tips
 
-- Use Refine Search to narrow the results.
-- Filter Sequence type → RefSeq for curated reference records.
-- Use Select Columns to choose displayed information.
-- Try Align or Build phylogenetic tree for selected NCBI sequences. Those analyses do not automatically include your own assembled genome.
+- Use Refine Results to narrow the search.
+- Under *Nucleotide Completeness, select **complete** to focus on complete phage genomes rather than partial sequences.
+- Use the GenBank/RefSeq filter to select RefSeq records if you want curated reference sequences.
+- Consider Coverage and Identity together. High identity across a short region does not necessarily indicate high whole-genome similarity.
 
-#### Using NCBI Virus taxonomy information
-
-Search for the genus `Teseptimavirus`, which includes bacteriophage T7. Filter nucleotide results for complete genomes or RefSeq records.
-
-**Questions to consider:**
-
-❓ How many sequences are available for this genus?
-
-❓ How many are complete genomes or RefSeq records?
-
-❓ Why is the count of deposited sequences different from the count of recognised species?
-
-
-💡 **Remember:** An NCBI sequence record is not the same as an officially recognised ICTV taxon. Multiple isolates can belong to one species.
+💡 **Remember:** An NCBI sequence record is not the same as an officially recognised ICTV taxon. Multiple isolates can belong to one species. A sequence record does not necessarily represent a different species.
 
 ### 1.3 Using ViPTree to Find Closest Relatives
 
