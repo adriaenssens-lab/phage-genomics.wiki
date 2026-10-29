@@ -456,6 +456,12 @@ mafft --auto Results/T7/Classification/T7_DNA_polymerase.fasta \
 
 ```bash
 less Results/T7/Classification/mafft_T7_DNA_polymerase.fasta
+
+#OR
+conda activate /shared/team/users/arezoo/conda/seqfu_env
+
+seqfu msa Results/T7/Classification/mafft_T7_DNA_polymerase.fasta
+
 ```
 
 Press `Q` to exit. Alternatively, download and inspect the alignment in [UGENE](https://ugene.net/) or [SeaView](https://doua.prabi.fr/software/seaview). Look for unusual insertions, missing regions, or excessive gaps; if needed, curate the input proteins and realign.
