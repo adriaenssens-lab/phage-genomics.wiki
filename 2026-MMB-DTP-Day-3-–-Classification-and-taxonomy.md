@@ -81,62 +81,165 @@ Use Search by Sequence with either the entire assembled T7 genome (nucleotide se
 6. Compare Coverage and Identity to identify closely related phages.
 7. Under Sequence Quality, select Nucleotide Completeness to focus on complete phage genomes rather than partial sequences.
 8. Select 10-15 representative sequences, download them in FASTA format, and upload the file to your `Results/T7/Classification/` directory in CLIMB. 
-9. In case of need, rename the file to `T7_15_representative_sequences`.
+
+
 
 💡 **Remember:** An NCBI sequence record is not the same as an officially recognised ICTV taxon. Multiple isolates can belong to one species. A sequence record does not necessarily represent a different species.
 
+
+#
 ### 1.3 Using ViPTree to Find Closest Relatives
 
-[ViPTree](https://www.genome.jp/viptree/upload) (Viral Proteomic Tree) compares viral genomes using **genome-wide sequence similarities** calculated from tBLASTx comparisons. Unlike nucleotide BLAST, tBLASTx compares translated nucleotide sequences, which can reveal similarities between more divergent viruses. ViPTree places query genomes alongside reference viruses in a proteomic tree.
+[ViPTree](https://www.genome.jp/viptree/upload) (Viral Proteomic Tree) compares viral genomes using genome-wide sequence similarities calculated from tBLASTx comparisons. Unlike nucleotide BLAST, tBLASTx compares translated nucleotide sequences, which can reveal similarities between more divergent viruses.
+
+ViPTree uses these comparisons to construct a proteomic tree, helping us investigate relationships between our phage and other viral genomes.
 
 💡 **New to phylogenetics?** Read the [EMBL-EBI guide to interpreting relatedness](https://www.ebi.ac.uk/training/online/courses/introduction-to-phylogenetics/what-is-a-phylogeny/interpreting-patterns-of-relatedness/) or the [Khan Academy phylogenetic trees guide](https://www.khanacademy.org/science/biology/her/tree-of-life/a/phylogenetic-trees).
 
-:bulb: **Tip:** You can use either `T7_final.fasta` or the FASTA file (`.fa`) used for annotation in ViPTree, provided both contain the same final genome sequence. The file extensions (`.fasta` and `.fa`) are interchangeable.
+💡 **Tip:** You can use either `T7_final.fasta` or the nucleotide FASTA file (`.fa`) used for annotation, provided both contain the same final genome sequence. The extensions `.fasta` and `.fa` are interchangeable.
 
+#### Option A — With References
 
-#### Try it yourself!
+This option compares your assembled T7 genome against ViPTree's reference database.
 
 1. Open the [ViPTree web server](https://www.genome.jp/viptree/upload).
-2. Upload your T7 genome: `Results/T7/Annotation/T7_final.fasta`.
-3. Choose **With references**, using the appropriate **prokaryotic dsDNA virus** reference dataset.
-4. Submit the analysis and locate your T7 genome in the resulting tree.
-5. Compare its position with your findings from NCBI Virus and taxMyPhage (if available).
+2. Upload your assembled genome:
+   `Results/T7/Annotation/T7_final.fasta`.
+3. Under **Analyze with reference**, select **Yes (With references)**.
+4. Select:
+   - Nucleic acid types: dsDNA
+   - Host categories: Prokaryote
+   - Gene information: Use prodigal
+   - Genetic code: 11
+   -  Gene functional prediction: No
+5. Submit the analysis.
+6. Explore the resulting proteomic tree.
 
-#### Guided example — How to interpret ViPTree
+**What should you expect?**
 
-Before interpreting your own results, explore the [official ViPTree example session containing T7](https://www.genome.jp/viptree/u/SessionExampleViPTree). This completed session contains **T7 (`NC_001604`) and two other phage genomes**, so you can practise without waiting for a new analysis. Consult the [ViPTree documentation](https://www.genome.jp/viptree/document) if you need help navigating the viewer.
+ViPTree will include a large number of reference viral genomes, producing a circular or rectangular tree showing broader proteomic relationships.
 
+This tree may contain thousands of genomes, making it difficult to identify individual phages.
+
+💡 **Tip:** Use the search and tree display options to locate your uploaded genome. ViPTree may assign internal identifiers to user-uploaded sequences rather than displaying their original FASTA names.
+
+#### Option B — Only Query (Recommended for Tree Interpretation)
+
+This option allows us to compare a smaller set of selected genomes without adding ViPTree's reference database.
+
+We will use the **15 complete reference genomes downloaded from NCBI Virus in Section 1.2**, together with our assembled T7 genome.
+
+##### Step 1 — Prepare the reference genomes
+
+Return to your CLIMB workspace:
+
+```bash
+cd /shared/team/users/your_username
+
+mkdir -p Results/T7/Classification
+```
+
+If your downloaded NCBI FASTA file is named `sequences.fasta`, rename it:
+
+```bash
+mv Results/T7/Classification/sequences.fasta \
+   Results/T7/Classification/T7_15_representative_sequences.fasta
+```
+
+💡 **Tip:** If your downloaded file has a different name, replace `sequences.fasta` with the actual filename.
+
+##### Step 2 — Combine the reference genomes with your T7 assembly
+
+```bash
+cat Results/T7/Annotation/T7_final.fasta \
+    Results/T7/Classification/T7_15_representative_sequences.fasta \
+    > Results/T7/Classification/T7_ViPTree.fasta
+```
+
+Check the number of sequences:
+
+```bash
+grep -c '^>' Results/T7/Classification/T7_ViPTree.fasta
+```
+
+**Expected result:** `16` (your assembled T7 genome + 15 reference genomes).
+
+Check for duplicate FASTA identifiers:
+
+```bash
+grep '^>' Results/T7/Classification/T7_ViPTree.fasta \
+  | cut -d ' ' -f 1 | sort | uniq -d
+```
+
+No output indicates that no duplicate identifiers were detected.
+
+##### Step 3 — Run ViPTree
+
+1. Open the [ViPTree upload page](https://www.genome.jp/viptree/upload).
+2. Upload `Results/T7/Classification/T7_ViPTree.fasta`.
+3. Under Analyze with reference, select No (Only query).
+4. Select Use prodigal, genetic code 11, and No for gene functional prediction.
+5. Submit the analysis.
+6. Explore the resulting proteomic tree containing your selected genomes.
+
+**What should you expect?**
+
+You should obtain a much smaller tree containing approximately 16 phage genomes.
+
+In our tested analysis, `T7_final` grouped closely with the reference T7 genome (`NC_001604.1`).
+
+#### Guided Example — How to Interpret ViPTree
+
+You can also explore the [ViPTree example session containing T7](https://www.genome.jp/viptree/u/SessionExampleViPTree) or consult the [official documentation](https://www.genome.jp/viptree/document).
 
 **1. Examine the proteomic tree**
 
-1. On the example session page, open Browse proteomic tree → related genomes → Rectangular tree.
-2. Locate T7 (`NC_001604`) and identify the reference viruses connected by nearby branching nodes.
-3. Follow the branching pattern, not just which names appear next to one another: closely positioned labels are not necessarily the closest relatives.
-4. Explore the circular layout and the branch-length display options, if available. Changing the layout or scale changes the appearance, not the inferred tree topology.
+- Tips (leaves): Represent individual phage genomes.
+- Branches: Connect genomes according to their inferred relationships.
+- Nodes: Represent inferred common ancestors.
+- Branch lengths: Represent distances derived from genome-wide proteomic similarity.
+- Closely related genomes: Identify them by following the branching pattern, not simply by looking at neighbouring labels.
+
+Try switching between **circular and rectangular** layouts and between **linear and logarithmic** branch-length displays.
+
+💡 **Remember:** Changing the tree layout or branch-length display does not change the underlying tree topology.
 
 **2. Inspect the genomic alignment**
 
-1. From the tree, select an internal node linking a small set of related genomes to open their genomic alignment, or use the genome selection controls described in the ViPTree documentation.
-2. Identify coloured regions connecting genomes: these indicate sequence similarity detected by tBLASTx.
-3. Compare the order and orientation of aligned regions. Are the genomes broadly collinear, or do they contain rearrangements or distinct regions?
+Select your `T7_final` genome and reference T7 (`NC_001604.1`) using the genome table, then select **Browse an alignment**.
+
+Examine:
+
+- Blue arrows: Predicted protein-coding genes and their orientation.
+- Coloured alignment regions: Indicate similarities detected by tBLASTx.
+- Pink regions: Represent high translated-sequence identity (95–100% on the colour scale used in our example).
+- Diagonal line in the dot plot: Indicates broadly conserved genomic order and orientation.
+
+In our tested T7 comparison, the genomes showed very similar gene organisation and extensive regions of high translated-sequence similarity.
 
 **3. Compare genomic similarity scores**
 
-1. Return to the session page and select Browse table → table of viruses with similarity scores.
-2. Examine the genomic similarity score (`S_G`) for T7 and its relatives.
-3. Higher similarity scores support closer overall genomic resemblance, but `S_G` is not the same as percentage nucleotide identity and should not be compared directly with VIRIDIC percentages.
+1. Return to the ViPTree results page.
+2. Open Browse table → table of viruses with similarity scores, where available.
+3. Examine the genomic similarity scores (`S_G`) for T7 and its relatives.
 
-**Questions to consider:**
+Higher similarity scores generally indicate greater genome-wide resemblance.
 
-❓ Which viruses group most closely with T7 in the proteomic tree?
+💡 **Remember:** ViPTree's genomic similarity score (`S_G`) is not equivalent to percentage nucleotide identity and should not be compared directly with VIRIDIC percentages.
 
-❓ Do the genomic similarity scores agree with the tree?
+#### Questions to Consider
 
-❓ Which regions appear conserved in the genomic alignment?
+❓ Which reference phage is most closely related to your assembled T7 genome?
 
-❓ Are these findings consistent with nucleotide BLAST and taxMyPhage?
+❓ Does your T7 genome group with reference T7 (`NC_001604.1`)?
 
-💡 **Remember: ViPTree helps investigate genome-wide relationships. A proteomic tree or similarity score alone does not establish an official ICTV taxonomic assignment.
+❓ What does the branching pattern tell you about relationships between phages?
+
+❓ What can you learn from the genomic alignment and dot plot?
+
+❓ Are your ViPTree findings consistent with NCBI Virus and taxMyPhage?
+
+💡 **Remember:** ViPTree helps investigate genome-wide proteomic relationships, but the tree alone does not establish an official ICTV taxonomic classification.
 
 ---
 
