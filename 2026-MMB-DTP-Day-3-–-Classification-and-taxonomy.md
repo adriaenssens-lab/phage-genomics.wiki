@@ -61,8 +61,6 @@ tail -n 30 Results/T7/Classification/T7_taxmyphage_run.log
 
 ❓ Which classified reference phages are closest?
 
-❓ What genomic-similarity evidence supports the proposed classification?
-
 💡 **Remember:** taxMyPhage compares against ICTV-classified references.
 
 ## 1.2 Using NCBI Virus Sequence Searches
@@ -76,18 +74,14 @@ Use Search by Sequence with either the entire assembled T7 genome (nucleotide se
 #### Try it yourself!
 
 1. Open [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/virus/vssi/#/).
-2. Select **Search by Sequence BLAST**.
+2. Select Search by Sequence BLAST.
 3. Upload `Results/T7/Annotation/T7_final.fasta`.
-4. Select **Nucleotide** and click **Start Search**.
-5. Once the search finishes, sort the results by **Coverage** (highest first).
-6. Compare **Coverage** and **Identity** to identify closely related phages.
-
-#### Tips
-
-- Use Refine Results to narrow the search.
-- Under *Nucleotide Completeness, select **complete** to focus on complete phage genomes rather than partial sequences.
-- Use the GenBank/RefSeq filter to select RefSeq records if you want curated reference sequences.
-- Consider Coverage and Identity together. High identity across a short region does not necessarily indicate high whole-genome similarity.
+4. Select Nucleotide and click Start Search.
+5. Once the search finishes, sort the results by Coverage (highest first).
+6. Compare Coverage and Identity to identify closely related phages.
+7. Under Sequence Quality, select Nucleotide Completeness to focus on complete phage genomes rather than partial sequences.
+8. Select 10-15 representative sequences, download them in FASTA format, and upload the file to your `Results/T7/Classification/` directory in CLIMB. 
+9. In case of need, rename the file to `T7_15_representative_sequences`.
 
 💡 **Remember:** An NCBI sequence record is not the same as an officially recognised ICTV taxon. Multiple isolates can belong to one species. A sequence record does not necessarily represent a different species.
 
@@ -117,7 +111,7 @@ Before interpreting your own results, explore the [official ViPTree example sess
 
 1. On the example session page, open Browse proteomic tree → related genomes → Rectangular tree.
 2. Locate T7 (`NC_001604`) and identify the reference viruses connected by nearby branching nodes.
-3. Follow the **branching pattern**, not just which names appear next to one another: closely positioned labels are not necessarily the closest relatives.
+3. Follow the branching pattern, not just which names appear next to one another: closely positioned labels are not necessarily the closest relatives.
 4. Explore the circular layout and the branch-length display options, if available. Changing the layout or scale changes the appearance, not the inferred tree topology.
 
 **2. Inspect the genomic alignment**
