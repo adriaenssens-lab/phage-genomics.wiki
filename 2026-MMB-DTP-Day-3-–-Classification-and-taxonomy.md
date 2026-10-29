@@ -249,67 +249,12 @@ Intergenomic nucleotide similarity is one criterion used to delineate bacterioph
 
 VIRIDIC uses BLASTn-based comparisons to estimate pairwise genomic similarities. For many tailed phages, 95% similarity is used as a species-level guideline and 70% as a genus-level guideline; however, these are not universal thresholds and the relevant ICTV criteria take precedence.
 
-### 2.1 Preparing the Genomes for VIRIDIC
-
-Ensure you are in your own workspace and create the classification folder:
-
-```bash
-cd /shared/team/users/your_username
-mkdir -p Results/T7/Classification
-```
-
-Check the T7 genome copied into the annotation directory on Day 2:
-
-```bash
-ls -lh Results/T7/Annotation/T7_final.fasta
-```
-
-Download your chosen T7-related reference genomes from NCBI Virus as a multi-FASTA file (preferably **no more than 20 representative genomes**). Upload it through the JupyterLab file browser to:
-
-`Results/T7/Classification/`
-
-NCBI may call the downloaded file `sequences.fasta`. If so, rename it from your workspace:
-
-```bash
-mv Results/T7/Classification/sequences.fasta \
-  Results/T7/Classification/T7_relatives.fasta
-```
-
-If you have already renamed your upload, skip the `mv` command. Confirm the expected file exists:
-
-```bash
-ls -lh Results/T7/Classification/T7_relatives.fasta
-```
-
-❗ **Important:** Include your own assembled T7 genome in the VIRIDIC submission. Combine it with the downloaded references:
-
-```bash
-cat Results/T7/Annotation/T7_final.fasta \
-  Results/T7/Classification/T7_relatives.fasta \
-  > Results/T7/Classification/T7_viridic.fasta
-```
-
-The `cat` command joins files without changing the originals. Inspect the sequence count and identifiers:
-
-```bash
-grep -c '^>' Results/T7/Classification/T7_viridic.fasta
-grep '^>' Results/T7/Classification/T7_viridic.fasta
-```
-
-The count should equal the reference sequences plus one (your assembly). Check for duplicate FASTA identifiers:
-
-```bash
-grep '^>' Results/T7/Classification/T7_viridic.fasta \
-  | cut -d ' ' -f 1 | sort | uniq -d
-```
-
-If identifiers are printed, resolve duplicates before submission.
 
 ### 2.2 Running VIRIDIC
 
 1. Open the [VIRIDIC web server](https://rhea.icbm.uni-oldenburg.de/VIRIDIC/).
 2. Create a project.
-3. Upload `Results/T7/Classification/T7_viridic.fasta`.
+3. Upload `Results/T7/Classification/T7_viptree.fasta`.
 4. Confirm that all sequences are accepted.
 5. Run the comparison and explore the matrix and visualisations.
 
