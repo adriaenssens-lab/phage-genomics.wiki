@@ -566,6 +566,8 @@ The [Interactive Tree of Life (iTOL)](https://itol.embl.de/) can be used to visu
 3. Download the tree file from CLIMB and upload it to iTOL.
 4. Explore layouts, leaf labels, branch support, and rooting.
 
+For furthur instructions look at: https://itol.embl.de/help.cgi
+
 **Questions to consider:**
 
 ❓ Which phages form closely related groups?
