@@ -332,7 +332,7 @@ Return to your workspace:
 
 ```bash
 cd /shared/team/users/your_username
-mkdir -p Results/T7/Classification
+
 ```
 
 Search the **Day 2 Prodigal-based** Pharokka annotation table:
