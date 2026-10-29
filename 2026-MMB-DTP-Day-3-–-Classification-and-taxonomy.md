@@ -123,7 +123,7 @@ This tree may contain thousands of genomes, making it difficult to identify indi
 
 💡 **Tip:** Use the search and tree display options to locate your uploaded genome. ViPTree may assign internal identifiers to user-uploaded sequences rather than displaying their original FASTA names.
 
-#### Option B — Only Query (Recommended for Tree Interpretation)
+#### Optional – Option B — Only Query (Recommended for Tree Interpretation)
 
 This option allows us to compare a smaller set of selected genomes without adding ViPTree's reference database.
 
