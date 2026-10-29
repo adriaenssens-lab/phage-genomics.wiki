@@ -26,6 +26,7 @@ conda activate /shared/team/users/arezoo/conda/taxmyphage
 taxmyphage --help
 taxmyphage run --help
 ```
+:bulb: **Tip:** You can use either T7_final.fasta or the FASTA file (.fa) used for annotation in taxMyPhage, provided both contain the same final genome sequence. The file extensions (.fasta and .fa) are interchangeable.
 
 Run the classification:
 
@@ -70,7 +71,7 @@ For a small number of genomes, [NCBI Virus](https://www.ncbi.nlm.nih.gov/labs/vi
 
 Use Search by sequence with either the entire assembled T7 genome (nucleotide search) or an individual protein sequence. The underlying comparison uses BLAST (Basic Local Alignment Search Tool), which finds similar sequences in a database.
 
-💡 **Tip:** Begin with `Results/T7/Annotation/T7_final.fasta`. High query coverage together with high percentage identity suggests close relatives. For more distant relatives, conserved proteins can be more informative.
+💡 **Tip:** You can use either T7_final.fasta or the FASTA file (.fa) used for annotation, provided both contain the same final genome sequence. Both formats are suitable for sequence comparison with genomes downloaded from NCBI Virus.
 
 Once the search finishes, sort by `% coverage` and select a representative set of closely related genomes for download. We suggest **no more than 15 genomes** for the next exercise!
 
@@ -102,6 +103,8 @@ Search for the genus `Teseptimavirus`, which includes bacteriophage T7. Filter n
 
 💡 **New to phylogenetics?** Read the [EMBL-EBI guide to interpreting relatedness](https://www.ebi.ac.uk/training/online/courses/introduction-to-phylogenetics/what-is-a-phylogeny/interpreting-patterns-of-relatedness/) or the [Khan Academy phylogenetic trees guide](https://www.khanacademy.org/science/biology/her/tree-of-life/a/phylogenetic-trees).
 
+:bulb: **Tip:** You can use either `T7_final.fasta` or the FASTA file (`.fa`) used for annotation in ViPTree, provided both contain the same final genome sequence. The file extensions (`.fasta` and `.fa`) are interchangeable.
+
 
 #### Try it yourself!
 
@@ -114,6 +117,7 @@ Search for the genus `Teseptimavirus`, which includes bacteriophage T7. Filter n
 #### Guided example — How to interpret ViPTree
 
 Before interpreting your own results, explore the [official ViPTree example session containing T7](https://www.genome.jp/viptree/u/SessionExampleViPTree). This completed session contains **T7 (`NC_001604`) and two other phage genomes**, so you can practise without waiting for a new analysis. Consult the [ViPTree documentation](https://www.genome.jp/viptree/document) if you need help navigating the viewer.
+
 
 **1. Examine the proteomic tree**
 
