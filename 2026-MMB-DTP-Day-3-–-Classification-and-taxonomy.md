@@ -587,9 +587,10 @@ The reference dataset uses closely related *Teseptimavirus* DNA polymerases with
 
 ---
 
-# **🧠 💡 ❓ Mystery Phage: https://docs.google.com/spreadsheets/d/1W5JAntqJTcnyJMAN1EJ9xravuFxm0Z2UJiimHesjeVY/edit?gid=0#gid=0**
+**# 🧠 💡 ❓ Mystery Phage:** https://docs.google.com/spreadsheets/d/1W5JAntqJTcnyJMAN1EJ9xravuFxm0Z2UJiimHesjeVY/edit?gid=0#gid=0
 
 Path to file: 
+
 ```bash
  cp /home/jovyan/shared-team/masterclass/viral_genomics/mystery_phages/{Your_Phge)  /Path/to/your/chosen/directory
 ```
