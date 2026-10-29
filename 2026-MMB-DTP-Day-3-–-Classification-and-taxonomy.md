@@ -592,5 +592,5 @@ The reference dataset uses closely related *Teseptimavirus* DNA polymerases with
 Path to file: 
 
 ```bash
- cp /home/jovyan/shared-team/masterclass/viral_genomics/mystery_phages/{Your_Phge)  /Path/to/your/chosen/directory
+ cp /shared/team/masterclass/viral_genomics/mystery_phages/{Your_Phge)  /Path/to/your/chosen/directory
 ```
