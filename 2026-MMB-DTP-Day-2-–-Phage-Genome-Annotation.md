@@ -933,7 +933,7 @@ We will use the programme [ARNold](http://rssf.i2bc.paris-saclay.fr/toolbox/arno
 
 You can use [TerminatorNet](https://cs.wellesley.edu/~btjaden/TermNet/), which uses a neural network to predict intrinsic (rho-independent) transcription terminators.
 
-Simply paste your T7 genome sequence in FASTA format into the web server and run the analysis. For those interested in running the tool locally, see the [TerminatorNet GitHub repository](https://github.com/btjaden/TerminatorNet).
+Simply paste your **T7 genome sequence in FASTA format** into the web server and run the analysis. For those interested in running the tool locally, see the [TerminatorNet GitHub repository](https://github.com/btjaden/TerminatorNet).
 
 The output contains predicted stem-loop structures, their genomic positions, folding energies and prediction scores.
 
